@@ -1,0 +1,3607 @@
+fileFormatVersion: 2
+guid: c4d20dc597a5547bba0706571014bf52
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6122120205616221424
+    second: FishIcons_n_junk_16x16_0
+  - first:
+      213: -6271303814658469587
+    second: FishIcons_n_junk_16x16_1
+  - first:
+      213: -8896953490241840398
+    second: FishIcons_n_junk_16x16_2
+  - first:
+      213: -1959226669488065410
+    second: FishIcons_n_junk_16x16_3
+  - first:
+      213: 1938176771684491325
+    second: FishIcons_n_junk_16x16_4
+  - first:
+      213: -1519877413945865916
+    second: FishIcons_n_junk_16x16_5
+  - first:
+      213: 8102516242394344185
+    second: FishIcons_n_junk_16x16_6
+  - first:
+      213: -357963820488679345
+    second: FishIcons_n_junk_16x16_7
+  - first:
+      213: -2797195917852690320
+    second: FishIcons_n_junk_16x16_8
+  - first:
+      213: 6079718096844800078
+    second: FishIcons_n_junk_16x16_9
+  - first:
+      213: 7195354994633856005
+    second: FishIcons_n_junk_16x16_10
+  - first:
+      213: -640411682398073121
+    second: FishIcons_n_junk_16x16_11
+  - first:
+      213: 1164636673613328760
+    second: FishIcons_n_junk_16x16_12
+  - first:
+      213: 5088335549226134378
+    second: FishIcons_n_junk_16x16_13
+  - first:
+      213: 48876927775753036
+    second: FishIcons_n_junk_16x16_14
+  - first:
+      213: -5881209966254797083
+    second: FishIcons_n_junk_16x16_15
+  - first:
+      213: -6579217957716627800
+    second: FishIcons_n_junk_16x16_16
+  - first:
+      213: 5811134768129786161
+    second: FishIcons_n_junk_16x16_17
+  - first:
+      213: -9142116583141484701
+    second: FishIcons_n_junk_16x16_18
+  - first:
+      213: 5469428572564640868
+    second: FishIcons_n_junk_16x16_19
+  - first:
+      213: -4958211641124523504
+    second: FishIcons_n_junk_16x16_20
+  - first:
+      213: 590352018571408938
+    second: FishIcons_n_junk_16x16_21
+  - first:
+      213: -2234615413218588022
+    second: FishIcons_n_junk_16x16_22
+  - first:
+      213: 243122445826909482
+    second: FishIcons_n_junk_16x16_23
+  - first:
+      213: -2735772604806598854
+    second: FishIcons_n_junk_16x16_24
+  - first:
+      213: -404825830193229716
+    second: FishIcons_n_junk_16x16_25
+  - first:
+      213: -5447567835230737725
+    second: FishIcons_n_junk_16x16_26
+  - first:
+      213: -9094283510445886266
+    second: FishIcons_n_junk_16x16_27
+  - first:
+      213: 3814202381595258789
+    second: FishIcons_n_junk_16x16_28
+  - first:
+      213: 4553861065264490944
+    second: FishIcons_n_junk_16x16_29
+  - first:
+      213: -7839839026543949375
+    second: FishIcons_n_junk_16x16_30
+  - first:
+      213: 3830793174627405162
+    second: FishIcons_n_junk_16x16_31
+  - first:
+      213: -1930456679119420709
+    second: FishIcons_n_junk_16x16_32
+  - first:
+      213: -6950108151618463100
+    second: FishIcons_n_junk_16x16_33
+  - first:
+      213: 4194821791142111705
+    second: FishIcons_n_junk_16x16_34
+  - first:
+      213: 6672610784842793071
+    second: FishIcons_n_junk_16x16_35
+  - first:
+      213: 1606495098867488770
+    second: FishIcons_n_junk_16x16_36
+  - first:
+      213: -928782605387621564
+    second: FishIcons_n_junk_16x16_37
+  - first:
+      213: -3990883904403611881
+    second: FishIcons_n_junk_16x16_38
+  - first:
+      213: -488609509319407257
+    second: FishIcons_n_junk_16x16_39
+  - first:
+      213: 5099760952240286310
+    second: FishIcons_n_junk_16x16_40
+  - first:
+      213: -485202892672175201
+    second: FishIcons_n_junk_16x16_41
+  - first:
+      213: -6466216077232048774
+    second: FishIcons_n_junk_16x16_42
+  - first:
+      213: 3216033389569513523
+    second: FishIcons_n_junk_16x16_43
+  - first:
+      213: -7618620631378880326
+    second: FishIcons_n_junk_16x16_44
+  - first:
+      213: 655482061440986211
+    second: FishIcons_n_junk_16x16_45
+  - first:
+      213: -363617523269348828
+    second: FishIcons_n_junk_16x16_46
+  - first:
+      213: -1435793034157116574
+    second: FishIcons_n_junk_16x16_47
+  - first:
+      213: -7123930424784572309
+    second: FishIcons_n_junk_16x16_48
+  - first:
+      213: 158826040907187397
+    second: FishIcons_n_junk_16x16_49
+  - first:
+      213: -4814376869825667286
+    second: FishIcons_n_junk_16x16_50
+  - first:
+      213: -4663753146587121015
+    second: FishIcons_n_junk_16x16_51
+  - first:
+      213: -4836467502091265546
+    second: FishIcons_n_junk_16x16_52
+  - first:
+      213: -7899909837128130045
+    second: FishIcons_n_junk_16x16_53
+  - first:
+      213: 739670216500462395
+    second: FishIcons_n_junk_16x16_54
+  - first:
+      213: -700679368415198104
+    second: FishIcons_n_junk_16x16_55
+  - first:
+      213: -2504839230163487770
+    second: FishIcons_n_junk_16x16_56
+  - first:
+      213: 3781070139643434516
+    second: FishIcons_n_junk_16x16_57
+  - first:
+      213: -5981196778262919377
+    second: FishIcons_n_junk_16x16_58
+  - first:
+      213: -7038575367085446041
+    second: FishIcons_n_junk_16x16_59
+  - first:
+      213: 7648999028331899675
+    second: FishIcons_n_junk_16x16_60
+  - first:
+      213: -8410273771888286603
+    second: FishIcons_n_junk_16x16_61
+  - first:
+      213: 4587782728765137828
+    second: FishIcons_n_junk_16x16_62
+  - first:
+      213: 6452632195966581029
+    second: FishIcons_n_junk_16x16_63
+  - first:
+      213: -3808935314091102151
+    second: FishIcons_n_junk_16x16_64
+  - first:
+      213: -1277163588691637228
+    second: FishIcons_n_junk_16x16_65
+  - first:
+      213: -6719708026960929272
+    second: FishIcons_n_junk_16x16_66
+  - first:
+      213: 7389505553282724210
+    second: FishIcons_n_junk_16x16_67
+  - first:
+      213: -8640998748230872886
+    second: FishIcons_n_junk_16x16_68
+  - first:
+      213: -330054124324151003
+    second: FishIcons_n_junk_16x16_69
+  - first:
+      213: 4921304139340469229
+    second: FishIcons_n_junk_16x16_70
+  - first:
+      213: 1609572849368464799
+    second: FishIcons_n_junk_16x16_71
+  - first:
+      213: 2369482690592738088
+    second: FishIcons_n_junk_16x16_72
+  - first:
+      213: 3261899789735980178
+    second: FishIcons_n_junk_16x16_73
+  - first:
+      213: -8082880812207975025
+    second: FishIcons_n_junk_16x16_74
+  - first:
+      213: -4152943570578416109
+    second: FishIcons_n_junk_16x16_75
+  - first:
+      213: 4417057667790695683
+    second: FishIcons_n_junk_16x16_76
+  - first:
+      213: -651813167000309945
+    second: FishIcons_n_junk_16x16_77
+  - first:
+      213: 750398630454109218
+    second: FishIcons_n_junk_16x16_78
+  - first:
+      213: -5324871618938256615
+    second: FishIcons_n_junk_16x16_79
+  - first:
+      213: 6191610096100726944
+    second: FishIcons_n_junk_16x16_80
+  - first:
+      213: 2189008930758311974
+    second: FishIcons_n_junk_16x16_81
+  - first:
+      213: 9024076130269984491
+    second: FishIcons_n_junk_16x16_82
+  - first:
+      213: -9105264021057583469
+    second: FishIcons_n_junk_16x16_83
+  - first:
+      213: -1776880497595145190
+    second: FishIcons_n_junk_16x16_84
+  - first:
+      213: -2158882956351974883
+    second: FishIcons_n_junk_16x16_85
+  - first:
+      213: -2084515301382057154
+    second: FishIcons_n_junk_16x16_86
+  - first:
+      213: 7835746159496937768
+    second: FishIcons_n_junk_16x16_87
+  - first:
+      213: 927309030790343291
+    second: FishIcons_n_junk_16x16_88
+  - first:
+      213: 9161940404026322250
+    second: FishIcons_n_junk_16x16_89
+  - first:
+      213: 8463414363836187173
+    second: FishIcons_n_junk_16x16_90
+  - first:
+      213: -1342278590673475686
+    second: FishIcons_n_junk_16x16_91
+  - first:
+      213: -8393477659586346813
+    second: FishIcons_n_junk_16x16_92
+  - first:
+      213: 525533287416025872
+    second: FishIcons_n_junk_16x16_93
+  - first:
+      213: -5471259435545710762
+    second: FishIcons_n_junk_16x16_94
+  - first:
+      213: -887889006416963048
+    second: FishIcons_n_junk_16x16_95
+  - first:
+      213: 5094377212780736241
+    second: FishIcons_n_junk_16x16_96
+  - first:
+      213: -8109855569634114048
+    second: FishIcons_n_junk_16x16_97
+  - first:
+      213: 3736770095001732026
+    second: FishIcons_n_junk_16x16_98
+  - first:
+      213: -1544458196164668696
+    second: FishIcons_n_junk_16x16_99
+  - first:
+      213: 144022591754473909
+    second: FishIcons_n_junk_16x16_100
+  - first:
+      213: 3908366365418796016
+    second: FishIcons_n_junk_16x16_101
+  - first:
+      213: 7695478634844752608
+    second: FishIcons_n_junk_16x16_102
+  - first:
+      213: 5863216540287981676
+    second: FishIcons_n_junk_16x16_103
+  - first:
+      213: -4507385384764547537
+    second: FishIcons_n_junk_16x16_104
+  - first:
+      213: 6792910442878945695
+    second: FishIcons_n_junk_16x16_105
+  - first:
+      213: 7726034258676092711
+    second: FishIcons_n_junk_16x16_106
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31e4e4e22066440bd96fcc235b1f78fe
+      internalID: -723579831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_0_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 336
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c6118441555e4d3fb426ddd6f77dcea
+      internalID: -2106009076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_0_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 336
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4323d6b719c8740d1b1a8f19034d37ee
+      internalID: -1054935120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_0_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 336
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79c8796a439aa4310ba3b9c149b830ba
+      internalID: -1862297005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_0_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 336
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d40465d84170644d296732d63984238e
+      internalID: 948586460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_0_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 336
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37cf3ccb55a8b4717a7f78443c7fb1ca
+      internalID: -686325030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8402accf173bc40e4ae6568cf97557bb
+      internalID: 1697409714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_1_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 778d27f6278bc479bbb9ebf8fad0976b
+      internalID: 166281129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_1_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e95ba56420b3e4320bf43ba2f2d62857
+      internalID: 2143572379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_1_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47ad9f577c9a4b049c9167f686320c7
+      internalID: -297772825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_1_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94609f9b753494ec78dc000e45077329
+      internalID: 1465902989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_1_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 320
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 049ba92f80c4e4dde9946ece547f7dd1
+      internalID: 1995031291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c3a0202be3f84820a8c385b05f848ea
+      internalID: -646364634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_2_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a892b6b62aa456eaaca68c184d34ca
+      internalID: 1970759193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_2_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d25b282f6d9384649a1072f55cb53ce8
+      internalID: -1999507017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_2_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47fd6587a67d045e88208e2c4a83cb41
+      internalID: 807001346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_2_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f480155076f984f92a09550e1a94c056
+      internalID: 589610015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_2_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b53385c4114a9411aa91c2535a1b4697
+      internalID: 956331721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d65a8c335c086428382acf8380c63384
+      internalID: -108156453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_3_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc698cc96050046c4a0ec38184d28c4a
+      internalID: 842913014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_3_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42b597b564de441cbabe7803ccbd7b34
+      internalID: -1229162879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_3_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d3c8765ee4e4fd4bb0334ce0fc71bc
+      internalID: -385463564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_3_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d0900de9102d4e44bb06803f078a189
+      internalID: 960576887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_3_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36231448bbe06441ca23a608b081ab83
+      internalID: -1123359701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 569958d1f22fc4666a3f4a80240ded98
+      internalID: -614846702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_4_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ed9a32117d9741719c5e3da40b30cae
+      internalID: -389315838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_4_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 532d97075a90041e7ba2a5f3793a63b3
+      internalID: 684570752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_4_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b80e5d4c1b0814fde953305bc05514cf
+      internalID: -1605372332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_4_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffdb220d22b0f4f5dbfcbeac854fccc3
+      internalID: -918363912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_4_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b86c2de4ef7d54e12b6be972ced39a74
+      internalID: -1103127249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b9080660b7aa4472a421a528fc3febd
+      internalID: 201279745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_5_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 256
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be1817edcb5234671bad8a60fe049393
+      internalID: -652139487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_5_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 256
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce045e73ee15b4ec0aa636b4fb3ac675
+      internalID: -1325221763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_5_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 256
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 982633c32facd496eb2cdcd032655f23
+      internalID: -1427855358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_5_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca461b1d367434dd88e89da3bd75a93d
+      internalID: -944944444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_5_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 256
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65d466fe34bb04bad8c9d95af3ce8715
+      internalID: -377172773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92f878ee2b1e444e687a8b0dddcc6c53
+      internalID: -1179201404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_6_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 240
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aba6412749304b1cacb61614c4f3eb5
+      internalID: -2143243103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_6_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 240
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da5d1006ae754429bd9410f9dc42fce
+      internalID: 194796631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_6_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 240
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f495ecb43dbe420b8aabe5f0dbc67f3
+      internalID: -744205304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_6_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 240
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52e90b367dfd94cf4a71496794433a47
+      internalID: 1130808219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_6_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 240
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 188807dbb90264e21a74e05be62e64b1
+      internalID: 766424797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_7_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acd70fe74264b4bb784d4abcdcfb75cc
+      internalID: 1559067608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_7_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 224
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 056281ea66adc48f899d324b132bd9aa
+      internalID: 714941215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_7_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 224
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14707b7645996483880c7b9ceb8f4a5f
+      internalID: -491363241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_7_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 224
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07008a521b4be40e2aa68e8470b234b0
+      internalID: 1769222116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_7_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 224
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adb5609d2a4614be982a24386de7e546
+      internalID: -1650254733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_7_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 224
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cab9df3af18f54780ab3b9134b079c27
+      internalID: 1096509711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_8_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e114ba1a757248bab82581c6762bdb5
+      internalID: 1410919102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_8_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eceaee371bbb4fa6a55dc98a1fedff2
+      internalID: -643120899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_8_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7293d7bc06abd4241a5ebfc5f25030d2
+      internalID: 639256905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_8_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3624fbd47b11f4a2c9bc2a6dc67fe77e
+      internalID: 543180688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_8_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8c1e8b1547a405eb675e076d9dd03b
+      internalID: -2065501449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_8_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29160095a9ed840458c80d5ea9f9de79
+      internalID: -736801237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_9_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ef02f3cb2f5459aaeb7957ca0144c0
+      internalID: -90774031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_9_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76960f00119394c81b0f31dae4dff709
+      internalID: 1018454073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_9_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dba8b21a88c59456d8bd48fd32b097e3
+      internalID: 730790707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_9_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bb36517272db4ea7a522cc9171e7d19
+      internalID: -1680569301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_9_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 044ffd0399f004208a5eabec581a5e2b
+      internalID: 903880524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_9_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 701d66d0eeca045ef8ba4f13dcafaf1d
+      internalID: 75371115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_10_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 176
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da69923407c87435fadd761cc5e6b137
+      internalID: -40372706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_10_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 176
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da7b62e8bcd441939f9a89ccb9160f3
+      internalID: -1626794727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_10_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 176
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2658291d62ac34c43999d72e91a11e63
+      internalID: 609127466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_10_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 176
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 261a88a3dbe8a4d24bcbbe127bfc6f05
+      internalID: 1841521876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_10_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 176
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f902a5df7dca476e8bcd89e73c21742
+      internalID: -2070652016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_10_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 176
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55c1975a82b404ffe832ad19421c48ba
+      internalID: -855033077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_11_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8e49f0c6a7254c62bf851e761e8d5f0
+      internalID: 1658284758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_11_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 160
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fe191dd4bdfb4ccb8a54086ca7a5831
+      internalID: 1918891978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_11_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 160
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9906252ca076e47c9b83dade0cedfa5c
+      internalID: -1154485454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_11_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 160
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b262fc430fb947338426cbf3ab22b02
+      internalID: -543628670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_11_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71227169e2f0f42f2b34e45b6e5a753f
+      internalID: 1510167089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_11_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 160
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70a71125358a44d489651db2859bd2af
+      internalID: 619975912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_12_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a9be2d548194e30af5dc826bf7388e
+      internalID: 103496731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_12_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 144
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28d7aefc39ed4475a8d85cdaefa5d63f
+      internalID: 319279629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_12_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 144
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e9804f4ac124f0c9d6ce15c09fd92c
+      internalID: -856769137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_12_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f62073be25e42a2b92cbfc83241057
+      internalID: -949120090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_12_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 144
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84dbb2bb8637543d68f4cbbeda0e01dd
+      internalID: 1126106915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_12_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 144
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e664d1172d7e74abe9baae855a81bbde
+      internalID: 2018479431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_13_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec4017ec6fab40cf9bbbb645d9e8a4c
+      internalID: -2094456661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_13_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14685f542590d496f87921997850bd88
+      internalID: -1860460309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_13_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 256ddd3f860ef4f95a170b7c79b95440
+      internalID: -548939036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_13_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a8d445d541a4f9ca8f5076f9bb3a1b
+      internalID: -1600903432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_13_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d58c3e91d98b404a8503e63376e54b8
+      internalID: 1705410795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_13_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 786bf1ed8a00d4a28931f48844dbcf72
+      internalID: -227950649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_14_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92aa866ee84d2478bada4b25f6e0de83
+      internalID: 862957707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_14_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 376b0f0fbbcea4f629f7227c6f7a121c
+      internalID: -1768308896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_14_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d2d73a0ece446628d758c85e257d59
+      internalID: -1394441407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_14_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01b5d3f36f4724a6298f7e6cd340e258
+      internalID: -409058959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_14_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85289126569d44a9ca5aa0a45cd78630
+      internalID: -747797484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_14_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25434586fc0344cdcab4e08d9ec4a6c8
+      internalID: 1232665408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_15_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1ce44fb5e8c9482f9fc591136b8e526
+      internalID: -1707652735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_15_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327ce25b3493f464d85133507b94adaa
+      internalID: -1641417646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_15_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f59c3190deb94e30bbec2f8c2d8e27a
+      internalID: -161031083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_15_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b76dfccc0a82448abec6513ca743cbb
+      internalID: -570634623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_15_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfde49a8f43604fec9296511ebb3875a
+      internalID: -1661580991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_15_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71e611c0cb43847b5b852456d2ad28bd
+      internalID: 1836738731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_16_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6622ee34aad34c619242a67b1fafa73
+      internalID: -1372244253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_16_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c459b89ec74245e6bc3073ac0cc52bb
+      internalID: -824419342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_16_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41aa86a9d34c24de38aaf1653913ffca
+      internalID: 663996989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_16_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 328e201289f844b6cb5ad0f8950d20b2
+      internalID: -2024205446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_16_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3fb616b95c634d15a2ff0707098b849
+      internalID: -766460923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_16_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 856ba90516bff4f0bb515bb981ead433
+      internalID: 756403070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_17_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a611d98de2f4951a5bff357bd8cf9e
+      internalID: -1400483685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_17_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 719abd04f4bc9413aa1ccc9febcb6071
+      internalID: 569522584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_17_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e763572bae3df46698a3924c2d7201c6
+      internalID: -258446397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_17_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95b791ba27c3f4e369486cdaacfeaf59
+      internalID: 722049587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_17_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df8d23e3c3524a72b90e5b4c44f43f3
+      internalID: -1727581193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_17_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87e2ec1e8c253428f95d6667eebd133c
+      internalID: -890333267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_18_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55965d7fee65d4692b578d06e25a33bd
+      internalID: -1930600797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_18_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6859922aae284ce2b772dca18d85a50
+      internalID: 1573048615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_18_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca21bdb26123b473f80976fed8218af6
+      internalID: 1440584772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_18_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dc21da615c7b4500b6f5af6540d4cff
+      internalID: 524768437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_18_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74ebae7db06b64b27a7542b85ee8c9a0
+      internalID: -318310546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_18_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c7640678183a4e468c954d0873b2a76
+      internalID: -1413011243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_19_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c13c7ed8dddbe4076830dc277d04a088
+      internalID: 763249640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_19_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0a81331498a4984bda35d81f958442
+      internalID: 1777839242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_19_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90ff01dabddf7498e83656cd0846dbae
+      internalID: -200978056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_19_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99ae5f03c29854fa4a8c9b8d02352a77
+      internalID: -1447947235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_19_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadfa2d53257444659e0fd7587ee73e0
+      internalID: -632211264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_19_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5bc04ea363e5471388219117b5388dc
+      internalID: 397399476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_20_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41c2d7a8b8a2849f9bef6e978c67cc1a
+      internalID: 349251578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_20_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d0601ac7e7544b48a3a8bdebdc3fb31
+      internalID: -314506084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_20_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c503ae8c2942474699d94328dd9900d
+      internalID: 545156065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_20_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63d520549a78242ebb842d715493ca83
+      internalID: 325088149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_20_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620cbb11f21cf4c879e43c6c68be66f2
+      internalID: -750776940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_20_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bfa503443cff4e34a4d752499877c28
+      internalID: 1943908705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_21_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc544cca7494d4d7f97078409c085963
+      internalID: 853514050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_21_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb96cd0a3da54d13a33a5170fa7394c
+      internalID: -575257020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_21_2
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f7072f40675e47159b62e40ec15c4df
+      internalID: 1874501893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_21_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a452ae95a524c42aa4e7d78c0360fd
+      internalID: 1830727237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_21_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4b7c0b3812f4068973435d2ca17dc9
+      internalID: -55639525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FishIcons_n_junk_16x16_21_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3fcc0cce589a408285b4bd05df2defa
+      internalID: -2109217529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 203b638afa8ce4cde9917b20179ad830
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FishIcons_n_junk_16x16_0: 6122120205616221424
+      FishIcons_n_junk_16x16_0_0: -723579831
+      FishIcons_n_junk_16x16_0_1: -2106009076
+      FishIcons_n_junk_16x16_0_2: -1054935120
+      FishIcons_n_junk_16x16_0_3: -1862297005
+      FishIcons_n_junk_16x16_0_4: 948586460
+      FishIcons_n_junk_16x16_0_5: -686325030
+      FishIcons_n_junk_16x16_1: -6271303814658469587
+      FishIcons_n_junk_16x16_10: 7195354994633856005
+      FishIcons_n_junk_16x16_100: 144022591754473909
+      FishIcons_n_junk_16x16_101: 3908366365418796016
+      FishIcons_n_junk_16x16_102: 7695478634844752608
+      FishIcons_n_junk_16x16_103: 5863216540287981676
+      FishIcons_n_junk_16x16_104: -4507385384764547537
+      FishIcons_n_junk_16x16_105: 6792910442878945695
+      FishIcons_n_junk_16x16_106: 7726034258676092711
+      FishIcons_n_junk_16x16_10_0: -40372706
+      FishIcons_n_junk_16x16_10_1: -1626794727
+      FishIcons_n_junk_16x16_10_2: 609127466
+      FishIcons_n_junk_16x16_10_3: 1841521876
+      FishIcons_n_junk_16x16_10_4: -2070652016
+      FishIcons_n_junk_16x16_10_5: -855033077
+      FishIcons_n_junk_16x16_11: -640411682398073121
+      FishIcons_n_junk_16x16_11_0: 1658284758
+      FishIcons_n_junk_16x16_11_1: 1918891978
+      FishIcons_n_junk_16x16_11_2: -1154485454
+      FishIcons_n_junk_16x16_11_3: -543628670
+      FishIcons_n_junk_16x16_11_4: 1510167089
+      FishIcons_n_junk_16x16_11_5: 619975912
+      FishIcons_n_junk_16x16_12: 1164636673613328760
+      FishIcons_n_junk_16x16_12_0: 103496731
+      FishIcons_n_junk_16x16_12_1: 319279629
+      FishIcons_n_junk_16x16_12_2: -856769137
+      FishIcons_n_junk_16x16_12_3: -949120090
+      FishIcons_n_junk_16x16_12_4: 1126106915
+      FishIcons_n_junk_16x16_12_5: 2018479431
+      FishIcons_n_junk_16x16_13: 5088335549226134378
+      FishIcons_n_junk_16x16_13_0: -2094456661
+      FishIcons_n_junk_16x16_13_1: -1860460309
+      FishIcons_n_junk_16x16_13_2: -548939036
+      FishIcons_n_junk_16x16_13_3: -1600903432
+      FishIcons_n_junk_16x16_13_4: 1705410795
+      FishIcons_n_junk_16x16_13_5: -227950649
+      FishIcons_n_junk_16x16_14: 48876927775753036
+      FishIcons_n_junk_16x16_14_0: 862957707
+      FishIcons_n_junk_16x16_14_1: -1768308896
+      FishIcons_n_junk_16x16_14_2: -1394441407
+      FishIcons_n_junk_16x16_14_3: -409058959
+      FishIcons_n_junk_16x16_14_4: -747797484
+      FishIcons_n_junk_16x16_14_5: 1232665408
+      FishIcons_n_junk_16x16_15: -5881209966254797083
+      FishIcons_n_junk_16x16_15_0: -1707652735
+      FishIcons_n_junk_16x16_15_1: -1641417646
+      FishIcons_n_junk_16x16_15_2: -161031083
+      FishIcons_n_junk_16x16_15_3: -570634623
+      FishIcons_n_junk_16x16_15_4: -1661580991
+      FishIcons_n_junk_16x16_15_5: 1836738731
+      FishIcons_n_junk_16x16_16: -6579217957716627800
+      FishIcons_n_junk_16x16_16_0: -1372244253
+      FishIcons_n_junk_16x16_16_1: -824419342
+      FishIcons_n_junk_16x16_16_2: 663996989
+      FishIcons_n_junk_16x16_16_3: -2024205446
+      FishIcons_n_junk_16x16_16_4: -766460923
+      FishIcons_n_junk_16x16_16_5: 756403070
+      FishIcons_n_junk_16x16_17: 5811134768129786161
+      FishIcons_n_junk_16x16_17_0: -1400483685
+      FishIcons_n_junk_16x16_17_1: 569522584
+      FishIcons_n_junk_16x16_17_2: -258446397
+      FishIcons_n_junk_16x16_17_3: 722049587
+      FishIcons_n_junk_16x16_17_4: -1727581193
+      FishIcons_n_junk_16x16_17_5: -890333267
+      FishIcons_n_junk_16x16_18: -9142116583141484701
+      FishIcons_n_junk_16x16_18_0: -1930600797
+      FishIcons_n_junk_16x16_18_1: 1573048615
+      FishIcons_n_junk_16x16_18_2: 1440584772
+      FishIcons_n_junk_16x16_18_3: 524768437
+      FishIcons_n_junk_16x16_18_4: -318310546
+      FishIcons_n_junk_16x16_18_5: -1413011243
+      FishIcons_n_junk_16x16_19: 5469428572564640868
+      FishIcons_n_junk_16x16_19_0: 763249640
+      FishIcons_n_junk_16x16_19_1: 1777839242
+      FishIcons_n_junk_16x16_19_2: -200978056
+      FishIcons_n_junk_16x16_19_3: -1447947235
+      FishIcons_n_junk_16x16_19_4: -632211264
+      FishIcons_n_junk_16x16_19_5: 397399476
+      FishIcons_n_junk_16x16_1_0: 1697409714
+      FishIcons_n_junk_16x16_1_1: 166281129
+      FishIcons_n_junk_16x16_1_2: 2143572379
+      FishIcons_n_junk_16x16_1_3: -297772825
+      FishIcons_n_junk_16x16_1_4: 1465902989
+      FishIcons_n_junk_16x16_1_5: 1995031291
+      FishIcons_n_junk_16x16_2: -8896953490241840398
+      FishIcons_n_junk_16x16_20: -4958211641124523504
+      FishIcons_n_junk_16x16_20_0: 349251578
+      FishIcons_n_junk_16x16_20_1: -314506084
+      FishIcons_n_junk_16x16_20_2: 545156065
+      FishIcons_n_junk_16x16_20_3: 325088149
+      FishIcons_n_junk_16x16_20_4: -750776940
+      FishIcons_n_junk_16x16_20_5: 1943908705
+      FishIcons_n_junk_16x16_21: 590352018571408938
+      FishIcons_n_junk_16x16_21_0: 853514050
+      FishIcons_n_junk_16x16_21_1: -575257020
+      FishIcons_n_junk_16x16_21_2: 1874501893
+      FishIcons_n_junk_16x16_21_3: 1830727237
+      FishIcons_n_junk_16x16_21_4: -55639525
+      FishIcons_n_junk_16x16_21_5: -2109217529
+      FishIcons_n_junk_16x16_22: -2234615413218588022
+      FishIcons_n_junk_16x16_23: 243122445826909482
+      FishIcons_n_junk_16x16_24: -2735772604806598854
+      FishIcons_n_junk_16x16_25: -404825830193229716
+      FishIcons_n_junk_16x16_26: -5447567835230737725
+      FishIcons_n_junk_16x16_27: -9094283510445886266
+      FishIcons_n_junk_16x16_28: 3814202381595258789
+      FishIcons_n_junk_16x16_29: 4553861065264490944
+      FishIcons_n_junk_16x16_2_0: -646364634
+      FishIcons_n_junk_16x16_2_1: 1970759193
+      FishIcons_n_junk_16x16_2_2: -1999507017
+      FishIcons_n_junk_16x16_2_3: 807001346
+      FishIcons_n_junk_16x16_2_4: 589610015
+      FishIcons_n_junk_16x16_2_5: 956331721
+      FishIcons_n_junk_16x16_3: -1959226669488065410
+      FishIcons_n_junk_16x16_30: -7839839026543949375
+      FishIcons_n_junk_16x16_31: 3830793174627405162
+      FishIcons_n_junk_16x16_32: -1930456679119420709
+      FishIcons_n_junk_16x16_33: -6950108151618463100
+      FishIcons_n_junk_16x16_34: 4194821791142111705
+      FishIcons_n_junk_16x16_35: 6672610784842793071
+      FishIcons_n_junk_16x16_36: 1606495098867488770
+      FishIcons_n_junk_16x16_37: -928782605387621564
+      FishIcons_n_junk_16x16_38: -3990883904403611881
+      FishIcons_n_junk_16x16_39: -488609509319407257
+      FishIcons_n_junk_16x16_3_0: -108156453
+      FishIcons_n_junk_16x16_3_1: 842913014
+      FishIcons_n_junk_16x16_3_2: -1229162879
+      FishIcons_n_junk_16x16_3_3: -385463564
+      FishIcons_n_junk_16x16_3_4: 960576887
+      FishIcons_n_junk_16x16_3_5: -1123359701
+      FishIcons_n_junk_16x16_4: 1938176771684491325
+      FishIcons_n_junk_16x16_40: 5099760952240286310
+      FishIcons_n_junk_16x16_41: -485202892672175201
+      FishIcons_n_junk_16x16_42: -6466216077232048774
+      FishIcons_n_junk_16x16_43: 3216033389569513523
+      FishIcons_n_junk_16x16_44: -7618620631378880326
+      FishIcons_n_junk_16x16_45: 655482061440986211
+      FishIcons_n_junk_16x16_46: -363617523269348828
+      FishIcons_n_junk_16x16_47: -1435793034157116574
+      FishIcons_n_junk_16x16_48: -7123930424784572309
+      FishIcons_n_junk_16x16_49: 158826040907187397
+      FishIcons_n_junk_16x16_4_0: -614846702
+      FishIcons_n_junk_16x16_4_1: -389315838
+      FishIcons_n_junk_16x16_4_2: 684570752
+      FishIcons_n_junk_16x16_4_3: -1605372332
+      FishIcons_n_junk_16x16_4_4: -918363912
+      FishIcons_n_junk_16x16_4_5: -1103127249
+      FishIcons_n_junk_16x16_5: -1519877413945865916
+      FishIcons_n_junk_16x16_50: -4814376869825667286
+      FishIcons_n_junk_16x16_51: -4663753146587121015
+      FishIcons_n_junk_16x16_52: -4836467502091265546
+      FishIcons_n_junk_16x16_53: -7899909837128130045
+      FishIcons_n_junk_16x16_54: 739670216500462395
+      FishIcons_n_junk_16x16_55: -700679368415198104
+      FishIcons_n_junk_16x16_56: -2504839230163487770
+      FishIcons_n_junk_16x16_57: 3781070139643434516
+      FishIcons_n_junk_16x16_58: -5981196778262919377
+      FishIcons_n_junk_16x16_59: -7038575367085446041
+      FishIcons_n_junk_16x16_5_0: 201279745
+      FishIcons_n_junk_16x16_5_1: -652139487
+      FishIcons_n_junk_16x16_5_2: -1325221763
+      FishIcons_n_junk_16x16_5_3: -1427855358
+      FishIcons_n_junk_16x16_5_4: -944944444
+      FishIcons_n_junk_16x16_5_5: -377172773
+      FishIcons_n_junk_16x16_6: 8102516242394344185
+      FishIcons_n_junk_16x16_60: 7648999028331899675
+      FishIcons_n_junk_16x16_61: -8410273771888286603
+      FishIcons_n_junk_16x16_62: 4587782728765137828
+      FishIcons_n_junk_16x16_63: 6452632195966581029
+      FishIcons_n_junk_16x16_64: -3808935314091102151
+      FishIcons_n_junk_16x16_65: -1277163588691637228
+      FishIcons_n_junk_16x16_66: -6719708026960929272
+      FishIcons_n_junk_16x16_67: 7389505553282724210
+      FishIcons_n_junk_16x16_68: -8640998748230872886
+      FishIcons_n_junk_16x16_69: -330054124324151003
+      FishIcons_n_junk_16x16_6_0: -1179201404
+      FishIcons_n_junk_16x16_6_1: -2143243103
+      FishIcons_n_junk_16x16_6_2: 194796631
+      FishIcons_n_junk_16x16_6_3: -744205304
+      FishIcons_n_junk_16x16_6_4: 1130808219
+      FishIcons_n_junk_16x16_6_5: 766424797
+      FishIcons_n_junk_16x16_7: -357963820488679345
+      FishIcons_n_junk_16x16_70: 4921304139340469229
+      FishIcons_n_junk_16x16_71: 1609572849368464799
+      FishIcons_n_junk_16x16_72: 2369482690592738088
+      FishIcons_n_junk_16x16_73: 3261899789735980178
+      FishIcons_n_junk_16x16_74: -8082880812207975025
+      FishIcons_n_junk_16x16_75: -4152943570578416109
+      FishIcons_n_junk_16x16_76: 4417057667790695683
+      FishIcons_n_junk_16x16_77: -651813167000309945
+      FishIcons_n_junk_16x16_78: 750398630454109218
+      FishIcons_n_junk_16x16_79: -5324871618938256615
+      FishIcons_n_junk_16x16_7_0: 1559067608
+      FishIcons_n_junk_16x16_7_1: 714941215
+      FishIcons_n_junk_16x16_7_2: -491363241
+      FishIcons_n_junk_16x16_7_3: 1769222116
+      FishIcons_n_junk_16x16_7_4: -1650254733
+      FishIcons_n_junk_16x16_7_5: 1096509711
+      FishIcons_n_junk_16x16_8: -2797195917852690320
+      FishIcons_n_junk_16x16_80: 6191610096100726944
+      FishIcons_n_junk_16x16_81: 2189008930758311974
+      FishIcons_n_junk_16x16_82: 9024076130269984491
+      FishIcons_n_junk_16x16_83: -9105264021057583469
+      FishIcons_n_junk_16x16_84: -1776880497595145190
+      FishIcons_n_junk_16x16_85: -2158882956351974883
+      FishIcons_n_junk_16x16_86: -2084515301382057154
+      FishIcons_n_junk_16x16_87: 7835746159496937768
+      FishIcons_n_junk_16x16_88: 927309030790343291
+      FishIcons_n_junk_16x16_89: 9161940404026322250
+      FishIcons_n_junk_16x16_8_0: 1410919102
+      FishIcons_n_junk_16x16_8_1: -643120899
+      FishIcons_n_junk_16x16_8_2: 639256905
+      FishIcons_n_junk_16x16_8_3: 543180688
+      FishIcons_n_junk_16x16_8_4: -2065501449
+      FishIcons_n_junk_16x16_8_5: -736801237
+      FishIcons_n_junk_16x16_9: 6079718096844800078
+      FishIcons_n_junk_16x16_90: 8463414363836187173
+      FishIcons_n_junk_16x16_91: -1342278590673475686
+      FishIcons_n_junk_16x16_92: -8393477659586346813
+      FishIcons_n_junk_16x16_93: 525533287416025872
+      FishIcons_n_junk_16x16_94: -5471259435545710762
+      FishIcons_n_junk_16x16_95: -887889006416963048
+      FishIcons_n_junk_16x16_96: 5094377212780736241
+      FishIcons_n_junk_16x16_97: -8109855569634114048
+      FishIcons_n_junk_16x16_98: 3736770095001732026
+      FishIcons_n_junk_16x16_99: -1544458196164668696
+      FishIcons_n_junk_16x16_9_0: -90774031
+      FishIcons_n_junk_16x16_9_1: 1018454073
+      FishIcons_n_junk_16x16_9_2: 730790707
+      FishIcons_n_junk_16x16_9_3: -1680569301
+      FishIcons_n_junk_16x16_9_4: 903880524
+      FishIcons_n_junk_16x16_9_5: 75371115
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
