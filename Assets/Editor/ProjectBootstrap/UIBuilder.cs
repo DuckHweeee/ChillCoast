@@ -48,6 +48,11 @@ namespace ProjectBootstrap
         // Sprites live in Assets/Game/UI/Pack (generated 9-slices, PPU 100). The pack is drawn at
         // native pixels; PackScale renders each art pixel as 2 canvas px so frames read as chunky
         // as the world tiles. Thin bars keep 1:1 so their borders still fit.
+        // Journal grid shape, shared with LogicTests so the roster can never outgrow it unnoticed.
+        public const int JournalColumns = 11;
+        public const int JournalRows = 5;
+        public const int JournalCells = JournalColumns * JournalRows;
+
         const string PackDir = "Assets/Game/UI/Pack";
         public const float PackScale = 0.5f;   // Image.pixelsPerUnitMultiplier — 0.5 = 2x
 
@@ -361,27 +366,28 @@ namespace ProjectBootstrap
 
         static GameObject BuildJournalPanel(RectTransform canvas, UIManager uiManager, out JournalPanel journal)
         {
-            var panel = MakeOverlay("JournalPanel", canvas, new Vector2(700f, 470f), "Sổ tay cá", out var card);
+            var panel = MakeOverlay("JournalPanel", canvas, new Vector2(840f, 500f), "Sổ tay cá", out var card);
             journal = panel.AddComponent<JournalPanel>();
 
             journal.counter = MakeText("Counter", card, "Đã sưu tầm 0/0 loài", 23, Sand, TextAnchor.MiddleCenter);
-            Place(journal.counter.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -52f), new Vector2(640f, 24f));
+            Place(journal.counter.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -52f), new Vector2(800f, 24f));
 
-            // 9 x 4 = 36 entries at 72x70 (+4 gaps) = 680x292, inside a 680x320 container — room for
-            // the 33 non-junk species. SceneVerifier checks the fit against the live roster.
+            // 11 x 5 = 55 entries at 70x68 (+4 gaps) = 810x356, inside an 820x360 container — room for
+            // the 46 non-junk species (rod + dive) with spare rows. SceneVerifier checks the fit
+            // against the live roster, so adding fish will fail the build before it reaches a player.
             var container = NewRect("GridContainer", card);
-            Place(container, TopCenter, TopCenter, TopCenter, new Vector2(0f, -80f), new Vector2(680f, 320f));
+            Place(container, TopCenter, TopCenter, TopCenter, new Vector2(0f, -80f), new Vector2(820f, 360f));
 
             var grid = NewRect("Grid", container);
             Stretch(grid);
             var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(72f, 70f);
+            layout.cellSize = new Vector2(70f, 68f);
             layout.spacing = new Vector2(4f, 4f);
             layout.startCorner = GridLayoutGroup.Corner.UpperLeft;
             layout.startAxis = GridLayoutGroup.Axis.Horizontal;
             layout.childAlignment = TextAnchor.UpperCenter;
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 9;
+            layout.constraintCount = JournalColumns;
             journal.grid = grid;
 
             // Template must stay a child of grid and stay active: JournalPanel.Refresh()
@@ -391,7 +397,7 @@ namespace ProjectBootstrap
             Place(entryIcon.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -5f), new Vector2(38f, 38f));
             entryIcon.preserveAspect = true;
             var entryLabel = MakeText("Label", entry.transform, "???", 15, new Color(1f, 1f, 1f, 0.4f), TextAnchor.UpperCenter); // child 1
-            Place(entryLabel.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 2f), new Vector2(70f, 22f));
+            Place(entryLabel.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 2f), new Vector2(68f, 22f));
             journal.entryTemplate = entry.gameObject;
 
             var close = MakeButton("CloseButton", card, "Đóng", out _);
