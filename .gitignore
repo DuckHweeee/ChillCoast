@@ -110,3 +110,10 @@ InitTestScene*.unity*
 
 # macOS
 .DS_Store
+
+# OS / tool noise
+.DS_Store
+.DS_Store.meta
+
+# Studio session logs are per-machine scratch
+/production/session-logs/
