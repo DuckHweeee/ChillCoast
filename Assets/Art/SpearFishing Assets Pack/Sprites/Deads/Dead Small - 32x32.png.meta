@@ -1,0 +1,2534 @@
+fileFormatVersion: 2
+guid: 5cc851f2eaa0347369d4552e139da652
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 956906125778953700
+    second: Dead Small - 32x32_0
+  - first:
+      213: -2022443947644283103
+    second: Dead Small - 32x32_1
+  - first:
+      213: 1150543011614891088
+    second: Dead Small - 32x32_2
+  - first:
+      213: -1312468071946445288
+    second: Dead Small - 32x32_3
+  - first:
+      213: -1820546470446529335
+    second: Dead Small - 32x32_4
+  - first:
+      213: 2752687960412550488
+    second: Dead Small - 32x32_5
+  - first:
+      213: -7009524519711105316
+    second: Dead Small - 32x32_6
+  - first:
+      213: -8803495799644888851
+    second: Dead Small - 32x32_7
+  - first:
+      213: 6638354113169899487
+    second: Dead Small - 32x32_8
+  - first:
+      213: 2581714406097884884
+    second: Dead Small - 32x32_9
+  - first:
+      213: 4682885661127569658
+    second: Dead Small - 32x32_10
+  - first:
+      213: -6018738207352274332
+    second: Dead Small - 32x32_11
+  - first:
+      213: 6369797815086610307
+    second: Dead Small - 32x32_12
+  - first:
+      213: 713214598264720417
+    second: Dead Small - 32x32_13
+  - first:
+      213: 3994304133726043378
+    second: Dead Small - 32x32_14
+  - first:
+      213: 1356062500681659837
+    second: Dead Small - 32x32_15
+  - first:
+      213: 859408125022317009
+    second: Dead Small - 32x32_16
+  - first:
+      213: -2006630662999307402
+    second: Dead Small - 32x32_17
+  - first:
+      213: 370896071410033000
+    second: Dead Small - 32x32_18
+  - first:
+      213: 5884700977845251753
+    second: Dead Small - 32x32_19
+  - first:
+      213: -3182249961953022602
+    second: Dead Small - 32x32_20
+  - first:
+      213: -6367035283336122211
+    second: Dead Small - 32x32_21
+  - first:
+      213: 2983677006024601191
+    second: Dead Small - 32x32_22
+  - first:
+      213: -6796818504285537384
+    second: Dead Small - 32x32_23
+  - first:
+      213: 3994387963977248821
+    second: Dead Small - 32x32_24
+  - first:
+      213: -6677204820280979208
+    second: Dead Small - 32x32_25
+  - first:
+      213: -5962852074499331318
+    second: Dead Small - 32x32_26
+  - first:
+      213: 8169794169993761524
+    second: Dead Small - 32x32_27
+  - first:
+      213: 1389985708668116158
+    second: Dead Small - 32x32_28
+  - first:
+      213: 8721420703533867640
+    second: Dead Small - 32x32_29
+  - first:
+      213: 5956767161560025475
+    second: Dead Small - 32x32_30
+  - first:
+      213: -6202070702584202631
+    second: Dead Small - 32x32_31
+  - first:
+      213: -6785168866953280341
+    second: Dead Small - 32x32_32
+  - first:
+      213: 7211764592009297627
+    second: Dead Small - 32x32_33
+  - first:
+      213: -3421341491650808152
+    second: Dead Small - 32x32_34
+  - first:
+      213: 6400289470308779384
+    second: Dead Small - 32x32_35
+  - first:
+      213: 738140853254244645
+    second: Dead Small - 32x32_36
+  - first:
+      213: -5793884908954365623
+    second: Dead Small - 32x32_37
+  - first:
+      213: -6838255985744611212
+    second: Dead Small - 32x32_38
+  - first:
+      213: -543785343324941365
+    second: Dead Small - 32x32_39
+  - first:
+      213: -8047065356714011243
+    second: Dead Small - 32x32_40
+  - first:
+      213: 7900215660441127790
+    second: Dead Small - 32x32_41
+  - first:
+      213: 2390329765672504885
+    second: Dead Small - 32x32_42
+  - first:
+      213: 7605126528775609371
+    second: Dead Small - 32x32_43
+  - first:
+      213: -3744806072653756769
+    second: Dead Small - 32x32_44
+  - first:
+      213: -8156748973274961543
+    second: Dead Small - 32x32_45
+  - first:
+      213: -2504404390923471100
+    second: Dead Small - 32x32_46
+  - first:
+      213: -7084191588395772328
+    second: Dead Small - 32x32_47
+  - first:
+      213: -8348964557419064929
+    second: Dead Small - 32x32_48
+  - first:
+      213: 7170907209234661439
+    second: Dead Small - 32x32_49
+  - first:
+      213: 2488048670515219713
+    second: Dead Small - 32x32_50
+  - first:
+      213: -6546142952571462688
+    second: Dead Small - 32x32_51
+  - first:
+      213: 1020547455454208531
+    second: Dead Small - 32x32_52
+  - first:
+      213: 6799306469331859791
+    second: Dead Small - 32x32_53
+  - first:
+      213: -5111703284445407202
+    second: Dead Small - 32x32_54
+  - first:
+      213: 6108906611187116497
+    second: Dead Small - 32x32_55
+  - first:
+      213: -5255704761243615834
+    second: Dead Small - 32x32_56
+  - first:
+      213: 3065239119448599409
+    second: Dead Small - 32x32_57
+  - first:
+      213: 2286643437852790395
+    second: Dead Small - 32x32_58
+  - first:
+      213: 8937748759798159398
+    second: Dead Small - 32x32_59
+  - first:
+      213: -710793190240550735
+    second: Dead Small - 32x32_60
+  - first:
+      213: 7460153955596908814
+    second: Dead Small - 32x32_61
+  - first:
+      213: -837152667840545824
+    second: Dead Small - 32x32_62
+  - first:
+      213: -4922124120343707565
+    second: Dead Small - 32x32_63
+  - first:
+      213: 6266358463597319736
+    second: Dead Small - 32x32_64
+  - first:
+      213: -3273525928509447170
+    second: Dead Small - 32x32_65
+  - first:
+      213: 8887189398544533770
+    second: Dead Small - 32x32_66
+  - first:
+      213: -6974308729035624784
+    second: Dead Small - 32x32_67
+  - first:
+      213: -644025766497066322
+    second: Dead Small - 32x32_68
+  - first:
+      213: 2645920329291661439
+    second: Dead Small - 32x32_69
+  - first:
+      213: -5909907570011130453
+    second: Dead Small - 32x32_70
+  - first:
+      213: 3779396510437732539
+    second: Dead Small - 32x32_71
+  - first:
+      213: -2707792043944770667
+    second: Dead Small - 32x32_72
+  - first:
+      213: 1904827541675331528
+    second: Dead Small - 32x32_73
+  - first:
+      213: -8696288598905762135
+    second: Dead Small - 32x32_74
+  - first:
+      213: -916619925184874883
+    second: Dead Small - 32x32_75
+  - first:
+      213: -7152413039216974395
+    second: Dead Small - 32x32_76
+  - first:
+      213: -7416919059359923803
+    second: Dead Small - 32x32_77
+  - first:
+      213: -787921834983932233
+    second: Dead Small - 32x32_78
+  - first:
+      213: 8973132289522835109
+    second: Dead Small - 32x32_79
+  - first:
+      213: 7900767915150463363
+    second: Dead Small - 32x32_80
+  - first:
+      213: 8213852306232650315
+    second: Dead Small - 32x32_81
+  - first:
+      213: 3018521232784307139
+    second: Dead Small - 32x32_82
+  - first:
+      213: -7951322920122587167
+    second: Dead Small - 32x32_83
+  - first:
+      213: -7127625939613859813
+    second: Dead Small - 32x32_84
+  - first:
+      213: -8067544583214574420
+    second: Dead Small - 32x32_85
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dead Small - 32x32_0_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 544
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1780ef0dc88724196a1e5b1c4433c303
+      internalID: -639556389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_0_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 544
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d2544d992e4141d39db9671db9060f2
+      internalID: -1627342858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_0_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 544
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abc078f06febc4bc2a07a3b703c5e0d1
+      internalID: 55417902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_0_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 544
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5838c3d9a14394e4880411d757f42c03
+      internalID: 1498280798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bfb945284db7495d875a6a34402285e
+      internalID: -7660344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_1_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 512
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4221d0e07962e4d959ff74f630b3edde
+      internalID: 1702949577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_1_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 512
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be5048e9a2bc645e7b624372f0b41474
+      internalID: 452167217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_1_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 512
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efabafaeaab4440248fec551f9472bc8
+      internalID: -1660616985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_1_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3756a10b4f71348319794b9e50e07f65
+      internalID: 1797770843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a337745e47744932a11f061205ef6e9
+      internalID: 1718716556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_2_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 480
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0963a0f171ab4378b796e5f4c744770
+      internalID: -431651353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_2_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 480
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a7844dec3e1245c98d7ecb8d1e65e8a
+      internalID: -2092100016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_2_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d71a26b77a9d4ec4852104974824e16
+      internalID: 79580595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_2_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 480
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a5f169cc0bb4facbc0950fb259edc6
+      internalID: 996535150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e4718d8f78f54fcd90356af9f7cc09e
+      internalID: 362999731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_3_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 448
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a09023927d3c4bf0b0f2e6521a1ad4b
+      internalID: 1198162986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_3_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 448
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e27a5e85334437ab29c930dc947bb6
+      internalID: -84722592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_3_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 448
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b53d97d760d754ecb88c2444afb334d0
+      internalID: -1083186164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_3_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 448
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e22d87481a34a48e09e3634dc9cd6943
+      internalID: -1727240253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4586637f66e474c3298dbf2434b62265
+      internalID: 2023736651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_4_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 416
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f1b383808ab74cbd8ffa55973122a19
+      internalID: 1346190155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_4_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 416
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 641a1c4b674214a9ebdca78880cb789e
+      internalID: 1485521638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_4_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 416
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c45c0fea0b004659839a267d8c58f29
+      internalID: 1268684186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_4_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 416
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2486858b136b844e2b84c61b049d01c0
+      internalID: -575833991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec8d837b3bb474c36afdb46b065c7fa2
+      internalID: 799650587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_5_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 384
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c17ff639b82fb47d5ac40279754847a6
+      internalID: 904238929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_5_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ad736b60cbb04c5ab8369e88f908d1e
+      internalID: -1562735149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_5_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 384
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74687a2b4607b4e288d05e77090bd19d
+      internalID: -1986414801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_5_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 340d3275bbca94dd09bbb5c85d542397
+      internalID: 108150489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 352
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8dac645e50704915a2040c0f88f7f87
+      internalID: -1144851293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_6_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 352
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d521c0c97144a479de333eb6d54fd4
+      internalID: -87935472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_6_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 352
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce5a94895d5fa457697183d40e47e712
+      internalID: -1411125945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_6_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 352
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ba420a8a3ec4f61a8698f2ba1ebbe3
+      internalID: -184558375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_6_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 352
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fd15262421f6439da15924405cf6ef4
+      internalID: -267266087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_7_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bbb6c660da5b49d095d365a544fcefd
+      internalID: 636880863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_7_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 320
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c96ed4a2ad00e48c7896b250748cf589
+      internalID: 1833489186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_7_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29975f0704a4f467595ad3272442d5af
+      internalID: 205716105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_7_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 320
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 790fe759308a640b2b4db66040836f35
+      internalID: 257373302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_7_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 320
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa8c65fda254349f19ce2fe177d96aa1
+      internalID: 1613377234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_8_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7304e75897fc24626967e4b2a7325b7f
+      internalID: -1610652906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_8_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 288
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 059c5352975984ae3bf7954c4513d5c0
+      internalID: -608034182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_8_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 288
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8697afc5efc4436ea05da4f0ecb65ad
+      internalID: 1589552544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_8_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2babfe36c3a6d4b0fb13cc323ec2574d
+      internalID: 315837294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_8_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 288
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f20f1e905753405c975fc15fde9c036
+      internalID: -1210150408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_9_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b9b17e7d8e96403ca4357161762122c
+      internalID: -1260071017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_9_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 256
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7780d7ef66cf7498895a0ba7e6ecf61b
+      internalID: 1972932147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_9_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a2646134de14498b9ce119496d45d28
+      internalID: -1706664591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_9_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 256
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afadf2d8a2dac4fe5a841b6588c07218
+      internalID: -880232591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_9_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5248685f25c24b9fb385fa3a5cda0c8
+      internalID: 702892770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_10_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40cce1d365556475b867424972d9fe0f
+      internalID: 1514188314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_10_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f35d01a94a467416f9b036f50c7d633a
+      internalID: -1500838556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_10_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b7980ee68554ecbab0a826aaf74a06
+      internalID: -528995604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_10_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f419564afe9bd49059938d8bb60a05e9
+      internalID: -1680163522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_10_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f89610f201e0451d8b7d8227e540eff
+      internalID: -805708735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_11_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bcc74499860c40f582a0027a87c605f
+      internalID: -1296882643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_11_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50294a366189741079d37b188ff82cc9
+      internalID: -2029349324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_11_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30033e1a041324b7f82ae4db2e57d1c2
+      internalID: 1466363334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_11_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc2f27d2da7a4abcb9ae5437020f364
+      internalID: -1265300397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_11_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3ac6ad819054ca58518294fc04176a
+      internalID: -1240072814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_12_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bde066d513bd845a5a1017b232236e8d
+      internalID: 1262928500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_12_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c741909a1c33f4a1c927878c1dcef5bd
+      internalID: 1070043616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_12_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 194c8e85a3a8a488ca46db5718ff54fc
+      internalID: 139816362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_12_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1555f731aad244ffcbd618627df7e7f7
+      internalID: -496073764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_12_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a43c73d08f088424b8082276bd536f19
+      internalID: 181154942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_13_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc00fc6a48ac4450c9e67fdf82934ff6
+      internalID: -557519812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_13_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d2eccb7eb9d41ee806140cffa9c292
+      internalID: -164139614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_13_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1df7fcd53ffe4b47b61e382d7309d17
+      internalID: -1799048227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_13_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae9d95d191607432593970a0d3a6c515
+      internalID: -949070177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_13_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21cb35fa0839749ac8001ff4e162936d
+      internalID: 80297736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_14_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3424a69dad5374add9f65c39e5974243
+      internalID: -696240534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_14_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0e84d9660344bd3baefd70f8169292
+      internalID: -1993774112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_14_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aa4e82b0c4904c5ea450eaf6f95ad79
+      internalID: 1940807322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_14_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab0029821dafb457e9b23f327a4440b3
+      internalID: -1791119454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_14_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fcfce07dec5640479f96527dcf860de
+      internalID: 906569393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_15_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55535a1bc531342dd92cc1e100859e42
+      internalID: 1987027876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_15_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e4f370fa3a204f8e8e8ea3257de20da
+      internalID: 1107149303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_15_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d749b504712f4fe586c05b94b730b60
+      internalID: -194625815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_15_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b2bdf8e0f84742e2aaba003d6c1a95c
+      internalID: -1871696963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_15_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e180f3abda5240f3aee2345f1f26af5
+      internalID: -1426154632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_16_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d4226b9fdbf248e2838bf619902a3d9
+      internalID: 1791853559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_16_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5af5130e5fcde4838bbfb8e0d66453dc
+      internalID: 98025441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_16_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3633d24bbbc974e1188901eb861b28c1
+      internalID: -1696606527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_16_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf5299a606dbf467a866a1c64e12e4bd
+      internalID: 377234522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_16_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6b704ebb126a40c994aade1a4cca090
+      internalID: -766929594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_17_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0066e75a76f40808e4e0b7add717f2
+      internalID: -655761218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_17_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df77ad433ec74e8084094038aaeec41
+      internalID: -744440279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_17_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d16c513b82b491c99f5181ed800037
+      internalID: -1890189698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_17_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb5e970bba87d4343a9642a3f6389d88
+      internalID: -456532908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dead Small - 32x32_17_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95214f9e6d1104d50850b42f6f62b8a5
+      internalID: 184910397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 11496893e49bb4a4ea1dba7c63db6632
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dead Small - 32x32_0: 956906125778953700
+      Dead Small - 32x32_0_1: -639556389
+      Dead Small - 32x32_0_2: -1627342858
+      Dead Small - 32x32_0_3: 55417902
+      Dead Small - 32x32_0_4: 1498280798
+      Dead Small - 32x32_1: -2022443947644283103
+      Dead Small - 32x32_10: 4682885661127569658
+      Dead Small - 32x32_10_0: 1514188314
+      Dead Small - 32x32_10_1: -1500838556
+      Dead Small - 32x32_10_2: -528995604
+      Dead Small - 32x32_10_3: -1680163522
+      Dead Small - 32x32_10_4: -805708735
+      Dead Small - 32x32_11: -6018738207352274332
+      Dead Small - 32x32_11_0: -1296882643
+      Dead Small - 32x32_11_1: -2029349324
+      Dead Small - 32x32_11_2: 1466363334
+      Dead Small - 32x32_11_3: -1265300397
+      Dead Small - 32x32_11_4: -1240072814
+      Dead Small - 32x32_12: 6369797815086610307
+      Dead Small - 32x32_12_0: 1262928500
+      Dead Small - 32x32_12_1: 1070043616
+      Dead Small - 32x32_12_2: 139816362
+      Dead Small - 32x32_12_3: -496073764
+      Dead Small - 32x32_12_4: 181154942
+      Dead Small - 32x32_13: 713214598264720417
+      Dead Small - 32x32_13_0: -557519812
+      Dead Small - 32x32_13_1: -164139614
+      Dead Small - 32x32_13_2: -1799048227
+      Dead Small - 32x32_13_3: -949070177
+      Dead Small - 32x32_13_4: 80297736
+      Dead Small - 32x32_14: 3994304133726043378
+      Dead Small - 32x32_14_0: -696240534
+      Dead Small - 32x32_14_1: -1993774112
+      Dead Small - 32x32_14_2: 1940807322
+      Dead Small - 32x32_14_3: -1791119454
+      Dead Small - 32x32_14_4: 906569393
+      Dead Small - 32x32_15: 1356062500681659837
+      Dead Small - 32x32_15_0: 1987027876
+      Dead Small - 32x32_15_1: 1107149303
+      Dead Small - 32x32_15_2: -194625815
+      Dead Small - 32x32_15_3: -1871696963
+      Dead Small - 32x32_15_4: -1426154632
+      Dead Small - 32x32_16: 859408125022317009
+      Dead Small - 32x32_16_0: 1791853559
+      Dead Small - 32x32_16_1: 98025441
+      Dead Small - 32x32_16_2: -1696606527
+      Dead Small - 32x32_16_3: 377234522
+      Dead Small - 32x32_16_4: -766929594
+      Dead Small - 32x32_17: -2006630662999307402
+      Dead Small - 32x32_17_0: -655761218
+      Dead Small - 32x32_17_1: -744440279
+      Dead Small - 32x32_17_2: -1890189698
+      Dead Small - 32x32_17_3: -456532908
+      Dead Small - 32x32_17_4: 184910397
+      Dead Small - 32x32_18: 370896071410033000
+      Dead Small - 32x32_19: 5884700977845251753
+      Dead Small - 32x32_1_0: -7660344
+      Dead Small - 32x32_1_1: 1702949577
+      Dead Small - 32x32_1_2: 452167217
+      Dead Small - 32x32_1_3: -1660616985
+      Dead Small - 32x32_1_4: 1797770843
+      Dead Small - 32x32_2: 1150543011614891088
+      Dead Small - 32x32_20: -3182249961953022602
+      Dead Small - 32x32_21: -6367035283336122211
+      Dead Small - 32x32_22: 2983677006024601191
+      Dead Small - 32x32_23: -6796818504285537384
+      Dead Small - 32x32_24: 3994387963977248821
+      Dead Small - 32x32_25: -6677204820280979208
+      Dead Small - 32x32_26: -5962852074499331318
+      Dead Small - 32x32_27: 8169794169993761524
+      Dead Small - 32x32_28: 1389985708668116158
+      Dead Small - 32x32_29: 8721420703533867640
+      Dead Small - 32x32_2_0: 1718716556
+      Dead Small - 32x32_2_1: -431651353
+      Dead Small - 32x32_2_2: -2092100016
+      Dead Small - 32x32_2_3: 79580595
+      Dead Small - 32x32_2_4: 996535150
+      Dead Small - 32x32_3: -1312468071946445288
+      Dead Small - 32x32_30: 5956767161560025475
+      Dead Small - 32x32_31: -6202070702584202631
+      Dead Small - 32x32_32: -6785168866953280341
+      Dead Small - 32x32_33: 7211764592009297627
+      Dead Small - 32x32_34: -3421341491650808152
+      Dead Small - 32x32_35: 6400289470308779384
+      Dead Small - 32x32_36: 738140853254244645
+      Dead Small - 32x32_37: -5793884908954365623
+      Dead Small - 32x32_38: -6838255985744611212
+      Dead Small - 32x32_39: -543785343324941365
+      Dead Small - 32x32_3_0: 362999731
+      Dead Small - 32x32_3_1: 1198162986
+      Dead Small - 32x32_3_2: -84722592
+      Dead Small - 32x32_3_3: -1083186164
+      Dead Small - 32x32_3_4: -1727240253
+      Dead Small - 32x32_4: -1820546470446529335
+      Dead Small - 32x32_40: -8047065356714011243
+      Dead Small - 32x32_41: 7900215660441127790
+      Dead Small - 32x32_42: 2390329765672504885
+      Dead Small - 32x32_43: 7605126528775609371
+      Dead Small - 32x32_44: -3744806072653756769
+      Dead Small - 32x32_45: -8156748973274961543
+      Dead Small - 32x32_46: -2504404390923471100
+      Dead Small - 32x32_47: -7084191588395772328
+      Dead Small - 32x32_48: -8348964557419064929
+      Dead Small - 32x32_49: 7170907209234661439
+      Dead Small - 32x32_4_0: 2023736651
+      Dead Small - 32x32_4_1: 1346190155
+      Dead Small - 32x32_4_2: 1485521638
+      Dead Small - 32x32_4_3: 1268684186
+      Dead Small - 32x32_4_4: -575833991
+      Dead Small - 32x32_5: 2752687960412550488
+      Dead Small - 32x32_50: 2488048670515219713
+      Dead Small - 32x32_51: -6546142952571462688
+      Dead Small - 32x32_52: 1020547455454208531
+      Dead Small - 32x32_53: 6799306469331859791
+      Dead Small - 32x32_54: -5111703284445407202
+      Dead Small - 32x32_55: 6108906611187116497
+      Dead Small - 32x32_56: -5255704761243615834
+      Dead Small - 32x32_57: 3065239119448599409
+      Dead Small - 32x32_58: 2286643437852790395
+      Dead Small - 32x32_59: 8937748759798159398
+      Dead Small - 32x32_5_0: 799650587
+      Dead Small - 32x32_5_1: 904238929
+      Dead Small - 32x32_5_2: -1562735149
+      Dead Small - 32x32_5_3: -1986414801
+      Dead Small - 32x32_5_4: 108150489
+      Dead Small - 32x32_6: -7009524519711105316
+      Dead Small - 32x32_60: -710793190240550735
+      Dead Small - 32x32_61: 7460153955596908814
+      Dead Small - 32x32_62: -837152667840545824
+      Dead Small - 32x32_63: -4922124120343707565
+      Dead Small - 32x32_64: 6266358463597319736
+      Dead Small - 32x32_65: -3273525928509447170
+      Dead Small - 32x32_66: 8887189398544533770
+      Dead Small - 32x32_67: -6974308729035624784
+      Dead Small - 32x32_68: -644025766497066322
+      Dead Small - 32x32_69: 2645920329291661439
+      Dead Small - 32x32_6_0: -1144851293
+      Dead Small - 32x32_6_1: -87935472
+      Dead Small - 32x32_6_2: -1411125945
+      Dead Small - 32x32_6_3: -184558375
+      Dead Small - 32x32_6_4: -267266087
+      Dead Small - 32x32_7: -8803495799644888851
+      Dead Small - 32x32_70: -5909907570011130453
+      Dead Small - 32x32_71: 3779396510437732539
+      Dead Small - 32x32_72: -2707792043944770667
+      Dead Small - 32x32_73: 1904827541675331528
+      Dead Small - 32x32_74: -8696288598905762135
+      Dead Small - 32x32_75: -916619925184874883
+      Dead Small - 32x32_76: -7152413039216974395
+      Dead Small - 32x32_77: -7416919059359923803
+      Dead Small - 32x32_78: -787921834983932233
+      Dead Small - 32x32_79: 8973132289522835109
+      Dead Small - 32x32_7_0: 636880863
+      Dead Small - 32x32_7_1: 1833489186
+      Dead Small - 32x32_7_2: 205716105
+      Dead Small - 32x32_7_3: 257373302
+      Dead Small - 32x32_7_4: 1613377234
+      Dead Small - 32x32_8: 6638354113169899487
+      Dead Small - 32x32_80: 7900767915150463363
+      Dead Small - 32x32_81: 8213852306232650315
+      Dead Small - 32x32_82: 3018521232784307139
+      Dead Small - 32x32_83: -7951322920122587167
+      Dead Small - 32x32_84: -7127625939613859813
+      Dead Small - 32x32_85: -8067544583214574420
+      Dead Small - 32x32_8_0: -1610652906
+      Dead Small - 32x32_8_1: -608034182
+      Dead Small - 32x32_8_2: 1589552544
+      Dead Small - 32x32_8_3: 315837294
+      Dead Small - 32x32_8_4: -1210150408
+      Dead Small - 32x32_9: 2581714406097884884
+      Dead Small - 32x32_9_0: -1260071017
+      Dead Small - 32x32_9_1: 1972932147
+      Dead Small - 32x32_9_2: -1706664591
+      Dead Small - 32x32_9_3: -880232591
+      Dead Small - 32x32_9_4: 702892770
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

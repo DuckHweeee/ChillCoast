@@ -103,10 +103,51 @@ namespace ProjectBootstrap
             }
         }
 
+        /// <summary>Live-Editor entry point: same as Run() but scoped to one folder and never exits.</summary>
+        public static void RunLive(string root)
+        {
+            var paths = AssetDatabase.FindAssets("t:Texture2D", new[] { root })
+                                     .Select(AssetDatabase.GUIDToAssetPath)
+                                     .Where(p => p.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+                                     .OrderBy(p => p)
+                                     .ToList();
+            AssetDatabase.StartAssetEditing();
+            try { foreach (var path in paths) ApplyImportSettings(path, ResolveCell(path).HasValue); }
+            finally { AssetDatabase.StopAssetEditing(); AssetDatabase.Refresh(); }
+
+            int total = 0, sheets = 0;
+            foreach (var path in paths)
+            {
+                var cell = ResolveCell(path);
+                if (cell.HasValue) { total += SliceGrid(path, cell.Value); sheets++; }
+            }
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log($"[SpriteImportSetup] {root}: {paths.Count} textures, {sheets} sheets sliced into {total} sprites.");
+        }
+
+        // The SpearFishing pack names its cell size in the file or folder ("Fish1 - 16x16/Orange.png",
+        // "Chests-16x32.png"). Layer and emission-map sheets stay single sprites.
+        const string SpearFishingRoot = "SpearFishing Assets Pack/";
+        static readonly System.Text.RegularExpressions.Regex CellHint = new System.Text.RegularExpressions.Regex(@"(\d+)x(\d+)");
+
         static Vector2Int? ResolveCell(string assetPath)
         {
             var rel = assetPath.Substring(ArtRoot.Length + 1);
             if (Sheets.TryGetValue(rel, out var cell)) return cell;
+
+            if (rel.StartsWith(SpearFishingRoot))
+            {
+                if (rel.Contains("/Layers/") || rel.Contains("/Emission Maps/")) return null;
+                var segments = rel.Substring(SpearFishingRoot.Length).Split('/');
+                // File name first, then the nearest folder.
+                for (int i = segments.Length - 1; i >= 0; i--)
+                {
+                    var m = CellHint.Match(segments[i]);
+                    if (m.Success) return new Vector2Int(int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value));
+                }
+                return null;
+            }
 
             var file = Path.GetFileName(assetPath);
             foreach (var (suffix, patternCell) in PatternSheets)
