@@ -32,16 +32,18 @@ namespace ProjectBootstrap
         {
             var panel = holder.gameObject.AddComponent<AchievementPanel>();
 
-            var scrim = UIBuilder.MakeOverlay("AchievementPanel", ctx.Canvas, new Vector2(700f, 470f), "Thành tựu", out var card);
+            var scrim = UIBuilder.MakeOverlay("AchievementPanel", ctx.Canvas, new Vector2(900f, 470f), "Thành tựu", out var card);
             panel.root = scrim;
 
             panel.counter = UIBuilder.MakeText("Counter", card, "Đã mở 0/0", 23, UIBuilder.Sand, TextAnchor.MiddleCenter);
             UIBuilder.Place(panel.counter.rectTransform, UIBuilder.TopCenter, UIBuilder.TopCenter, UIBuilder.TopCenter, new Vector2(0f, -50f), new Vector2(640f, 24f));
 
-            // Two columns of compact two-line rows: 19 entries fit a 700x470 card.
+            // Three columns of compact two-line rows: up to 27 entries fit a 900x470 card
+            // (8 lines of 38px from y -78 end at -382, above the close button).
+            const int columns = 3;
             int count = AchievementManager.Table.Length;
-            int perColumn = Mathf.CeilToInt(count / 2f);
-            const float rowH = 38f, top = -78f, colW = 330f;
+            int perColumn = Mathf.CeilToInt(count / (float)columns);
+            const float rowH = 38f, top = -78f, colW = 280f;
             var rows = new List<AchievementPanel.Row>();
 
             for (int i = 0; i < count; i++)
@@ -56,12 +58,12 @@ namespace ProjectBootstrap
                 row.marker.raycastTarget = false;
 
                 row.title = UIBuilder.MakeText($"Title{i}", card, "", 20, Color.white, TextAnchor.UpperLeft);
-                UIBuilder.Place(row.title.rectTransform, UIBuilder.TopLeft, UIBuilder.TopLeft, UIBuilder.TopLeft, new Vector2(x + 16f, y), new Vector2(240f, 20f));
+                UIBuilder.Place(row.title.rectTransform, UIBuilder.TopLeft, UIBuilder.TopLeft, UIBuilder.TopLeft, new Vector2(x + 16f, y), new Vector2(colW - 90f, 20f));
 
                 row.reward = UIBuilder.MakeText($"Reward{i}", card, "", 18, UIBuilder.Sand, TextAnchor.UpperRight);
                 UIBuilder.Place(row.reward.rectTransform, UIBuilder.TopLeft, UIBuilder.TopLeft, UIBuilder.TopLeft, new Vector2(x + colW - 90f, y), new Vector2(90f, 20f));
 
-                row.description = UIBuilder.MakeText($"Desc{i}", card, "", 16, UIBuilder.Foam, TextAnchor.UpperLeft);
+                row.description = UIBuilder.MakeText($"Desc{i}", card, "", 15, UIBuilder.Foam, TextAnchor.UpperLeft);
                 UIBuilder.Place(row.description.rectTransform, UIBuilder.TopLeft, UIBuilder.TopLeft, UIBuilder.TopLeft, new Vector2(x + 16f, y - 18f), new Vector2(colW - 16f, 18f));
 
                 rows.Add(row);

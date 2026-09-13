@@ -62,6 +62,7 @@ namespace ChillCoast
         {
             GameEvents.FishLanded += OnFishLanded;
             GameEvents.FishSold += OnFishSold;
+            DiveSession.Finished += OnDiveFinished;
             var time = GameManager.Instance != null ? GameManager.Instance.Time : null;
             if (time != null) time.DayChanged += OnDayChanged;
         }
@@ -70,6 +71,7 @@ namespace ChillCoast
         {
             GameEvents.FishLanded -= OnFishLanded;
             GameEvents.FishSold -= OnFishSold;
+            DiveSession.Finished -= OnDiveFinished;
             var time = GameManager.Instance != null ? GameManager.Instance.Time : null;
             if (time != null) time.DayChanged -= OnDayChanged;
             if (Instance == this) Instance = null;
@@ -140,6 +142,12 @@ namespace ChillCoast
                     case QuestType.CatchBigger:
                         if (!species.isJunk && sizeCm >= q.sizeCm) q.progress = q.target;
                         break;
+                    case QuestType.DiveCatch:
+                        if (species.diveOnly) q.progress++;
+                        break;
+                    case QuestType.DiveSpecies:
+                        if (species.diveOnly && species.id == q.speciesId) q.progress++;
+                        break;
                 }
 
                 if (q.progress != before)
@@ -159,6 +167,22 @@ namespace ChillCoast
             {
                 if (q.completed || q.type != QuestType.EarnCoins) continue;
                 q.progress += coins;
+                any = true;
+                if (q.progress >= q.target) Complete(q);
+            }
+            if (any) Changed?.Invoke();
+        }
+
+        /// <summary>Chests are only known once the diver surfaces; DiveSession reports them then.</summary>
+        void OnDiveFinished(int banked, int dropped, int coins)
+        {
+            int chests = DiveSession.TreasuresOpened;
+            if (chests <= 0) return;
+            bool any = false;
+            foreach (var q in _state.quests)
+            {
+                if (q.completed || q.type != QuestType.DiveTreasure) continue;
+                q.progress += chests;
                 any = true;
                 if (q.progress >= q.target) Complete(q);
             }

@@ -13,6 +13,9 @@ namespace ChillCoast
     {
         public const int QuestsPerDay = 3;
         public const int MinReward = 30;
+        /// <summary>Dive quests appear once the boat reaches the first far island; never more than this many a day.</summary>
+        public const int MaxDiveQuests = 2;
+        public const Zone FirstDiveZone = Zone.Shallows;
 
         /// <summary>
         /// Builds the board for a day.
@@ -26,9 +29,14 @@ namespace ChillCoast
             var result = new List<QuestDefinition>(QuestsPerDay);
 
             var reachable = new List<FishSpecies>();
+            var diveable = new List<FishSpecies>();
             if (db != null)
                 foreach (var s in db.species)
-                    if (s != null && !s.isJunk && s.minZone <= maxZone) reachable.Add(s);
+                {
+                    if (s == null || s.isJunk || s.minZone > maxZone) continue;
+                    if (s.diveOnly) diveable.Add(s); else reachable.Add(s);
+                }
+            bool canDive = maxZone >= FirstDiveZone;
 
             // Harder boards as the run goes on: more fish per quest, larger sizes.
             float scale = 1f + Mathf.Min(day - 1, 9) * 0.08f + (int)maxZone * 0.15f + Mathf.Min(discoveredCount, 20) * 0.01f;
@@ -41,14 +49,30 @@ namespace ChillCoast
                 types.Remove(QuestType.CatchRarity);
                 types.Remove(QuestType.CatchBigger);
             }
+            if (!canDive)
+            {
+                types.Remove(QuestType.DiveCatch);
+                types.Remove(QuestType.DiveTreasure);
+                types.Remove(QuestType.DiveSpecies);
+            }
+            if (diveable.Count == 0)
+            {
+                types.Remove(QuestType.DiveCatch);
+                types.Remove(QuestType.DiveSpecies);
+            }
             Shuffle(types, rng);
 
-            int slot = 0;
+            int slot = 0, dives = 0;
             foreach (var type in types)
             {
                 if (result.Count >= QuestsPerDay) break;
-                var q = Build(type, day, slot, rng, reachable, maxZone, scale);
+                bool isDive = type == QuestType.DiveCatch || type == QuestType.DiveTreasure || type == QuestType.DiveSpecies;
+                if (isDive && dives >= MaxDiveQuests) continue;
+                var q = isDive
+                    ? BuildDive(type, rng, diveable, maxZone, scale)
+                    : Build(type, day, slot, rng, reachable, maxZone, scale);
                 if (q == null) continue;
+                if (isDive) dives++;
                 q.id = $"d{day}_{slot}_{type}";
                 q.rewardCoins = Mathf.Max(MinReward, q.rewardCoins);
                 q.target = Mathf.Max(1, q.target);
@@ -177,6 +201,64 @@ namespace ChillCoast
             return null;
         }
 
+        /// <summary>
+        /// Dive quests. Only the far islands have dive spots, so the "typical dive catch" the rewards
+        /// lean on is the dive roster of the deepest island the boat reaches.
+        /// </summary>
+        static QuestDefinition BuildDive(QuestType type, System.Random rng, List<FishSpecies> diveable, Zone maxZone, float scale)
+        {
+            var q = new QuestDefinition { type = type };
+            float mult = Lerp(1.5f, 2.5f, (float)rng.NextDouble());
+            string place = ZoneManager.NameOf(maxZone).ToLowerInvariant();
+
+            switch (type)
+            {
+                case QuestType.DiveCatch:
+                {
+                    int n = Mathf.Max(2, Mathf.RoundToInt((3 + rng.Next(0, 3)) * scale));
+                    q.zone = maxZone;
+                    q.target = n;
+                    q.rewardCoins = Mathf.RoundToInt(Mathf.Max(10f, AverageValue(diveable, s => true)) * n * mult);
+                    q.title = $"Lặn bắt {n} con cá";
+                    q.description = $"Đâm lao dưới nước là được tính, loài nào cũng được. Phao lặn ở {place}.";
+                    return q;
+                }
+
+                case QuestType.DiveTreasure:
+                {
+                    int n = Mathf.Max(1, Mathf.RoundToInt((1 + rng.Next(0, 2)) * scale));
+                    q.zone = maxZone;
+                    q.target = n;
+                    // A chest is worth roughly a couple of common dive fish; pay a little over the odds.
+                    q.rewardCoins = Mathf.RoundToInt(Mathf.Max(12f, AverageValue(diveable, s => true)) * 2f * n * mult);
+                    q.title = n == 1 ? "Mở một rương dưới đáy biển" : $"Mở {n} rương dưới đáy biển";
+                    q.description = "Cô Tư nghe đồn dưới đáy có rương gỗ. Lặn xuống và mở chúng ra.";
+                    return q;
+                }
+
+                case QuestType.DiveSpecies:
+                {
+                    var s = Pick(diveable, rng, preferCommon: true);
+                    if (s == null) return null;
+                    int n = s.rarity switch
+                    {
+                        Rarity.Common => 2 + rng.Next(0, 2),
+                        Rarity.Uncommon => 1 + rng.Next(0, 2),
+                        _ => 1,
+                    };
+                    n = Mathf.Max(1, Mathf.RoundToInt(n * scale));
+                    q.speciesId = s.id;
+                    q.zone = s.minZone;
+                    q.target = n;
+                    q.rewardCoins = Mathf.RoundToInt(MidValue(s) * n * mult);
+                    q.title = $"Lặn bắt {n} con {s.displayName}";
+                    q.description = $"Chỉ gặp khi lặn ở {ZoneManager.NameOf(s.minZone).ToLowerInvariant()}.{TimeHint(s)}";
+                    return q;
+                }
+            }
+            return null;
+        }
+
         // ----------------------------------------------------------------- helpers
 
         static FishSpecies Pick(List<FishSpecies> pool, System.Random rng, bool preferCommon)
@@ -227,7 +309,7 @@ namespace ChillCoast
             if (s.day) parts.Add("ban ngày");
             if (s.dusk) parts.Add("hoàng hôn");
             if (s.night) parts.Add("ban đêm");
-            return " Chỉ cắn câu lúc " + string.Join("/", parts) + ".";
+            return (s.diveOnly ? " Chỉ xuất hiện lúc " : " Chỉ cắn câu lúc ") + string.Join("/", parts) + ".";
         }
 
         public static string RarityName(Rarity r) => r switch

@@ -40,6 +40,10 @@ namespace ChillCoast
             public bool gotUncommon, gotRare, gotLegendary;
             public List<int> zonesVisited = new List<int>();
             public int questsCompleted;
+            public int dives;               // dives finished (surfaced or not)
+            public int diveFish;            // dive-only fish banked
+            public int chestsOpened;
+            public float longestSafeDive;   // seconds underwater on the longest dive that did not run out of air
             public List<string> unlocked = new List<string>();
         }
 
@@ -89,6 +93,10 @@ namespace ChillCoast
             new AchievementDef("big_100",      "Cá khủng",           "Câu được một con dài từ 100 cm.",       100, m => m._c.biggestCm >= 100f),
             new AchievementDef("night_catch",  "Cú đêm",             "Câu được cá lúc ban đêm.",              30,  m => m._c.caughtNight),
             new AchievementDef("quests_5",     "Người quen của cô Tư","Hoàn thành 5 nhiệm vụ.",               100, m => m._c.questsCompleted >= 5),
+            new AchievementDef("first_dive",   "Thợ lặn tập sự",     "Lặn xuống biển lần đầu.",               30,  m => m._c.dives >= 1),
+            new AchievementDef("chests_5",     "Kho báu dưới đáy",   "Mở 5 rương dưới đáy biển.",             120, m => m._c.chestsOpened >= 5),
+            new AchievementDef("spear_30",     "Vua săn lao",        "Đâm lao được 30 con cá.",               200, m => m._c.diveFish >= 30),
+            new AchievementDef("breath_60",    "Nín thở",            "Lặn liền 60 giây mà không hết hơi.",    80,  m => m._c.longestSafeDive >= 60f),
         };
 
         public bool IsUnlocked(string id) => _c.unlocked.Contains(id);
@@ -112,6 +120,7 @@ namespace ChillCoast
             GameEvents.UpgradePurchased += OnUpgrade;
             GameEvents.Boarded += OnBoarded;
             GameEvents.ZoneEntered += OnZone;
+            DiveSession.Finished += OnDiveFinished;
             if (QuestManager.Instance != null) QuestManager.Instance.QuestCompleted += OnQuestCompleted;
         }
 
@@ -122,6 +131,7 @@ namespace ChillCoast
             GameEvents.UpgradePurchased -= OnUpgrade;
             GameEvents.Boarded -= OnBoarded;
             GameEvents.ZoneEntered -= OnZone;
+            DiveSession.Finished -= OnDiveFinished;
             if (QuestManager.Instance != null) QuestManager.Instance.QuestCompleted -= OnQuestCompleted;
             if (Instance == this) Instance = null;
         }
@@ -132,6 +142,7 @@ namespace ChillCoast
         {
             if (!added || species == null || species.isJunk) return;
             _c.fishCaught++;
+            if (species.diveOnly) _c.diveFish++;
             if (sizeCm > _c.biggestCm) _c.biggestCm = sizeCm;
             switch (species.rarity)
             {
@@ -178,6 +189,16 @@ namespace ChillCoast
         void OnQuestCompleted(QuestDefinition q)
         {
             _c.questsCompleted++;
+            Evaluate();
+        }
+
+        /// <summary>Raised on the overworld side once a dive's loot is banked (fish already counted via FishLanded).</summary>
+        void OnDiveFinished(int banked, int dropped, int coins)
+        {
+            _c.dives++;
+            _c.chestsOpened += Mathf.Max(0, DiveSession.TreasuresOpened);
+            if (!DiveSession.Drowned && DiveSession.SecondsUnderwater > _c.longestSafeDive)
+                _c.longestSafeDive = DiveSession.SecondsUnderwater;
             Evaluate();
         }
 
