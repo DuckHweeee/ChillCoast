@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "T\xF4m h\xF9m ho\xE0ng \u0111\u1EBF"
   icon: {fileID: 397399476, guid: c4d20dc597a5547bba0706571014bf52, type: 3}
   rarity: 3
-  baseValue: 580
+  baseValue: 850
   sizeRange: {x: 35, y: 70}
   difficulty: 0.8
   minZone: 3

@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "C\xE1 c\u1EDD"
   icon: {fileID: 619975912, guid: c4d20dc597a5547bba0706571014bf52, type: 3}
   rarity: 3
-  baseValue: 640
+  baseValue: 950
   sizeRange: {x: 120, y: 320}
   difficulty: 0.92
   minZone: 3

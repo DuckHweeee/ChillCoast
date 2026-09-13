@@ -76,12 +76,12 @@ namespace ProjectBootstrap
             // --- Deep sea ----------------------------------------------------------------
             new Entry( 5, 5, "tuna",       "Cá ngừ đại dương", Rarity.Rare,     260,  60f, 180f, 0.72f, Zone.DeepSea,  Zone.DeepSea),
             new Entry( 8, 5, "giantpuffer","Cá nóc khổng lồ",  Rarity.Rare,     240,  35f,  85f, 0.66f, Zone.DeepSea,  Zone.DeepSea),
-            new Entry( 7, 5, "anglerfish", "Cá cần câu",       Rarity.Legendary,520,  25f,  70f, 0.85f, Zone.DeepSea,  Zone.DeepSea, "n"),
-            new Entry(11, 5, "marlin",     "Cá cờ",            Rarity.Legendary,640, 120f, 320f, 0.92f, Zone.DeepSea,  Zone.DeepSea, "du"),
-            new Entry(19, 5, "kinglobster","Tôm hùm hoàng đế", Rarity.Legendary,580,  35f,  70f, 0.80f, Zone.DeepSea,  Zone.DeepSea, "n"),
-            new Entry(20, 5, "seaserpent", "Hải xà",           Rarity.Legendary,760, 150f, 400f, 0.95f, Zone.DeepSea,  Zone.DeepSea, "n"),
+            new Entry( 7, 5, "anglerfish", "Cá cần câu",       Rarity.Legendary,800,  25f,  70f, 0.85f, Zone.DeepSea,  Zone.DeepSea, "n"),
+            new Entry(11, 5, "marlin",     "Cá cờ",            Rarity.Legendary,950, 120f, 320f, 0.92f, Zone.DeepSea,  Zone.DeepSea, "du"),
+            new Entry(19, 5, "kinglobster","Tôm hùm hoàng đế", Rarity.Legendary,850,  35f,  70f, 0.80f, Zone.DeepSea,  Zone.DeepSea, "n"),
+            new Entry(20, 5, "seaserpent", "Hải xà",           Rarity.Legendary,1100, 150f, 400f, 0.95f, Zone.DeepSea,  Zone.DeepSea, "n"),
             // The top jackpot: a hand-drawn 64x64 icon rather than a sheet cell.
-            new Entry( 0, 0, "riftcrab",   "Cua Vực Thẳm",     Rarity.Legendary,900,  90f, 220f, 0.90f, Zone.DeepSea,  Zone.DeepSea, "un",
+            new Entry( 0, 0, "riftcrab",   "Cua Vực Thẳm",     Rarity.Legendary,1400,  90f, 220f, 0.90f, Zone.DeepSea,  Zone.DeepSea, "un",
                       iconPath: "Assets/Game/Art/fish_riftcrab_64x64.png"),
 
             // --- Junk --------------------------------------------------------------------
