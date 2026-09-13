@@ -316,6 +316,7 @@ namespace ProjectBootstrap
             var boat = go.AddComponent<BoatController>();
             boat.sprite = renderer;
             boat.seat = seat;
+            boat.dockPosition = spawn;
             // Columns 0 and 1 of the sheet are the side and bow views; rows 0 and 1 are the bob frames.
             boat.horizontalFrames = Frames(sprites, "boat_base_64x64", new[] { (0, 0), (1, 0) });
             boat.verticalFrames = Frames(sprites, "boat_base_64x64", new[] { (0, 1), (1, 1) });

@@ -53,6 +53,7 @@ namespace ChillCoast
                 if (boat.Aboard) { boat.Disembark(); return; }
                 if (Nearest != null) { Nearest.Interact(); return; }
                 if (boat.CanBoard(player.transform.position)) { boat.Board(); return; }
+                if (boat.CanCall(player.transform.position)) { boat.CallTo(player.transform.position); return; }
             }
 
             if (GameInput.CastDown && fishing.Phase == FishingPhase.Idle)
@@ -87,6 +88,7 @@ namespace ChillCoast
             else if (boat.Aboard) Prompt = "E — xuống thuyền   ·   Space — quăng cần   ·   I — kho đồ";
             else if (Nearest != null) Prompt = $"E — {Nearest.prompt}";
             else if (boat.CanBoard(from)) Prompt = "E — lên thuyền";
+            else if (boat.CanCall(from)) Prompt = "E — gọi thuyền về đây";
             else Prompt = "Space — quăng cần   ·   I — kho đồ   ·   Tab — sổ tay";
         }
     }
