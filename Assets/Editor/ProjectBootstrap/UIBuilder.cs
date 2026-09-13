@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using ChillCoast;
 using UnityEditor;
 using UnityEditor.Events;
@@ -43,6 +44,72 @@ namespace ProjectBootstrap
         static Font _font;
         static Sprite _white;
 
+        // ---------------------------------------------------------------- pixel UI pack
+        // Sprites live in Assets/Game/UI/Pack (generated 9-slices, PPU 100). The pack is drawn at
+        // native pixels; PackScale renders each art pixel as 2 canvas px so frames read as chunky
+        // as the world tiles. Thin bars keep 1:1 so their borders still fit.
+        const string PackDir = "Assets/Game/UI/Pack";
+        public const float PackScale = 0.5f;   // Image.pixelsPerUnitMultiplier — 0.5 = 2x
+
+        static readonly Dictionary<string, Sprite> _pack = new Dictionary<string, Sprite>();
+
+        public static Sprite PackSprite(string name)
+        {
+            if (_pack.TryGetValue(name, out var cached) && cached != null) return cached;
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{PackDir}/{name}.png");
+            if (sprite == null) Debug.LogWarning($"[UIBuilder] UI pack sprite '{name}' missing — falling back to flat colour.");
+            _pack[name] = sprite;
+            return sprite;
+        }
+
+        /// <summary>Turns an Image into a 9-sliced frame from the pack. Returns false (and leaves it flat) if the sprite is missing.</summary>
+        public static bool Skin(Image image, string spriteName, float scale = PackScale)
+        {
+            var sprite = PackSprite(spriteName);
+            if (sprite == null) return false;
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.pixelsPerUnitMultiplier = scale;
+            image.color = Color.white;
+            return true;
+        }
+
+        /// <summary>A 9-sliced frame from the pack (panel_wood, panel_slim, panel_paper, slot…).</summary>
+        public static Image MakeFrame(string name, Transform parent, string spriteName, float scale = PackScale)
+        {
+            var image = MakeImage(name, parent, Color.white);
+            Skin(image, spriteName, scale);
+            return image;
+        }
+
+        /// <summary>A pack icon (icon_coin, icon_fish…) drawn Simple at the given canvas size.</summary>
+        public static Image MakeIcon(string name, Transform parent, string spriteName, float size = 32f)
+        {
+            var image = MakeImage(name, parent, Color.white);
+            var sprite = PackSprite(spriteName);
+            if (sprite != null) image.sprite = sprite;
+            image.type = Image.Type.Simple;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            image.rectTransform.sizeDelta = new Vector2(size, size);
+            return image;
+        }
+
+        /// <summary>Swap a button to another pack family: "button" (blue), "button_accent" (orange), "button_danger" (red).</summary>
+        public static void StyleButton(Button button, string family)
+        {
+            var image = button.targetGraphic as Image;
+            if (image == null || !Skin(image, family)) return;
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = PackSprite(family + "_hover"),
+                pressedSprite = PackSprite(family + "_pressed"),
+                selectedSprite = PackSprite(family + "_hover"),
+                disabledSprite = PackSprite("button_disabled"),
+            };
+        }
+
         // ---------------------------------------------------------------- public API
 
         /// <summary>Builds the full gameplay Canvas under a new root GameObject and returns the wired UIManager.</summary>
@@ -58,12 +125,16 @@ namespace ProjectBootstrap
             var hud = NewRect("HUD", canvas);
             Stretch(hud);
 
+            var coinIcon = MakeIcon("CoinIcon", hud, "icon_coin", 32f);
+            Place(coinIcon.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(12f, -10f), new Vector2(32f, 32f));
             var coinsLabel = MakeText("CoinsLabel", hud, "0 xu", 32, Sand, TextAnchor.UpperLeft);
-            Place(coinsLabel.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(16f, -12f), new Vector2(240f, 30f));
+            Place(coinsLabel.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(48f, -12f), new Vector2(240f, 30f));
             AddShadow(coinsLabel);
 
+            var holdIcon = MakeIcon("HoldIcon", hud, "icon_basket", 24f);
+            Place(holdIcon.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(16f, -44f), new Vector2(24f, 24f));
             var holdLabel = MakeText("HoldLabel", hud, "Giỏ 0/12", 23, Cream, TextAnchor.UpperLeft);
-            Place(holdLabel.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(16f, -44f), new Vector2(240f, 24f));
+            Place(holdLabel.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(48f, -44f), new Vector2(240f, 24f));
             AddShadow(holdLabel);
 
             var clockLabel = MakeText("ClockLabel", hud, "Ngày 1   06:00", 26, Foam, TextAnchor.UpperRight);
@@ -99,7 +170,7 @@ namespace ProjectBootstrap
             biteAlert.gameObject.SetActive(false);
 
             // Minigame column on the right edge.
-            var minigame = MakeImage("MinigameRoot", canvas, PanelFill);
+            var minigame = MakeFrame("MinigameRoot", canvas, "panel_slim");
             Place(minigame.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Center,
                   new Vector2(-76f, 0f), new Vector2(52f, 268f));
             fishingHud.minigameRoot = minigame.gameObject;
@@ -130,6 +201,7 @@ namespace ProjectBootstrap
 
             var progressFill = MakeImage("ProgressFill", progressBack.transform, Foam);
             Stretch(progressFill.rectTransform);
+            if (PackSprite("bar_fill") != null) { progressFill.sprite = PackSprite("bar_fill"); progressFill.color = Color.white; }
             progressFill.type = Image.Type.Filled;
             progressFill.fillMethod = Image.FillMethod.Vertical;
             progressFill.fillOrigin = (int)Image.OriginVertical.Bottom;
@@ -148,7 +220,7 @@ namespace ProjectBootstrap
             var catchPopup = canvasGo.AddComponent<CatchPopup>();
             catchPopup.duration = 2.4f;
 
-            var card = MakeImage("CatchCard", canvas, PanelFill);
+            var card = MakeFrame("CatchCard", canvas, "panel_slim");
             Place(card.rectTransform, Center, Center, Center, new Vector2(0f, 70f), new Vector2(280f, 90f));
             catchPopup.root = card.gameObject;
             card.raycastTarget = false;
@@ -222,6 +294,7 @@ namespace ProjectBootstrap
             AddShadow(subtitle);
 
             var newGame = MakeButton("NewGameButton", canvas, "Chơi mới", out _);
+            StyleButton(newGame, "button_accent");
             Place(newGame.GetComponent<RectTransform>(), Center, Center, Center, new Vector2(0f, 6f), new Vector2(220f, 42f));
             AddPersistentListener(newGame, menuActions.NewGame);
 
@@ -248,6 +321,7 @@ namespace ProjectBootstrap
             Place(shop.holdSummary.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -56f), new Vector2(460f, 24f));
 
             shop.sellButton = MakeButton("SellButton", card, "Bán tất cả", out _);
+            StyleButton(shop.sellButton, "button_accent");
             Place(shop.sellButton.GetComponent<RectTransform>(), TopCenter, TopCenter, TopCenter, new Vector2(0f, -88f), new Vector2(200f, 36f));
 
             UpgradeRow(card, "Rod", "Đang dùng: —", -140f, out var rodLabel, out var rodButton, out var rodButtonLabel);
@@ -390,6 +464,7 @@ namespace ProjectBootstrap
             AddPersistentListener(menu, menuActions.BackToMenu);
 
             var quit = MakeButton("QuitButton", card, "Thoát", out _);
+            StyleButton(quit, "button_danger");
             Place(quit.GetComponent<RectTransform>(), TopCenter, TopCenter, TopCenter, new Vector2(0f, -236f), new Vector2(220f, 40f));
             AddPersistentListener(quit, menuActions.Quit);
 
@@ -521,6 +596,12 @@ namespace ProjectBootstrap
             image.sprite = WhiteSprite();
             image.type = Image.Type.Simple;
             image.color = color;
+
+            // The role colours double as skin requests, so every caller (feature panels included)
+            // picks up the pixel pack without knowing about it.
+            if (color == PanelFill) Skin(image, "panel_wood");
+            else if (color == SlotFill) Skin(image, "slot");
+            else if (color == TrackFill) Skin(image, "bar_track", 1f);
             return image;
         }
 
@@ -538,9 +619,13 @@ namespace ProjectBootstrap
             var button = image.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             button.transition = Selectable.Transition.ColorTint;
+            StyleButton(button, "button");
 
-            labelText = MakeText("Label", image.transform, label, 23, Navy, TextAnchor.MiddleCenter);
+            bool skinned = image.sprite != WhiteSprite();
+            labelText = MakeText("Label", image.transform, label, 23, skinned ? Cream : Navy, TextAnchor.MiddleCenter);
             Stretch(labelText.rectTransform);
+            // Sit the label on the button face, above the 2px bottom lip.
+            if (skinned) { labelText.rectTransform.offsetMin = new Vector2(0f, 3f); AddShadow(labelText); }
             return button;
         }
 
@@ -554,8 +639,18 @@ namespace ProjectBootstrap
             Place(cardImage.rectTransform, Center, Center, Center, Vector2.zero, cardSize);
             card = cardImage.rectTransform;
 
-            var titleText = MakeText("Title", card, title, 35, Sand, TextAnchor.MiddleCenter);
-            Place(titleText.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -14f), new Vector2(cardSize.x - 40f, 32f));
+            // Title on a ribbon that hangs over the top edge of the frame.
+            bool ribbon = PackSprite("ribbon") != null;
+            if (ribbon)
+            {
+                var band = MakeFrame("TitleRibbon", card, "ribbon");
+                band.raycastTarget = false;
+                float width = Mathf.Clamp(title.Length * 18f + 96f, 200f, cardSize.x - 40f);
+                Place(band.rectTransform, TopCenter, TopCenter, Center, new Vector2(0f, -6f), new Vector2(width, 40f));
+            }
+
+            var titleText = MakeText("Title", card, title, 35, ribbon ? Cream : Sand, TextAnchor.MiddleCenter);
+            Place(titleText.rectTransform, TopCenter, TopCenter, Center, new Vector2(0f, ribbon ? -6f : -30f), new Vector2(cardSize.x - 40f, 32f));
             titleText.fontStyle = FontStyle.Bold;
             AddShadow(titleText);
 

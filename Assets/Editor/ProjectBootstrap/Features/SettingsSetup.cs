@@ -116,6 +116,7 @@ namespace ProjectBootstrap
             keys.lineSpacing = 1.05f;
 
             panel.deleteSaveButton = UIBuilder.MakeButton("DeleteSaveButton", card, "Xoá tiến trình", out var deleteLabel);
+            UIBuilder.StyleButton(panel.deleteSaveButton, "button_danger");
             UIBuilder.Place(panel.deleteSaveButton.GetComponent<RectTransform>(), UIBuilder.BottomCenter, UIBuilder.BottomCenter, UIBuilder.BottomCenter,
                             new Vector2(-100f, 16f), new Vector2(170f, 34f));
             deleteLabel.fontSize = 20;

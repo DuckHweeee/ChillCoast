@@ -94,7 +94,7 @@ namespace ProjectBootstrap
             var toast = holder.gameObject.AddComponent<AchievementToast>();
 
             // Built last so it draws above every overlay.
-            var card = UIBuilder.MakeImage("AchievementToast", canvas, UIBuilder.PanelFill);
+            var card = UIBuilder.MakeFrame("AchievementToast", canvas, "panel_slim");
             UIBuilder.Place(card.rectTransform, UIBuilder.TopCenter, UIBuilder.TopCenter, UIBuilder.TopCenter, new Vector2(0f, 70f), new Vector2(360f, 56f));
             card.raycastTarget = false;
             toast.card = card.rectTransform;

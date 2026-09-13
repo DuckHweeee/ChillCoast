@@ -1,0 +1,590 @@
+{
+ "panel_wood": {
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "size": [
+   32,
+   32
+  ]
+ },
+ "panel_slim": {
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "size": [
+   12,
+   12
+  ]
+ },
+ "panel_paper": {
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "slot": {
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "size": [
+   12,
+   12
+  ]
+ },
+ "slot_selected": {
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "size": [
+   12,
+   12
+  ]
+ },
+ "button": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_hover": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_pressed": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_disabled": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_accent": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_accent_hover": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_accent_pressed": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_danger": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_danger_hover": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "button_danger_pressed": {
+  "border": [
+   6,
+   5,
+   6,
+   5
+  ],
+  "size": [
+   20,
+   14
+  ]
+ },
+ "ribbon": {
+  "border": [
+   8,
+   3,
+   8,
+   3
+  ],
+  "size": [
+   24,
+   20
+  ]
+ },
+ "bar_track": {
+  "border": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "size": [
+   8,
+   8
+  ]
+ },
+ "bar_fill": {
+  "border": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "size": [
+   8,
+   8
+  ]
+ },
+ "bar_fill_gold": {
+  "border": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "size": [
+   8,
+   8
+  ]
+ },
+ "bar_fill_blue": {
+  "border": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "size": [
+   8,
+   8
+  ]
+ },
+ "bar_fill_red": {
+  "border": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "size": [
+   8,
+   8
+  ]
+ },
+ "scrim": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   4,
+   4
+  ]
+ },
+ "tooltip_arrow": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   6,
+   3
+  ]
+ },
+ "icon_coin": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_fish": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_rod": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_boat": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_bait": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_basket": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_book": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_quest": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_gear": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_close": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_check": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_lock": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_clock": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_sun": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_moon": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_cloud": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_rain": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_storm": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_star": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_bite": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_arrow_right": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_heart": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_gamepad": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_keyboard": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "icon_arrow_left": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   16,
+   16
+  ]
+ },
+ "cursor": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   11,
+   15
+  ]
+ }
+}
