@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_rock_blue
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: rock_blue
+  displayName: "C\xE1 lam bi\u1EC3n s\xE2u"
+  icon: {fileID: 1892068892, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 2
+  baseValue: 150
+  sizeRange: {x: 22, y: 44}
+  difficulty: 0.6
+  minZone: 3
+  maxZone: 3
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 7330343, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: 1007340998, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: 1500822341, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: 1745492965, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: 1466541159, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: -1118005399, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: -43696627, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  - {fileID: -1548061382, guid: 46a682c04ac704f1290dd4e87324528b, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 3.4
+  diveHits: 2

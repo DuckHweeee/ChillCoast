@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_dive_sawshark
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: dive_sawshark
+  displayName: "C\xE1 c\u01B0a"
+  icon: {fileID: -608095125, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 3
+  baseValue: 1000
+  sizeRange: {x: 130, y: 280}
+  difficulty: 0.85
+  minZone: 3
+  maxZone: 3
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 1
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 165356271, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: 210863756, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: -360140969, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: 425235616, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: 1143273614, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: 720605098, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: 1878712337, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  - {fileID: 1062890455, guid: ded9c56da0a2b4e0e9a33634d2f86fa5, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 3.8
+  diveHits: 3

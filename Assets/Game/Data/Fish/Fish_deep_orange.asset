@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_deep_orange
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: deep_orange
+  displayName: "C\xE1 cam v\u1EF1c"
+  icon: {fileID: 2087222148, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 1
+  baseValue: 80
+  sizeRange: {x: 16, y: 32}
+  difficulty: 0.4
+  minZone: 3
+  maxZone: 3
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 105295073, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: 1796122185, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: -1297356370, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: 1044494700, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: 1463531563, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: 841348365, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: 1579404050, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  - {fileID: -620230801, guid: 86b2ab7ea5dc646919d5097eda6fbaf1, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 2.6
+  diveHits: 1

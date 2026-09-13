@@ -15,7 +15,11 @@ namespace ChillCoast
 
         /// <summary>All species that can bite here and now, excluding junk.</summary>
         public IEnumerable<FishSpecies> CatchableIn(Zone zone) =>
-            species.Where(s => s != null && !s.isJunk && zone >= s.minZone && zone <= s.maxZone);
+            species.Where(s => s != null && !s.isJunk && !s.diveOnly && zone >= s.minZone && zone <= s.maxZone);
+
+        /// <summary>Species that swim past a diver in this island's waters right now.</summary>
+        public IEnumerable<FishSpecies> DiveableIn(Zone zone, DayPhase phase) =>
+            species.Where(s => s != null && s.diveOnly && s.AppearsIn(zone, phase));
 
         public FishSpecies Roll(Zone zone, DayPhase phase, float luck)
         {
@@ -23,7 +27,7 @@ namespace ChillCoast
             float total = 0f;
             foreach (var s in species)
             {
-                if (s == null || !s.AppearsIn(zone, phase)) continue;
+                if (s == null || s.diveOnly || !s.AppearsIn(zone, phase)) continue;
                 _pool.Add(s);
                 total += s.Weight(luck);
             }

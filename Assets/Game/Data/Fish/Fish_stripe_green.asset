@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_stripe_green
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: stripe_green
+  displayName: "C\xE1 xanh r\xEAu"
+  icon: {fileID: -2058470382, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 0
+  baseValue: 22
+  sizeRange: {x: 14, y: 28}
+  difficulty: 0.25
+  minZone: 1
+  maxZone: 1
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: -525445016, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -1579913860, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -412765640, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -1659186231, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -417379094, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -181042631, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -2072061170, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  - {fileID: -1857581122, guid: c69cf3b7e04264a1ea1fb52e6c1911f4, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 1.9
+  diveHits: 1

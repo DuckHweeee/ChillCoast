@@ -26,3 +26,8 @@ MonoBehaviour:
   dusk: 0
   night: 1
   isJunk: 0
+  diveOnly: 0
+  swimFrames: []
+  swimFacesLeft: 0
+  swimSpeed: 1.5
+  diveHits: 1

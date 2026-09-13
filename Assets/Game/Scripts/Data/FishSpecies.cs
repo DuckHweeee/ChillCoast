@@ -30,6 +30,18 @@ namespace ChillCoast
         [Tooltip("Junk still gets reeled in but is worth almost nothing and never counts as a discovery.")]
         public bool isJunk;
 
+        [Header("Diving")]
+        [Tooltip("Only met while diving (never bites a rod). Zone gating still applies: the dive spot's island zone.")]
+        public bool diveOnly;
+        [Tooltip("Side-view swim animation from the SpearFishing pack, facing right. Empty for rod-only fish.")]
+        public Sprite[] swimFrames;
+        [Tooltip("The pack's Fish1 sheets are drawn facing left; the minigame mirrors these with flipX.")]
+        public bool swimFacesLeft;
+        [Tooltip("Swim speed in tiles per second in the dive minigame.")]
+        public float swimSpeed = 1.5f;
+        [Tooltip("Harpoon hits needed to land it in the dive minigame.")]
+        public int diveHits = 1;
+
         public bool AppearsIn(Zone zone, DayPhase phase)
         {
             if (zone < minZone || zone > maxZone) return false;

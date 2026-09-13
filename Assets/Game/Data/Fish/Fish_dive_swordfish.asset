@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_dive_swordfish
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: dive_swordfish
+  displayName: "C\xE1 ki\u1EBFm b\u1EA1c"
+  icon: {fileID: -2065030748, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 3
+  baseValue: 900
+  sizeRange: {x: 120, y: 260}
+  difficulty: 0.85
+  minZone: 3
+  maxZone: 3
+  dawn: 0
+  day: 0
+  dusk: 1
+  night: 1
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: -1606142302, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: -1617083114, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: 760941474, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: -618386972, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: 1230715419, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: -989652649, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: 1183046929, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  - {fileID: -57456939, guid: 2e7b48f2e30a446f28c1e43fa415cbf9, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 4.5
+  diveHits: 3

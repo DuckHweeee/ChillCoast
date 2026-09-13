@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_coral_pink
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: coral_pink
+  displayName: "C\xE1 san h\xF4 h\u1ED3ng"
+  icon: {fileID: -1307410010, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 0
+  baseValue: 15
+  sizeRange: {x: 8, y: 16}
+  difficulty: 0.25
+  minZone: 1
+  maxZone: 1
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 312292218, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: -2125042108, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: 1983574479, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: -1723536655, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: -1598752548, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: -429757313, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: -1346726176, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  - {fileID: -312904788, guid: 32f2016a84e314253a138560af150c66, type: 3}
+  swimFacesLeft: 1
+  swimSpeed: 1.8
+  diveHits: 1

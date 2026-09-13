@@ -28,15 +28,52 @@ namespace ProjectBootstrap
             public readonly bool Junk;
             /// <summary>Optional single-sprite asset used instead of the 16x16 icon sheet (Row/Col ignored).</summary>
             public readonly string IconPath;
+            /// <summary>Optional sliced sheet the icon's Row/Col refer to instead of the 16x16 icon sheet.</summary>
+            public readonly string IconSheet;
+
+            // Diving: a side-view swim animation from the SpearFishing pack. SwimSheet == null means rod-only.
+            public readonly string SwimSheet;
+            public readonly int SwimRow;
+            public readonly float SwimSpeed;
+            public readonly int DiveHits;
+            public readonly bool SwimFacesLeft;
 
             public Entry(int row, int col, string id, string name, Rarity rarity, int value,
                          float minCm, float maxCm, float difficulty, Zone minZone, Zone maxZone,
-                         string time = "", bool junk = false, string iconPath = null)
+                         string time = "", bool junk = false, string iconPath = null, string iconSheet = null,
+                         string swimSheet = null, int swimRow = 0, float swimSpeed = 1.5f, int diveHits = 1, bool swimFacesLeft = false)
             {
                 Row = row; Col = col; Id = id; Name = name; Rarity = rarity; Value = value;
                 MinCm = minCm; MaxCm = maxCm; Difficulty = difficulty;
-                MinZone = minZone; MaxZone = maxZone; Time = time; Junk = junk; IconPath = iconPath;
+                MinZone = minZone; MaxZone = maxZone; Time = time; Junk = junk; IconPath = iconPath; IconSheet = iconSheet;
+                SwimSheet = swimSheet; SwimRow = swimRow; SwimSpeed = swimSpeed; DiveHits = diveHits; SwimFacesLeft = swimFacesLeft;
             }
+
+            public bool DiveOnly => !string.IsNullOrEmpty(SwimSheet);
+        }
+
+        // ---------------------------------------------------------------- dive roster helpers
+
+        const string SpearDir = "Assets/Art/SpearFishing Assets Pack/Sprites";
+        /// <summary>18x18 journal icons for the pack's creatures (no frame, no background). Rows 8-11 are the fish.</summary>
+        const string DiveIconSheet = SpearDir + "/Icons - 18x18/Icons - No Border.png";
+        const string Fish1 = SpearDir + "/Fish1 - 16x16/";
+        const string Fish2 = SpearDir + "/Fish2 - 32x16/";
+        const string Fish3 = SpearDir + "/Fish3 - 32x16/";
+
+        /// <summary>
+        /// A dive-only species: met only with the harpoon, on the one island whose zone it names.
+        /// Icon row/col index the 18x18 icon sheet; iconRow -1 uses the first swim frame instead.
+        /// Difficulty only feeds the rod minigame, so it is derived from rarity for the record.
+        /// </summary>
+        static Entry Dive(int iconRow, int iconCol, string id, string name, Rarity rarity, int value,
+                          float minCm, float maxCm, Zone zone, string swimSheet, int swimRow, float speed, int hits,
+                          string time = "", bool facesLeft = false)
+        {
+            float difficulty = rarity switch { Rarity.Common => 0.25f, Rarity.Uncommon => 0.4f, Rarity.Rare => 0.6f, _ => 0.85f };
+            return new Entry(iconRow, iconCol, id, name, rarity, value, minCm, maxCm, difficulty, zone, zone, time,
+                             iconSheet: DiveIconSheet, swimSheet: swimSheet, swimRow: swimRow, swimSpeed: speed, diveHits: hits,
+                             swimFacesLeft: facesLeft);
         }
 
         static readonly Entry[] Roster =
@@ -84,6 +121,24 @@ namespace ProjectBootstrap
             new Entry( 0, 0, "riftcrab",   "Cua Vực Thẳm",     Rarity.Legendary,1400,  90f, 220f, 0.90f, Zone.DeepSea,  Zone.DeepSea, "un",
                       iconPath: "Assets/Game/Art/fish_riftcrab_64x64.png"),
 
+            // --- Dive only (harpoon; one island each) --------------------------------------
+            // Values sit inside the same band as that zone's rod fish, so a good dive (3-6 fish plus
+            // a chest or two) pays about what a rod trip to the same island does.
+            // Sheets: Fish1 faces LEFT (flipX in the minigame); everything else faces right. Row 0 is the plain swim loop.
+            Dive( 9, 2, "coral_orange",   "Cá san hô cam",   Rarity.Common,     14,   8f,  16f, Zone.Shallows, Fish1 + "Orange.png", 0, 1.6f, 1, facesLeft: true),
+            Dive( 9, 4, "coral_pink",     "Cá san hô hồng",  Rarity.Common,     15,   8f,  16f, Zone.Shallows, Fish1 + "Pink.png",   0, 1.8f, 1, facesLeft: true),
+            Dive(11, 1, "stripe_blue",    "Cá lam sọc",      Rarity.Uncommon,   36,  14f,  28f, Zone.Shallows, Fish2 + "Blue.png",   0, 2.2f, 1),
+            Dive(10, 5, "stripe_green",   "Cá xanh rêu",     Rarity.Common,     22,  14f,  28f, Zone.Shallows, Fish2 + "Green.png",  0, 1.9f, 1),
+            Dive(-1, 0, "dive_shrimp",    "Tôm he",          Rarity.Common,     18,   6f,  12f, Zone.Shallows, SpearDir + "/Shrimp - 16x32.png", 0, 1.2f, 1),   // no icon in the pack: first swim frame
+            Dive(11, 0, "stripe_purple",  "Cá tím rạn",      Rarity.Uncommon,   48,  14f,  28f, Zone.Reef,     Fish2 + "Purple.png", 0, 2.4f, 1),
+            Dive(10, 3, "rock_grey",      "Cá xám đá",       Rarity.Uncommon,   52,  20f,  40f, Zone.Reef,     Fish3 + "Grey.png",   0, 2.6f, 1),
+            Dive(10, 1, "rock_red",       "Cá đỏ lửa",       Rarity.Rare,      120,  20f,  40f, Zone.Reef,     Fish3 + "Red.png",    0, 3.2f, 2),
+            Dive( 9, 0, "dive_squid",     "Mực ống",         Rarity.Uncommon,   60,  15f,  35f, Zone.Reef,     SpearDir + "/Squid - 32x16.png", 0, 2.0f, 1),
+            Dive(10, 4, "deep_orange",    "Cá cam vực",      Rarity.Uncommon,   80,  16f,  32f, Zone.DeepSea,  Fish2 + "Orange.png", 0, 2.6f, 1),
+            Dive(10, 2, "rock_blue",      "Cá lam biển sâu", Rarity.Rare,      150,  22f,  44f, Zone.DeepSea,  Fish3 + "Blue.png",   0, 3.4f, 2),
+            Dive( 8, 1, "dive_swordfish", "Cá kiếm bạc",     Rarity.Legendary, 900, 120f, 260f, Zone.DeepSea,  SpearDir + "/SwordFish - 48x32/SwordFish.png", 0, 4.5f, 3, "un"),
+            Dive( 8, 3, "dive_sawshark",  "Cá cưa",          Rarity.Legendary,1000, 130f, 280f, Zone.DeepSea,  SpearDir + "/SawShark - 48x32/SawShark.png",   0, 3.8f, 3, "n"),
+
             // --- Junk --------------------------------------------------------------------
             new Entry( 0, 0, "pebble",     "Hòn cuội",         Rarity.Common,     1,   3f,   9f, 0.10f, Zone.Shore,    Zone.DeepSea, "", true),
             new Entry( 1, 0, "oldboot",    "Giày rách",        Rarity.Common,     2,  20f,  30f, 0.14f, Zone.Shore,    Zone.DeepSea, "", true),
@@ -115,6 +170,7 @@ namespace ProjectBootstrap
 
             var icons = AssetDatabase.LoadAllAssetsAtPath(IconSheet).OfType<Sprite>().ToDictionary(s => s.name, s => s);
             if (icons.Count == 0) throw new Exception($"No sprites in {IconSheet} — run SpriteImportSetup first.");
+            var sheets = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Sprite>>();
 
             var db = LoadOrCreate<FishDatabase>($"{DataDir}/FishDatabase.asset");
             db.species.Clear();
@@ -131,14 +187,33 @@ namespace ProjectBootstrap
                         continue;
                     }
                 }
+                else if (e.DiveOnly && e.Row < 0)
+                {
+                    icon = null;   // filled in from the swim frames below
+                }
                 else
                 {
-                    string spriteName = $"FishIcons_n_junk_16x16_{e.Row}_{e.Col}";
-                    if (!icons.TryGetValue(spriteName, out icon))
+                    var sheet = string.IsNullOrEmpty(e.IconSheet) ? icons : Sheet(sheets, e.IconSheet);
+                    string file = string.IsNullOrEmpty(e.IconSheet) ? "FishIcons_n_junk_16x16" : System.IO.Path.GetFileNameWithoutExtension(e.IconSheet);
+                    string spriteName = $"{file}_{e.Row}_{e.Col}";
+                    if (!sheet.TryGetValue(spriteName, out icon))
                     {
                         Debug.LogWarning($"[DataSetup] Missing sprite {spriteName} for {e.Id} — skipped.");
                         continue;
                     }
+                }
+
+                // Dive fish: one row of the swim sheet, in column order. Rod fish get an empty array.
+                Sprite[] swimFrames = System.Array.Empty<Sprite>();
+                if (e.DiveOnly)
+                {
+                    swimFrames = SwimRow(sheets, e.SwimSheet, e.SwimRow);
+                    if (swimFrames.Length < 2)
+                    {
+                        Debug.LogWarning($"[DataSetup] {e.SwimSheet} row {e.SwimRow} has {swimFrames.Length} frames for {e.Id} — skipped.");
+                        continue;
+                    }
+                    if (icon == null) icon = swimFrames[0];
                 }
 
                 var fish = LoadOrCreate<FishSpecies>($"{FishDir}/Fish_{e.Id}.asset");
@@ -156,6 +231,11 @@ namespace ProjectBootstrap
                 fish.dusk = e.Time.Contains('u');
                 fish.night = e.Time.Contains('n');
                 fish.isJunk = e.Junk;
+                fish.diveOnly = e.DiveOnly;
+                fish.swimFrames = swimFrames;
+                fish.swimSpeed = e.SwimSpeed;
+                fish.diveHits = Mathf.Max(1, e.DiveHits);
+                fish.swimFacesLeft = e.SwimFacesLeft;
                 EditorUtility.SetDirty(fish);
 
                 db.species.Add(fish);
@@ -200,6 +280,32 @@ namespace ProjectBootstrap
             };
 
             EditorUtility.SetDirty(cat);
+        }
+
+        /// <summary>Loads (once per Build) every sprite of a sliced sheet, keyed by name.</summary>
+        static System.Collections.Generic.Dictionary<string, Sprite> Sheet(
+            System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Sprite>> cache, string path)
+        {
+            if (cache.TryGetValue(path, out var sprites)) return sprites;
+            sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(s => s.name, s => s);
+            if (sprites.Count == 0) Debug.LogWarning($"[DataSetup] No sliced sprites in {path} — run SpriteImportSetup first.");
+            cache[path] = sprites;
+            return sprites;
+        }
+
+        /// <summary>One row of a grid-sliced sheet ("&lt;file&gt;_&lt;row&gt;_&lt;col&gt;"), ordered by column.</summary>
+        static Sprite[] SwimRow(
+            System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Sprite>> cache, string path, int row)
+        {
+            var sprites = Sheet(cache, path);
+            string prefix = $"{System.IO.Path.GetFileNameWithoutExtension(path)}_{row}_";
+            return sprites.Values
+                .Where(s => s.name.StartsWith(prefix, StringComparison.Ordinal))
+                .Select(s => (sprite: s, col: int.TryParse(s.name.Substring(prefix.Length), out var c) ? c : int.MaxValue))
+                .Where(p => p.col != int.MaxValue)
+                .OrderBy(p => p.col)
+                .Select(p => p.sprite)
+                .ToArray();
         }
 
         static T LoadOrCreate<T>(string path) where T : ScriptableObject
