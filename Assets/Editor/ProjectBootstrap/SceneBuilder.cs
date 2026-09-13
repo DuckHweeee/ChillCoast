@@ -19,6 +19,7 @@ namespace ProjectBootstrap
     {
         const string GameScenePath = "Assets/Scenes/Game.unity";
         const string MenuScenePath = "Assets/Scenes/MainMenu.unity";
+        public const string DiveScenePath = "Assets/Scenes/Dive.unity";   // built by DiveSceneBuilder, loaded additively
 
         const string CharIdle = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Character v2/Char1/Char1_idle_16px.png";
         const string CharWalk = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Character v2/Char1/Char1_walk_16px.png";
@@ -372,11 +373,14 @@ namespace ProjectBootstrap
 
         static void RegisterScenes()
         {
-            EditorBuildSettings.scenes = new[]
+            var list = new List<EditorBuildSettingsScene>
             {
                 new EditorBuildSettingsScene(MenuScenePath, true),
                 new EditorBuildSettingsScene(GameScenePath, true),
             };
+            // The dive minigame scene is optional until its builder has produced it.
+            if (System.IO.File.Exists(DiveScenePath)) list.Add(new EditorBuildSettingsScene(DiveScenePath, true));
+            EditorBuildSettings.scenes = list.ToArray();
         }
 
         static void EnsureFolder(string parent, string child)

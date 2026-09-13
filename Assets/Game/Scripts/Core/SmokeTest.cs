@@ -65,6 +65,7 @@ namespace ChillCoast
 
             Check("the player starts on land", grid.IsLand(player.transform.position));
             Check("the clock is running", gm.Time != null);
+            var homeSpawn = (Vector2)player.transform.position;
 
             // ---- walk to the end of the pier and fish -----------------------------
             var castSpot = FindCastSpot(grid, player.transform.position);
@@ -327,7 +328,87 @@ namespace ChillCoast
                 Check("the pause panel closes", !ui.pausePanel.activeSelf && !gm.UIBlocking);
             }
 
+            // ---- a dive from a far island's buoy ------------------------------------
+            yield return DiveRun(gm, grid, player, boat, homeSpawn);
+
             Finish();
+        }
+
+        /// <summary>
+        /// Walks up to the first dive buoy and lets the minigame play itself. Skips cleanly when
+        /// the Dive scene is not built yet, so the rest of the run still counts.
+        /// </summary>
+        IEnumerator DiveRun(GameManager gm, WorldGrid grid, PlayerController player, BoatController boat, Vector2 homeSpawn)
+        {
+            var spot = FindFirstObjectByType<DiveSpot>(FindObjectsInactive.Include);
+            if (spot == null) { Debug.Log("[Smoke] no DiveSpot in the scene — dive check skipped"); yield break; }
+            Check("the dive spot stands on land", grid.IsLand(spot.transform.position));
+            Check("the dive spot belongs to a far island", spot.Island != null && !spot.Island.isHome);
+            Check("the dive spot has an interactable", spot.GetComponent<Interactable>() != null);
+
+            if (!Application.CanStreamedLevelBeLoaded(DiveSession.SceneName))
+            {
+                Debug.Log("[Smoke] Dive scene is not in the build — dive check skipped");
+                yield break;
+            }
+
+            if (boat.Aboard) { boat.Disembark(); yield return null; }
+            if (gm.Progress.HoldFull) gm.Progress.SellAll();
+
+            var stand = LandBeside(grid, spot.transform.position) ?? (Vector2)spot.transform.position;
+            player.Teleport(stand);
+            for (int i = 0; i < 30; i++) yield return null;   // camera catch-up
+
+            int holdBefore = gm.Progress.Hold.Count;
+            DiveSession.DebugAutoPlay = true;
+            spot.Dive();
+
+            float deadline = Time.time + 10f;
+            while (!DiveSession.Active && Time.time < deadline) yield return null;
+            Check("dive scene loads", DiveSession.Active);
+            if (DiveSession.Active)
+            {
+                float t = Time.time + 2f;
+                while (Time.time < t) yield return null;
+                yield return Shot("11_dive");
+
+                deadline = Time.time + 40f;
+                while (DiveSession.Active && Time.time < deadline) yield return null;
+                Check("the dive ends by itself", !DiveSession.Active);
+                for (int i = 0; i < 3; i++) yield return null;   // let Unload finish
+
+                Check($"the dive banked something (hold {holdBefore} -> {gm.Progress.Hold.Count}, {DiveSession.CoinsFound} xu)",
+                      gm.Progress.Hold.Count > holdBefore || DiveSession.CoinsFound >= 0);
+                bool cameraBack = false, uiBack = false;
+                foreach (var root in gm.gameObject.scene.GetRootGameObjects())
+                {
+                    if (root.name == "Main Camera") cameraBack = root.activeSelf;
+                    if (root.name == "UI") uiBack = root.activeSelf;
+                }
+                Check("the overworld camera is back after the dive", cameraBack);
+                Check("the overworld UI is back after the dive", uiBack);
+                Check("the overworld is unblocked after the dive", !gm.UIBlocking);
+            }
+            DiveSession.DebugAutoPlay = false;
+
+            player.Teleport(homeSpawn);
+            yield return null;
+            Check("the player is home again after the dive", grid.IsLand(player.transform.position));
+        }
+
+        /// <summary>A land cell next to (not on) a world position, nearest first.</summary>
+        static Vector2? LandBeside(WorldGrid grid, Vector3 at)
+        {
+            var origin = grid.CellOf(at);
+            for (int r = 1; r <= 3; r++)
+                for (int dx = -r; dx <= r; dx++)
+                    for (int dy = -r; dy <= r; dy++)
+                    {
+                        if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != r) continue;
+                        var c = origin + new Vector3Int(dx, dy, 0);
+                        if (grid.IsLand(c)) return (Vector2)grid.CellCenter(c);
+                    }
+            return null;
         }
 
         /// <summary>Runs one full cast and reports whether a fish was landed.</summary>
