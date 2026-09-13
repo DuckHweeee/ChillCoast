@@ -204,7 +204,9 @@ namespace ProjectBootstrap
             pixelPerfect.refResolutionX = 480;
             pixelPerfect.refResolutionY = 270;
             pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.PixelSnapping;
-            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
+            // No crop: the view keeps whole-number zoom but fills the window, so a wider screen simply
+            // sees a little more coast instead of black bars. Fullscreen toggling lives in Settings.
+            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.None;
 
             go.AddComponent<AudioListener>();
             return camera;
