@@ -191,6 +191,22 @@ namespace ChillCoast
             foreach (var hit in Physics2D.OverlapCircleAll(player.transform.position, 0.25f))
                 if (hit.attachedRigidbody != player.GetComponent<Rigidbody2D>()) landingClear = false;
             Check("the landing spot is not inside a prop", landingClear);
+            Check($"disembarking at home sends the boat back to the pier ({(Vector2)boat.transform.position} vs {boat.dockPosition})",
+                  Vector2.Distance(boat.transform.position, boat.dockPosition) < 0.05f);
+
+            // ---- a boat left elsewhere can be called back to the shore ----------------
+            boat.Place((Vector2)boat.dockPosition + new Vector2(-6f, 0f), Facing.Left);
+            Check("a far-away boat cannot be boarded", !boat.CanBoard(player.transform.position));
+            bool callable = boat.CanCall(player.transform.position);
+            Check("a far-away boat can be called from the shore", callable);
+            if (callable)
+            {
+                boat.CallTo(player.transform.position);
+                yield return null;
+                Check("the called boat is boardable", boat.CanBoard(player.transform.position));
+                Check("the called boat sits on water", grid.IsWater(boat.transform.position));
+            }
+            boat.Place(startPos, Facing.Down);
 
             // A save made ashore must leave the boat where it was parked, not at its spawn.
             var parked = (Vector2)startPos + new Vector2(0f, 1f);
@@ -278,6 +294,37 @@ namespace ChillCoast
                 ui.ToggleJournal();
                 yield return null;
                 Check("the journal closes", !ui.journalPanel.activeSelf && !gm.UIBlocking);
+
+                // ---- feature panels: quests, achievements, settings, pause ----------------
+                var quests = FindFirstObjectByType<QuestPanel>(FindObjectsInactive.Include);
+                if (quests != null)
+                {
+                    quests.Open(); yield return null;
+                    Check("the quest board opens", quests.gameObject.activeInHierarchy && gm.UIBlocking);
+                    yield return Shot("07_quests");
+                    ui.CloseAllAndResume(); yield return null;
+                }
+                var achievements = FindFirstObjectByType<AchievementPanel>(FindObjectsInactive.Include);
+                if (achievements != null)
+                {
+                    achievements.Open(); yield return null;
+                    Check("the achievements panel opens", achievements.gameObject.activeInHierarchy && gm.UIBlocking);
+                    yield return Shot("08_achievements");
+                    ui.CloseAllAndResume(); yield return null;
+                }
+                var settings = FindFirstObjectByType<SettingsPanel>(FindObjectsInactive.Include);
+                if (settings != null)
+                {
+                    settings.Open(); yield return null;
+                    Check("the settings panel opens", settings.gameObject.activeInHierarchy && gm.UIBlocking);
+                    yield return Shot("09_settings");
+                    ui.CloseAllAndResume(); yield return null;
+                }
+                ui.TogglePause(); yield return null;
+                Check("the pause panel opens", ui.pausePanel.activeSelf && gm.UIBlocking);
+                yield return Shot("10_pause");
+                ui.TogglePause(); yield return null;
+                Check("the pause panel closes", !ui.pausePanel.activeSelf && !gm.UIBlocking);
             }
 
             Finish();
@@ -312,6 +359,7 @@ namespace ChillCoast
                 yield return null;
             }
             fishing.SimulatedReel = false;
+            yield return null;   // the controller refuses a re-cast on the frame the last one ended
 
             bool landed = gm.Progress.Hold.Count > before;
             Debug.Log(landed
@@ -350,7 +398,7 @@ namespace ChillCoast
         }
 
         /// <summary>Grabs a frame so the run can be eyeballed afterwards, not just read as a log.</summary>
-        IEnumerator Shot(string name)
+        public static IEnumerator Shot(string name)
         {
             var dir = System.IO.Path.Combine(Application.persistentDataPath, "smoke");
             System.IO.Directory.CreateDirectory(dir);
