@@ -1,0 +1,86 @@
+{
+ "dive_air_tank": {
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "size": [
+   24,
+   16
+  ]
+ },
+ "dive_air_track": {
+  "border": [
+   22,
+   0,
+   12,
+   0
+  ],
+  "size": [
+   47,
+   16
+  ]
+ },
+ "dive_air_fill": {
+  "border": [
+   4,
+   0,
+   4,
+   0
+  ],
+  "size": [
+   11,
+   16
+  ]
+ },
+ "dive_air_fill_warn": {
+  "border": [
+   4,
+   0,
+   4,
+   0
+  ],
+  "size": [
+   11,
+   16
+  ]
+ },
+ "dive_panel": {
+  "border": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "size": [
+   28,
+   24
+  ]
+ },
+ "dive_panel_wide": {
+  "border": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "size": [
+   46,
+   24
+  ]
+ },
+ "dive_panel_pale": {
+  "border": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "size": [
+   28,
+   24
+  ]
+ }
+}
