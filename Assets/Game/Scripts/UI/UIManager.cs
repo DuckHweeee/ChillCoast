@@ -84,6 +84,8 @@ namespace ChillCoast
         void Update()
         {
             var gm = GameManager.Instance;
+            // One frame on the way in or out of play mode runs before Awake or after teardown.
+            if (gm == null) return;
 
             if (clockLabel != null && gm.Time != null)
                 clockLabel.text = $"Ngày {gm.Time.day}   {gm.Time.ClockText}";

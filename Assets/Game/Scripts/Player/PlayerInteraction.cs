@@ -23,6 +23,7 @@ namespace ChillCoast
         void Update()
         {
             var gm = GameManager.Instance;
+            if (gm == null) return;   // first/last frame of a play session
 
             TrackZone();
 
@@ -79,7 +80,8 @@ namespace ChillCoast
 
             foreach (var it in _interactables)
             {
-                if (it == null || !it.InRange(from)) continue;
+                // A villager who has gone inside for the night disables their Interactable.
+                if (it == null || !it.isActiveAndEnabled || !it.InRange(from)) continue;
                 float d = Vector2.Distance(from, it.transform.position);
                 if (d < best) { best = d; Nearest = it; }
             }
