@@ -64,6 +64,31 @@ namespace ChillCoast
             return total;
         }
 
+        /// <summary>
+        /// Sells just the fish at these hold indices and returns what they fetched. Indices are
+        /// sorted and removed from the back so the earlier ones stay valid while we go.
+        /// </summary>
+        public int SellAt(List<int> indices)
+        {
+            if (indices == null || indices.Count == 0) return 0;
+
+            var ordered = new List<int>(indices);
+            ordered.Sort();
+            int total = 0;
+            for (int i = ordered.Count - 1; i >= 0; i--)
+            {
+                int index = ordered[i];
+                if (index < 0 || index >= Hold.Count) continue;
+                if (i < ordered.Count - 1 && ordered[i] == ordered[i + 1]) continue;   // ignore duplicates
+                total += Hold[index].value;
+                Hold.RemoveAt(index);
+            }
+
+            Coins += total;
+            Raise();
+            return total;
+        }
+
         public bool TrySpend(int amount)
         {
             if (amount > Coins) return false;
