@@ -175,6 +175,7 @@ namespace ProjectBootstrap
 
             var interactable = go.AddComponent<Interactable>();
             interactable.prompt = "nói chuyện với ông Bảy Râu";
+            interactable.priority = 10;   // a person outranks the building behind them
             interactable.radius = 2.2f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(
                 interactable.onInteract, new UnityEngine.Events.UnityAction(ui.OpenShop));
@@ -210,6 +211,9 @@ namespace ProjectBootstrap
             pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.None;
 
             go.AddComponent<AudioListener>();
+            // An odd window size makes the pixel-perfect blit land on a half pixel, which reads as
+            // stripes across the water and the grass; this keeps the size even in a built player.
+            go.AddComponent<PixelResolutionGuard>();
             return camera;
         }
 
