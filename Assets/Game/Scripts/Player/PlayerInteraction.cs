@@ -76,6 +76,7 @@ namespace ChillCoast
         {
             Nearest = null;
             float best = float.MaxValue;
+            int bestPriority = int.MinValue;
             var from = player.transform.position;
 
             foreach (var it in _interactables)
@@ -83,6 +84,10 @@ namespace ChillCoast
                 // A villager who has gone inside for the night disables their Interactable.
                 if (it == null || !it.isActiveAndEnabled || !it.InRange(from)) continue;
                 float d = Vector2.Distance(from, it.transform.position);
+
+                // Priority first: a villager standing on their doorstep should hear you, not the door.
+                if (it.priority < bestPriority) continue;
+                if (it.priority > bestPriority) { bestPriority = it.priority; best = d; Nearest = it; continue; }
                 if (d < best) { best = d; Nearest = it; }
             }
 
