@@ -235,6 +235,7 @@ namespace ProjectBootstrap
 
             var interactable = go.AddComponent<Interactable>();
             interactable.prompt = "lặn xuống biển";
+            interactable.priority = 5;
             interactable.radius = 2.0f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(interactable.onInteract, new UnityAction(spot.Dive));
         }

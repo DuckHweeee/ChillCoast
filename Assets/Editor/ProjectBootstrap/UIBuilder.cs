@@ -150,9 +150,13 @@ namespace ProjectBootstrap
             Place(zoneLabel.rectTransform, TopRight, TopRight, TopRight, new Vector2(-16f, -42f), new Vector2(260f, 24f));
             AddShadow(zoneLabel);
 
+            // Kept for older saves and the smoke test; the dialogue box below does the talking now.
             var messageLabel = MakeText("MessageLabel", hud, "", 26, Sand, TextAnchor.LowerCenter);
             Place(messageLabel.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 48f), new Vector2(600f, 28f));
             AddShadow(messageLabel);
+            messageLabel.gameObject.SetActive(false);
+
+            var dialogue = BuildDialogueBox(canvas);
 
             var promptLabel = MakeText("PromptLabel", hud, "", 23, Cream, TextAnchor.LowerCenter);
             Place(promptLabel.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 18f), new Vector2(600f, 26f));
@@ -263,6 +267,7 @@ namespace ProjectBootstrap
             uiManager.holdLabel = holdLabel;
             uiManager.promptLabel = promptLabel;
             uiManager.messageLabel = messageLabel;
+            uiManager.dialogue = dialogue;
             uiManager.shopPanel = shopGo;
             uiManager.journalPanel = journalGo;
             uiManager.pausePanel = pauseGo;
@@ -273,6 +278,46 @@ namespace ProjectBootstrap
             uiManager.inventory = inventory;
 
             return uiManager;
+        }
+
+        /// <summary>
+        /// The box the world talks through: a framed card above the prompt line, with a name tab for
+        /// whoever is speaking. Text wraps, so a villager's whole sentence fits.
+        /// </summary>
+        static DialogueBox BuildDialogueBox(RectTransform canvas)
+        {
+            var box = MakeFrame("DialogueBox", canvas, "panel_slim");
+            // Sits above the prompt line at y 18, so both are readable at once.
+            Place(box.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 54f), new Vector2(660f, 92f));
+            box.raycastTarget = false;
+
+            var body = MakeText("Body", box.transform, "", 24, Cream, TextAnchor.UpperLeft);
+            Place(body.rectTransform, Center, Center, Center, new Vector2(0f, -2f), new Vector2(612f, 64f));
+            body.horizontalOverflow = HorizontalWrapMode.Wrap;
+            body.verticalOverflow = VerticalWrapMode.Truncate;
+            body.lineSpacing = 1.05f;
+            AddShadow(body);
+
+            // Name tab, hanging over the top-left corner of the frame.
+            var plate = MakeFrame("NamePlate", box.transform, "ribbon");
+            Place(plate.rectTransform, TopLeft, TopLeft, new Vector2(0f, 0.5f), new Vector2(18f, 2f), new Vector2(220f, 34f));
+            plate.raycastTarget = false;
+
+            var nameLabel = MakeText("Name", plate.transform, "", 23, Cream, TextAnchor.MiddleCenter);
+            Stretch(nameLabel.rectTransform);
+            nameLabel.rectTransform.offsetMin = new Vector2(16f, 0f);
+            nameLabel.rectTransform.offsetMax = new Vector2(-16f, 0f);
+            AddShadow(nameLabel);
+
+            var dialogue = box.gameObject.AddComponent<DialogueBox>();
+            dialogue.root = box.gameObject;
+            dialogue.frame = box;
+            dialogue.body = body;
+            dialogue.namePlate = plate.gameObject;
+            dialogue.nameLabel = nameLabel;
+
+            box.gameObject.SetActive(false);
+            return dialogue;
         }
 
         /// <summary>Builds the main-menu Canvas. Returns the root GameObject.</summary>
@@ -319,19 +364,130 @@ namespace ProjectBootstrap
 
         static GameObject BuildShopPanel(RectTransform canvas, UIManager uiManager, out ShopPanel shop)
         {
-            var panel = MakeOverlay("ShopPanel", canvas, new Vector2(520f, 360f), "Quán cá Bảy Râu", out var card);
+            var panel = MakeOverlay("ShopPanel", canvas, new Vector2(860f, 520f), "Quán cá Bảy Râu", out var card);
             shop = panel.AddComponent<ShopPanel>();
 
-            shop.holdSummary = MakeText("HoldSummary", card, "Trong giỏ: 0 con  —  0 xu", 23, Cream, TextAnchor.MiddleCenter);
-            Place(shop.holdSummary.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -56f), new Vector2(460f, 24f));
+            // ---- left: the hold, one fish per line with a tick box ----------------
+            shop.holdSummary = MakeText("HoldSummary", card, "Trong giỏ: 0 con  —  0 xu", 22, Cream, TextAnchor.MiddleLeft);
+            Place(shop.holdSummary.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(28f, -54f), new Vector2(420f, 24f));
+
+            var listFrame = MakeFrame("HoldList", card, "slot");
+            Place(listFrame.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(26f, -82f), new Vector2(470f, 296f));
+
+            // Viewport + content: a plain ScrollRect, dragged with the mouse or the bar on the right.
+            var viewport = NewRect("Viewport", listFrame.transform);
+            Place(viewport, TopLeft, TopLeft, TopLeft, new Vector2(8f, -8f), new Vector2(438f, 280f));
+            // RectMask2D clips by rectangle, so the viewport needs no stencil graphic — a plain
+            // transparent image is enough to catch drags for scrolling.
+            var catcher = viewport.gameObject.AddComponent<Image>();
+            catcher.sprite = WhiteSprite();
+            catcher.color = new Color(0f, 0f, 0f, 0f);
+            catcher.raycastTarget = true;
+            viewport.gameObject.AddComponent<RectMask2D>();
+
+            var content = NewRect("Content", viewport);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0f, 280f);
+            shop.listContent = content;
+
+            var scroll = listFrame.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 24f;
+
+            var barTrack = MakeImage("ScrollBar", listFrame.transform, TrackFill);
+            Place(barTrack.rectTransform, TopRight, TopRight, TopRight, new Vector2(-8f, -8f), new Vector2(12f, 280f));
+            var bar = barTrack.gameObject.AddComponent<Scrollbar>();
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            var handle = MakeImage("Handle", barTrack.transform, Sea);
+            Stretch(handle.rectTransform);
+            bar.handleRect = handle.rectTransform;
+            bar.targetGraphic = handle;
+            scroll.verticalScrollbar = bar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+            shop.scrollbar = bar;
+
+            // One row per hold slot, built once and hidden when the hold is shorter.
+            const float RowHeight = 34f;
+            var rows = new List<ShopPanel.Row>();
+            for (int i = 0; i < InventoryPanel.MaxSlots; i++)
+            {
+                var row = new ShopPanel.Row();
+
+                var rowRect = NewRect($"Row{i}", content);
+                rowRect.anchorMin = new Vector2(0f, 1f);
+                rowRect.anchorMax = new Vector2(1f, 1f);
+                rowRect.pivot = new Vector2(0.5f, 1f);
+                rowRect.anchoredPosition = new Vector2(0f, -i * RowHeight);
+                rowRect.sizeDelta = new Vector2(0f, RowHeight);
+                row.root = rowRect.gameObject;
+
+                // The whole row is the button, so the tick box is not a pixel-hunt.
+                var hit = rowRect.gameObject.AddComponent<Image>();
+                hit.sprite = WhiteSprite();
+                hit.color = new Color(1f, 1f, 1f, 0.05f);
+                row.pick = rowRect.gameObject.AddComponent<Button>();
+                row.pick.targetGraphic = hit;
+
+                row.box = MakeFrame("Box", rowRect, "slot");
+                Place(row.box.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                      new Vector2(6f, 0f), new Vector2(22f, 22f));
+
+                row.tick = MakeIcon("Tick", row.box.transform, "icon_check", 18f);
+                Place(row.tick.rectTransform, Center, Center, Center, Vector2.zero, new Vector2(18f, 18f));
+                row.tick.enabled = false;
+
+                row.icon = MakeImage("Icon", rowRect, Color.white);
+                Place(row.icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                      new Vector2(34f, 0f), new Vector2(26f, 26f));
+                row.icon.preserveAspect = true;
+                row.icon.raycastTarget = false;
+
+                row.label = MakeText("Label", rowRect, "", 20, Color.white, TextAnchor.MiddleLeft);
+                Place(row.label.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                      new Vector2(66f, 0f), new Vector2(258f, 26f));
+                row.label.raycastTarget = false;
+
+                row.price = MakeText("Price", rowRect, "", 20, Sand, TextAnchor.MiddleRight);
+                Place(row.price.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
+                      new Vector2(-10f, 0f), new Vector2(96f, 26f));
+                row.price.raycastTarget = false;
+
+                rowRect.gameObject.SetActive(false);
+                rows.Add(row);
+            }
+            shop.rows = rows.ToArray();
+
+            shop.emptyHint = MakeText("EmptyHint", listFrame.transform, "Giỏ trống — đi câu đã!", 20, Foam, TextAnchor.MiddleCenter);
+            Stretch(shop.emptyHint.rectTransform);
+            shop.emptyHint.raycastTarget = false;
+
+            // Sell buttons under the list.
+            shop.pickAllButton = MakeButton("PickAllButton", card, "Chọn hết", out var pickAllLabel);
+            Place(shop.pickAllButton.GetComponent<RectTransform>(), TopLeft, TopLeft, TopLeft, new Vector2(26f, -386f), new Vector2(140f, 36f));
+            shop.pickAllLabel = pickAllLabel;
+
+            shop.sellPickedButton = MakeButton("SellPickedButton", card, "Bán đã chọn", out var sellPickedLabel);
+            StyleButton(shop.sellPickedButton, "button_accent");
+            Place(shop.sellPickedButton.GetComponent<RectTransform>(), TopLeft, TopLeft, TopLeft, new Vector2(174f, -386f), new Vector2(196f, 36f));
+            shop.sellPickedLabel = sellPickedLabel;
+            sellPickedLabel.fontSize = 19;
 
             shop.sellButton = MakeButton("SellButton", card, "Bán tất cả", out _);
-            StyleButton(shop.sellButton, "button_accent");
-            Place(shop.sellButton.GetComponent<RectTransform>(), TopCenter, TopCenter, TopCenter, new Vector2(0f, -88f), new Vector2(200f, 36f));
+            Place(shop.sellButton.GetComponent<RectTransform>(), TopLeft, TopLeft, TopLeft, new Vector2(378f, -386f), new Vector2(118f, 36f));
 
-            UpgradeRow(card, "Rod", "Đang dùng: —", -140f, out var rodLabel, out var rodButton, out var rodButtonLabel);
-            UpgradeRow(card, "Bait", "Đang dùng: —", -188f, out var baitLabel, out var baitButton, out var baitButtonLabel);
-            UpgradeRow(card, "Boat", "Đang dùng: —", -236f, out var boatLabel, out var boatButton, out var boatButtonLabel);
+            // ---- right: upgrades, each with its own icon --------------------------
+            var upgradesTitle = MakeText("UpgradesTitle", card, "Nâng cấp", 24, Sand, TextAnchor.MiddleLeft);
+            Place(upgradesTitle.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(528f, -54f), new Vector2(300f, 26f));
+
+            UpgradeRow(card, "Rod", "icon_rod", -92f, out var rodLabel, out var rodButton, out var rodButtonLabel);
+            UpgradeRow(card, "Bait", "icon_bait", -190f, out var baitLabel, out var baitButton, out var baitButtonLabel);
+            UpgradeRow(card, "Boat", "icon_boat", -288f, out var boatLabel, out var boatButton, out var boatButtonLabel);
 
             shop.rodLabel = rodLabel;
             shop.baitLabel = baitLabel;
@@ -343,7 +499,7 @@ namespace ProjectBootstrap
             shop.baitButtonLabel = baitButtonLabel;
             shop.boatButtonLabel = boatButtonLabel;
 
-            // sell/rod/bait/boat clicks are hooked up at runtime by ShopPanel.Awake — only the
+            // sell/pick/buy clicks are hooked up at runtime by ShopPanel.Awake — only the
             // close button needs a persistent listener.
             var close = MakeButton("CloseButton", card, "Đóng", out _);
             Place(close.GetComponent<RectTransform>(), BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 16f), new Vector2(140f, 34f));
@@ -353,15 +509,19 @@ namespace ProjectBootstrap
             return panel;
         }
 
-        static void UpgradeRow(RectTransform card, string name, string labelText, float y,
+        /// <summary>One upgrade block in the shop's right column: icon, what you have, what's next.</summary>
+        static void UpgradeRow(RectTransform card, string name, string iconName, float y,
                                out Text label, out Button button, out Text buttonLabel)
         {
-            label = MakeText(name + "Label", card, labelText, 23, Foam, TextAnchor.MiddleLeft);
-            Place(label.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(26f, y), new Vector2(280f, 34f));
+            var icon = MakeIcon(name + "Icon", card, iconName, 30f);
+            Place(icon.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(530f, y), new Vector2(30f, 30f));
+
+            label = MakeText(name + "Label", card, "Đang dùng: —", 20, Foam, TextAnchor.MiddleLeft);
+            Place(label.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(568f, y), new Vector2(268f, 30f));
 
             button = MakeButton(name + "Button", card, "—", out buttonLabel);
-            Place(button.GetComponent<RectTransform>(), TopRight, TopRight, TopRight, new Vector2(-26f, y), new Vector2(230f, 34f));
-            buttonLabel.fontSize = 20;
+            Place(button.GetComponent<RectTransform>(), TopLeft, TopLeft, TopLeft, new Vector2(530f, y - 36f), new Vector2(306f, 36f));
+            buttonLabel.fontSize = 19;
         }
 
         static GameObject BuildJournalPanel(RectTransform canvas, UIManager uiManager, out JournalPanel journal)
@@ -410,22 +570,25 @@ namespace ProjectBootstrap
 
         static GameObject BuildInventoryPanel(RectTransform canvas, UIManager uiManager, out InventoryPanel inventory)
         {
-            var panel = MakeOverlay("InventoryPanel", canvas, new Vector2(700f, 470f), "Kho đồ", out var card);
+            var panel = MakeOverlay("InventoryPanel", canvas, new Vector2(840f, 500f), "Kho đồ", out var card);
             inventory = panel.AddComponent<InventoryPanel>();
+
+            var headerIcon = MakeIcon("HeaderIcon", card, "icon_basket", 28f);
+            Place(headerIcon.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(-190f, -50f), new Vector2(28f, 28f));
 
             inventory.header = MakeText("Header", card, "Kho đồ 0/12 ô", 23, Sand, TextAnchor.MiddleCenter);
             Place(inventory.header.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -52f), new Vector2(640f, 26f));
 
-            // 6 columns x 4 rows covers all 24 slots: 6*106+5*6 = 666 wide, 4*70+3*6 = 298 tall,
-            // inside a 666x310 container that ends above the hint. SceneVerifier checks the fit.
+            // 6 columns x 4 rows covers all 24 slots: 6*130+5*4 = 800 wide, 4*86+3*4 = 356 tall,
+            // inside an 820x360 container that ends above the hint. SceneVerifier checks the fit.
             var container = NewRect("GridContainer", card);
-            Place(container, TopCenter, TopCenter, TopCenter, new Vector2(0f, -80f), new Vector2(666f, 310f));
+            Place(container, TopCenter, TopCenter, TopCenter, new Vector2(0f, -80f), new Vector2(820f, 360f));
 
             var grid = NewRect("Grid", container);
             Stretch(grid);
             var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(106f, 70f);
-            layout.spacing = new Vector2(6f, 6f);
+            layout.cellSize = new Vector2(130f, 86f);
+            layout.spacing = new Vector2(4f, 4f);
             layout.startCorner = GridLayoutGroup.Corner.UpperLeft;
             layout.startAxis = GridLayoutGroup.Axis.Horizontal;
             layout.childAlignment = TextAnchor.UpperCenter;
@@ -436,11 +599,19 @@ namespace ProjectBootstrap
             // InventoryPanel.Refresh reads GetChild(0) = Image icon, GetChild(1) = Text label.
             var slot = MakeImage("Slot0", grid, SlotFill);
             var slotIcon = MakeImage("Icon", slot.transform, Color.white);
-            Place(slotIcon.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -3f), new Vector2(32f, 32f));
+            Place(slotIcon.rectTransform, TopCenter, TopCenter, TopCenter, new Vector2(0f, -5f), new Vector2(44f, 44f));
             slotIcon.preserveAspect = true;
-            var slotLabel = MakeText("Label", slot.transform, "trống", 14, Cream, TextAnchor.UpperCenter);
-            Place(slotLabel.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 2f), new Vector2(104f, 32f));
+            var slotLabel = MakeText("Label", slot.transform, "trống", 15, Cream, TextAnchor.UpperCenter);
+            Place(slotLabel.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 2f), new Vector2(126f, 34f));
             inventory.slotTemplate = slot.gameObject;
+
+            inventory.emptyFrame = PackSprite("slot");
+            inventory.junkFrame = PackSprite("slot_junk");
+            inventory.rarityFrames = new[]
+            {
+                PackSprite("slot_common"), PackSprite("slot_uncommon"),
+                PackSprite("slot_rare"), PackSprite("slot_legendary"),
+            };
 
             inventory.hint = MakeText("Hint", card, "", 17, Foam, TextAnchor.MiddleCenter);
             Place(inventory.hint.rectTransform, BottomCenter, BottomCenter, BottomCenter, new Vector2(0f, 56f), new Vector2(640f, 24f));

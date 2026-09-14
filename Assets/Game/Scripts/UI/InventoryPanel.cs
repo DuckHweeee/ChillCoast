@@ -15,6 +15,11 @@ namespace ChillCoast
         public Text hint;
         public GameObject slotTemplate;
 
+        [Header("Slot frames by rarity (junk, common, uncommon, rare, legendary)")]
+        public Sprite emptyFrame;
+        public Sprite junkFrame;
+        public Sprite[] rarityFrames = new Sprite[4];
+
         /// <summary>Highest capacity any rod grants, so the slot objects can be built once.</summary>
         public const int MaxSlots = PlayerProgress.BaseCapacity + 3 * 4;
 
@@ -59,16 +64,38 @@ namespace ChillCoast
                         ? $"{species.displayName}\n{caught.sizeCm:0.0}cm · {caught.value}xu"
                         : caught.speciesId;
                     label.color = Color.white;
-                    background.color = new Color(1f, 1f, 1f, 0.16f);
+                    // The frame says at a glance what is worth keeping.
+                    ApplyFrame(background, FrameFor(species));
                 }
                 else
                 {
                     icon.enabled = false;
                     label.text = "trống";
                     label.color = new Color(1f, 1f, 1f, 0.3f);
-                    background.color = new Color(1f, 1f, 1f, 0.06f);
+                    ApplyFrame(background, emptyFrame);
                 }
             }
+        }
+
+        Sprite FrameFor(FishSpecies species)
+        {
+            if (species == null) return emptyFrame;
+            if (species.isJunk) return junkFrame != null ? junkFrame : emptyFrame;
+            int r = Mathf.Clamp((int)species.rarity, 0, rarityFrames.Length - 1);
+            return rarityFrames.Length > r && rarityFrames[r] != null ? rarityFrames[r] : emptyFrame;
+        }
+
+        static void ApplyFrame(Image background, Sprite frame)
+        {
+            if (background == null) return;
+            if (frame == null)
+            {
+                background.color = new Color(1f, 1f, 1f, 0.12f);
+                return;
+            }
+            background.sprite = frame;
+            background.type = Image.Type.Sliced;
+            background.color = Color.white;
         }
 
         void EnsureSlots()

@@ -151,6 +151,7 @@ namespace ProjectBootstrap
 
             var interactable = go.AddComponent<Interactable>();
             interactable.prompt = "xem bảng nhiệm vụ của cô Tư";
+            interactable.priority = 10;
             interactable.radius = 2.2f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(interactable.onInteract, new UnityAction(panel.Open));
 
