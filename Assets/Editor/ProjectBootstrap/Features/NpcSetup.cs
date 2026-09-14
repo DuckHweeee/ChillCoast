@@ -237,6 +237,31 @@ namespace ProjectBootstrap
             },
         };
 
+        /// <summary>
+        /// Ông Bảy Râu and cô Tư keep their posts around the clock, so the shop and the board never
+        /// close — but they still live somewhere. These houses stand empty and light up at dusk.
+        /// </summary>
+        sealed class Cottage
+        {
+            public string Owner, House, Island;
+            public Vector2 Offset;
+            public string Knock;
+        }
+
+        static readonly Cottage[] Cottages =
+        {
+            new Cottage
+            {
+                Owner = "ông Bảy Râu", House = "house_bayrau", Island = "Bãi Dừa", Offset = new Vector2(-4f, 7f),
+                Knock = "Giàn cá phơi còn đầy. Ông Bảy ở ngoài quán cả ngày, cứ ra đó tìm.",
+            },
+            new Cottage
+            {
+                Owner = "cô Tư", House = "house_cotu", Island = "Bãi Dừa", Offset = new Vector2(-9f, -4f),
+                Knock = "Cô Tư đang đứng ở bảng nhiệm vụ. Nhà thì lúc nào cũng gọn gàng vậy đó.",
+            },
+        };
+
         static void Install(GameSceneContext ctx)
         {
             var world = ctx.World;
@@ -271,6 +296,21 @@ namespace ProjectBootstrap
                 var house = BuildHouse(v, pos, root);
                 Build(v, house, island, world, root, bubble, marks, grid, dock);
                 placed++;
+            }
+
+            // The shopkeeper and the quest giver live here too, even though they never go home.
+            foreach (var c in Cottages)
+            {
+                var island = islands.FirstOrDefault(i => i.displayName == c.Island);
+                if (island == null) continue;
+                if (!FindSpot(grid, dock, blockers, taken, island.center + c.Offset, out var spot))
+                {
+                    Debug.LogWarning($"[NpcSetup] No free land for {c.Owner}'s cottage; skipped.");
+                    continue;
+                }
+                taken.Add(spot);
+                blockers.Add(new Blocker { Pos = spot, Radius = 2.6f, Why = $"cottage of {c.Owner}" });
+                BuildCottage(c, spot, root);
             }
 
             // The villagers' own errands live on the Systems object, beside the daily board.
@@ -314,10 +354,44 @@ namespace ProjectBootstrap
 
             var knock = go.AddComponent<Interactable>();
             knock.prompt = $"gõ cửa nhà {v.Name}";
-            knock.radius = 1.8f;
+            knock.radius = 1.4f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(knock.onInteract, new UnityAction(home.Knock));
 
             return home;
+        }
+
+        /// <summary>A house with nobody to walk out of it — the owner is always at their post.</summary>
+        static void BuildCottage(Cottage c, Vector2 pos, Transform parent)
+        {
+            var day = AssetDatabase.LoadAssetAtPath<Sprite>($"{HouseDir}/{c.House}.png");
+            var night = AssetDatabase.LoadAssetAtPath<Sprite>($"{HouseDir}/{c.House}_lit.png");
+            if (day == null) { Debug.LogWarning($"[NpcSetup] House sprite '{c.House}' missing."); return; }
+
+            var go = new GameObject($"House_{c.Owner}");
+            go.transform.SetParent(parent, false);
+            go.transform.position = new Vector3(pos.x, pos.y, 0f);
+
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = day;
+            renderer.sortingOrder = 0;
+
+            var box = go.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(2.1f, 1.3f);
+            box.offset = new Vector2(0f, -0.75f);
+
+            var home = go.AddComponent<VillagerHome>();
+            home.ownerName = c.Owner;
+            home.body = renderer;
+            home.daySprite = day;
+            home.nightSprite = night != null ? night : day;
+            home.knockLineAway = c.Knock;
+            home.knockLineHome = c.Knock;
+            home.doorPosition = pos + new Vector2(0f, -1.6f);
+
+            var knock = go.AddComponent<Interactable>();
+            knock.prompt = $"gõ cửa nhà {c.Owner}";
+            knock.radius = 1.4f;
+            UnityEditor.Events.UnityEventTools.AddPersistentListener(knock.onInteract, new UnityAction(home.Knock));
         }
 
         static void Build(Villager v, VillagerHome house, IslandDefinition island, WorldLayout world,
@@ -392,6 +466,7 @@ namespace ProjectBootstrap
 
             var interactable = go.AddComponent<Interactable>();
             interactable.prompt = $"nói chuyện với {v.Name}";
+            interactable.priority = 10;   // beats their own front door when both are in range
             interactable.radius = 2.0f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(interactable.onInteract, new UnityAction(npc.Talk));
         }

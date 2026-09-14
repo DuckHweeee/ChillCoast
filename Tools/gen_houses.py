@@ -365,7 +365,46 @@ def sail_tent(lit):
     cv.px(8, 41, "K")
     return cv
 
+def buyer_house(lit):
+    """Ông Bảy Râu: he minds the shop all day, so his own place is a cottage with fish drying."""
+    cv = Canvas(48, 48)
+    walls(cv, 10, 27, 37, 42, "w", "W", "v")
+    chimney(cv, 29, 19, 27, smoke=True)
+    thatch_roof(cv, 8, 16, 39, 27, "O", "o")
+    window(cv, 13, 30, lit=lit)
+    door(cv, 27, 42, 6, 9)
+    # drying rack: two posts and a line of split fish
+    cv.rect(3, 34, 3, 44, "r"); cv.px(3, 33, "K")
+    cv.rect(8, 34, 8, 44, "r"); cv.px(8, 33, "K")
+    cv.rect(3, 34, 8, 34, "r")
+    for x in (4, 6):
+        cv.rect(x, 35, x, 38, "S")
+        cv.px(x, 39, "s")
+    barrel(cv, 41, 45)
+    lantern(cv, 22, 31, lit)
+    return cv
+
+def board_house(lit):
+    """Cô Tư: a neat house with a spare notice board leaning by the door."""
+    cv = Canvas(48, 48)
+    walls(cv, 11, 27, 36, 42, "W", "s", "w")
+    tile_roof(cv, 8, 17, 39, 27, "L", "G")
+    window(cv, 14, 30, w=6, h=6, lit=lit)
+    window(cv, 28, 30, w=6, h=6, lit=lit)
+    door(cv, 23, 42, 6, 9, frame="G")
+    # spare notice board propped against the wall
+    cv.outline(38, 30, 46, 38, "K")
+    cv.rect(39, 31, 45, 37, "o")
+    for y in range(32, 37, 2):
+        cv.rect(40, y, 44, y, "F")
+    cv.rect(41, 39, 41, 44, "r"); cv.px(41, 45, "K")
+    flowerbox(cv, 12, 42, 7, "y")
+    lantern(cv, 34, 31, lit)
+    return cv
+
 HOUSES = {
+    "house_bayrau":   buyer_house,
+    "house_cotu":     board_house,
     "house_basau":    lambda lit: cosy_house(lit, roof=("O", "o"), wall=("w", "W", "v")),
     "house_chilan":   lambda lit: cosy_house(lit, roof=("L", "G"), wall=("W", "s", "w"), flowers=True, smoke=False),
     "house_anhteo":   stilt_hut,
