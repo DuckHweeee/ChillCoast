@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,6 +29,12 @@ namespace ChillCoast
         [Tooltip("Small HUD line under the zone label: 'Nhiệm vụ: 1/3'.")]
         public Text hudHint;
 
+        [Header("Villager errands")]
+        [Tooltip("Heading above the villagers' own errands.")]
+        public Text villagerHeading;
+        [Tooltip("One line per errand the player has taken on.")]
+        public Text[] villagerRows = new Text[0];
+
         public Color doneColor = new Color(0.55f, 0.85f, 0.45f);
         public Color todoColor = new Color(0.95f, 0.87f, 0.55f);
 
@@ -37,12 +44,14 @@ namespace ChillCoast
         {
             Register();
             if (QuestManager.Instance != null) QuestManager.Instance.Changed += Refresh;
+            if (VillagerQuestManager.Instance != null) VillagerQuestManager.Instance.Changed += Refresh;
             Refresh();
         }
 
         void OnDestroy()
         {
             if (QuestManager.Instance != null) QuestManager.Instance.Changed -= Refresh;
+            if (VillagerQuestManager.Instance != null) VillagerQuestManager.Instance.Changed -= Refresh;
         }
 
         void Register()
@@ -106,6 +115,44 @@ namespace ChillCoast
                 }
                 if (row.title != null) row.title.color = has && q.completed ? doneColor : Color.white;
             }
+
+            RefreshVillagerErrands();
+        }
+
+        static readonly List<(string who, string what, int have, int need)> _errands =
+            new List<(string, string, int, int)>();
+
+        /// <summary>The villagers' own errands, listed under the daily board so both live in one place.</summary>
+        void RefreshVillagerErrands()
+        {
+            if (villagerRows == null || villagerRows.Length == 0) return;
+
+            _errands.Clear();
+            VillagerQuestManager.Instance?.CollectActive(_errands);
+
+            if (villagerHeading != null)
+                villagerHeading.text = _errands.Count > 0
+                    ? "Nhiệm vụ dân làng"
+                    : "Nhiệm vụ dân làng — đi nói chuyện với người có dấu !";
+
+            for (int i = 0; i < villagerRows.Length; i++)
+            {
+                var line = villagerRows[i];
+                if (line == null) continue;
+                if (i >= _errands.Count) { line.text = ""; continue; }
+
+                var (who, what, have, need) = _errands[i];
+                bool done = have >= need;
+                line.text = $"{NameOf(who)}: {what}  ({have}/{need})" + (done ? "  ✔" : "");
+                line.color = done ? doneColor : todoColor;
+            }
+        }
+
+        static string NameOf(string villagerId)
+        {
+            foreach (var npc in FindObjectsByType<Npc>(FindObjectsSortMode.None))
+                if (npc.villagerId == villagerId) return npc.displayName;
+            return villagerId;
         }
     }
 }
