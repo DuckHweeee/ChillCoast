@@ -266,7 +266,7 @@ namespace ChillCoast
             if (_station != null && !string.IsNullOrEmpty(_station.line) && _lineIndex % 2 == 0)
             {
                 _lineIndex++;
-                gm.ShowMessage($"{displayName}: {_station.line}");
+                gm.ShowDialogue(displayName, _station.line);
                 return;
             }
 
@@ -275,13 +275,13 @@ namespace ChillCoast
             string line = lines[_lineIndex % lines.Length];
             if (night && _lineIndex % lines.Length == 0 && !string.IsNullOrEmpty(nightLine)) line = nightLine;
             _lineIndex++;
-            gm.ShowMessage($"{displayName}: {line}");
+            gm.ShowDialogue(displayName, line);
         }
 
         /// <summary>Used by the quest chain so a hand-in reads as the villager speaking.</summary>
         public void Say(string text)
         {
-            GameManager.Instance?.ShowMessage($"{displayName}: {text}");
+            GameManager.Instance?.ShowDialogue(displayName, text);
         }
 
         void RefreshMarker()

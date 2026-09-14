@@ -66,9 +66,7 @@ namespace ChillCoast
         {
             var gm = GameManager.Instance;
             if (gm == null) return;
-            gm.ShowMessage(OwnerInside
-                ? $"Nhà {ownerName} — {knockLineHome}"
-                : $"Nhà {ownerName} — {knockLineAway}");
+            gm.ShowDialogue($"Nhà {ownerName}", OwnerInside ? knockLineHome : knockLineAway);
         }
     }
 }

@@ -83,6 +83,15 @@ namespace ChillCoast
             if (!string.IsNullOrEmpty(message)) MessagePosted?.Invoke(message);
         }
 
+        /// <summary>Someone in the world says something — shown with their name on the box.</summary>
+        public void ShowDialogue(string speaker, string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            var ui = UIManager.Instance;
+            if (ui != null) ui.ShowDialogue(speaker, message);
+            else MessagePosted?.Invoke($"{speaker}: {message}");
+        }
+
         public void SetUIBlocking(bool blocking)
         {
             if (UIBlocking == blocking) return;
