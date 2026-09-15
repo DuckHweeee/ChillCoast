@@ -24,7 +24,8 @@ namespace ProjectBootstrap
         const string CharIdle = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Character v2/Char1/Char1_idle_16px.png";
         const string CharWalk = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Character v2/Char1/Char1_walk_16px.png";
         const string CharFish = "Assets/Art/TinyCoastPack/Characters/char1_fishingrod_animation_32x32.png";
-        const string BoatSheet = "Assets/Art/TinyCoastPack/Boat/boat_base_64x64.png";
+        // One sheet per boat tier, composed from the pack by Tools/gen_boats.py.
+        const string BoatSheetFormat = "Assets/Game/Art/Boat/boat_tier{0}.png";
         const string BobberSprite = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Other/Red_orb.png";
 
         [MenuItem("Chill Coast/Rebuild Scenes")]
@@ -308,8 +309,6 @@ namespace ProjectBootstrap
 
         static BoatController BuildBoat(Vector2 spawn)
         {
-            var sprites = AssetDatabase.LoadAllAssetsAtPath(BoatSheet).OfType<Sprite>().ToDictionary(s => s.name, s => s);
-
             var go = new GameObject("Boat");
             go.transform.position = spawn;
 
@@ -324,14 +323,44 @@ namespace ProjectBootstrap
             boat.sprite = renderer;
             boat.seat = seat;
             boat.dockPosition = spawn;
-            // Columns 0 and 1 of the sheet are the side and bow views; rows 0 and 1 are the bob frames.
-            boat.horizontalFrames = Frames(sprites, "boat_base_64x64", new[] { (0, 0), (1, 0) });
-            boat.verticalFrames = Frames(sprites, "boat_base_64x64", new[] { (0, 1), (1, 1) });
+            boat.hulls = LoadHulls();
 
-            if (boat.horizontalFrames.Length == 0 || boat.verticalFrames.Length == 0)
-                Debug.LogError("[SceneBuilder] Boat sprites missing.");
+            if (boat.hulls.Length == 0)
+                Debug.LogError("[SceneBuilder] Boat sprites missing — run Tools/gen_boats.py, then Chill Coast/Reimport Sprites.");
 
             return boat;
+        }
+
+        /// <summary>
+        /// One HullArt per tier sheet: three columns (side, bow-up, bow-down) x two bob frames.
+        /// Stops at the first missing tier so a half-generated folder fails loudly instead of
+        /// silently giving every upgrade the same boat.
+        /// </summary>
+        static BoatController.HullArt[] LoadHulls()
+        {
+            var hulls = new List<BoatController.HullArt>();
+            for (int level = 0; ; level++)
+            {
+                string path = string.Format(BoatSheetFormat, level);
+                var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(s => s.name, s => s);
+                if (sprites.Count == 0) break;
+
+                string prefix = $"boat_tier{level}";
+                var art = new BoatController.HullArt
+                {
+                    side = Frames(sprites, prefix, new[] { (0, 0), (1, 0) }),
+                    bowUp = Frames(sprites, prefix, new[] { (0, 1), (1, 1) }),
+                    bowDown = Frames(sprites, prefix, new[] { (0, 2), (1, 2) }),
+                };
+                if (!art.Complete)
+                {
+                    Debug.LogError($"[SceneBuilder] {path} is missing frames — re-run Tools/gen_boats.py.");
+                    break;
+                }
+                hulls.Add(art);
+            }
+            Debug.Log($"[SceneBuilder] {hulls.Count} boat hulls loaded.");
+            return hulls.ToArray();
         }
 
         static Sprite[] Frames(Dictionary<string, Sprite> sheet, string prefix, (int row, int col)[] cells)

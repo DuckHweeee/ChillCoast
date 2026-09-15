@@ -1,0 +1,50 @@
+{
+  "cell": [
+    64,
+    128
+  ],
+  "hullTop": 32,
+  "columns": [
+    "side",
+    "bowUp",
+    "bowDown"
+  ],
+  "tiers": [
+    {
+      "level": 0,
+      "name": "Be tre",
+      "sprite": "boat_tier0.png",
+      "hull": "wood",
+      "sail": null,
+      "masts": 0,
+      "fittings": 1
+    },
+    {
+      "level": 1,
+      "name": "Xuong go",
+      "sprite": "boat_tier1.png",
+      "hull": "slate",
+      "sail": null,
+      "masts": 0,
+      "fittings": 3
+    },
+    {
+      "level": 2,
+      "name": "Thuyen buom",
+      "sprite": "boat_tier2.png",
+      "hull": "navy",
+      "sail": "white",
+      "masts": 1,
+      "fittings": 1
+    },
+    {
+      "level": 3,
+      "name": "Tau vien duong",
+      "sprite": "boat_tier3.png",
+      "hull": "royal",
+      "sail": "red",
+      "masts": 2,
+      "fittings": 1
+    }
+  ]
+}

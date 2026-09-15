@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ChillCoast
@@ -8,10 +9,28 @@ namespace ChillCoast
     /// </summary>
     public class BoatController : MonoBehaviour
     {
+        /// <summary>
+        /// One hull's worth of art: three views, each a two-frame bob. The bow views are drawn
+        /// separately rather than mirrored, because a mast has to keep pointing up the screen
+        /// whichever way the boat is sailing.
+        /// </summary>
+        [Serializable]
+        public class HullArt
+        {
+            public Sprite[] side;      // bow to the right; mirrored for Left
+            public Sprite[] bowUp;     // sailing away from the camera
+            public Sprite[] bowDown;   // sailing towards it
+
+            public bool Complete => side != null && side.Length > 0
+                                 && bowUp != null && bowUp.Length > 0
+                                 && bowDown != null && bowDown.Length > 0;
+        }
+
         public SpriteRenderer sprite;
         public Transform seat;
-        public Sprite[] horizontalFrames;   // side view, two-frame bob
-        public Sprite[] verticalFrames;     // bow-up view, two-frame bob
+
+        [Tooltip("One entry per level of UpgradeCatalog.boats, poorest hull first.")]
+        public HullArt[] hulls = new HullArt[0];
 
         public float acceleration = 9f;
         public float drag = 2.6f;
@@ -288,16 +307,35 @@ namespace ChillCoast
             return best ?? anyLand;
         }
 
+        /// <summary>
+        /// The hull the player has paid for. Read fresh rather than cached: ApplySprite already runs
+        /// on every bob tick, so a hull bought at the shop is on the water within half a second.
+        /// </summary>
+        public HullArt CurrentHull
+        {
+            get
+            {
+                if (hulls == null || hulls.Length == 0) return null;
+                var gm = GameManager.Instance;
+                int level = gm != null && gm.Progress != null ? gm.Progress.BoatLevel : 0;
+                return hulls[Mathf.Clamp(level, 0, hulls.Length - 1)];
+            }
+        }
+
         void ApplySprite()
         {
             if (sprite == null) return;
-            bool vertical = Heading == Facing.Up || Heading == Facing.Down;
-            var frames = vertical ? verticalFrames : horizontalFrames;
+            var art = CurrentHull;
+            if (art == null) return;
+
+            var frames = Heading == Facing.Up ? art.bowUp
+                       : Heading == Facing.Down ? art.bowDown
+                       : art.side;
             if (frames == null || frames.Length == 0) return;
 
             sprite.sprite = frames[_bobFrame % frames.Length];
             sprite.flipX = Heading == Facing.Left;
-            sprite.flipY = Heading == Facing.Down;
+            sprite.flipY = false;   // the bow views are drawn, not mirrored, so the mast stays up
         }
     }
 }
