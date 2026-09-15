@@ -47,7 +47,10 @@ namespace ChillCoast
         void Awake()
         {
             Instance = this;
-            GameManager.Instance?.RegisterSaveModule(this);
+            // GameManager.Awake may not have run yet (same GameObject), so Instance can still be null.
+            var gm = GameManager.Instance != null ? GameManager.Instance : GetComponent<GameManager>();
+            if (gm == null) gm = FindFirstObjectByType<GameManager>();
+            gm?.RegisterSaveModule(this);
         }
 
         void Start()
