@@ -52,7 +52,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 0
   spriteMeshType: 0
   alignment: 0
@@ -132,29 +132,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Harpoon_0
-      rect:
-        serializedVersion: 2
-        x: 1
-        y: 12
-        width: 22
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: aa17b10b28ac11120800000000000000
-      internalID: 2382908340504850858
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Harpoon_1
+      name: Harpoon_spear
       rect:
         serializedVersion: 2
         x: 2
@@ -162,21 +140,43 @@ TextureImporter:
         width: 27
         height: 7
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d06c821bf56ada300800000000000000
-      internalID: 265050883009070605
+      spriteID: c7dd519333f2c42d4a343e4adc837429
+      internalID: 1890495011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Harpoon_2
+      name: Harpoon_gun_empty
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 12
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7df01a1a494db49519e099c99ac0eec3
+      internalID: -2069050546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Harpoon_gun_loaded
       rect:
         serializedVersion: 2
         x: 1
@@ -184,15 +184,15 @@ TextureImporter:
         width: 28
         height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c969a4bf338f45210800000000000000
-      internalID: 1320953492869387932
+      spriteID: a39b43101e77a41318b2df08198c1b48
+      internalID: -101172153
       vertices: []
       indices: 
       edges: []
@@ -214,6 +214,9 @@ TextureImporter:
       Harpoon_0: 2382908340504850858
       Harpoon_1: 265050883009070605
       Harpoon_2: 1320953492869387932
+      Harpoon_gun_empty: -2069050546
+      Harpoon_gun_loaded: -101172153
+      Harpoon_spear: 1890495011
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
