@@ -218,6 +218,12 @@ namespace ProjectBootstrap
             Check("the best boat reaches the deep sea", cat.Boat(cat.MaxBoat).maxZone == Zone.DeepSea);
             Check("tier lookups clamp instead of throwing",
                   cat.Rod(-5) == cat.Rod(0) && cat.Boat(99).maxZone == Zone.DeepSea);
+            // A missing icon means Tools/gen_gear.py has not been run, or the sheet lost its slices
+            // on a reimport — either way the shop silently falls back to the pack placeholder.
+            Check("every upgrade tier has its own icon",
+                  cat.rods.All(r => r.icon != null) &&
+                  cat.baits.All(b => b.icon != null) &&
+                  cat.boats.All(b => b.icon != null));
         }
 
         static bool Increasing(IEnumerable<float> values)

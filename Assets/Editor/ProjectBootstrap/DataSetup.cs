@@ -15,6 +15,8 @@ namespace ProjectBootstrap
         const string DataDir = "Assets/Game/Data";
         const string FishDir = "Assets/Game/Data/Fish";
         const string IconSheet = "Assets/Art/TinyCoastPack/Other/FishIcons_n_junk_16x16.png";
+        /// <summary>Row 0 rods, row 1 baits, row 2 boats; the column is the level. See Tools/gen_gear.py.</summary>
+        const string GearIconSheet = "Assets/Game/Art/Gear/gear_icons.png";
 
         readonly struct Entry
         {
@@ -252,6 +254,15 @@ namespace ProjectBootstrap
         static void BuildCatalog()
         {
             var cat = LoadOrCreate<UpgradeCatalog>($"{DataDir}/UpgradeCatalog.asset");
+            var gear = AssetDatabase.LoadAllAssetsAtPath(GearIconSheet).OfType<Sprite>().ToDictionary(s => s.name, s => s);
+            if (gear.Count == 0)
+                Debug.LogWarning($"[DataSetup] No sprites in {GearIconSheet} — run Tools/gen_gear.py, then Chill Coast/Reimport Sprites.");
+
+            Sprite GearIcon(int row, int level)
+            {
+                gear.TryGetValue($"gear_icons_{row}_{level}", out var sprite);
+                return sprite;
+            }
 
             // Prices are tuned by LogicTests.EconomySimulation (bait1 -> rod1 -> boat1 -> ...):
             // first upgrade in ~1 min, the first boat in ~6 min, everything in ~35 min of efficient play.
@@ -278,6 +289,10 @@ namespace ProjectBootstrap
                 new BoatTier { displayName = "Thuyền buồm",    price = 1100, maxZone = Zone.Reef,     speed = 4.8f },
                 new BoatTier { displayName = "Tàu viễn dương", price = 3000, maxZone = Zone.DeepSea,  speed = 5.6f },
             };
+
+            for (int i = 0; i < cat.rods.Length; i++) cat.rods[i].icon = GearIcon(0, i);
+            for (int i = 0; i < cat.baits.Length; i++) cat.baits[i].icon = GearIcon(1, i);
+            for (int i = 0; i < cat.boats.Length; i++) cat.boats[i].icon = GearIcon(2, i);
 
             EditorUtility.SetDirty(cat);
         }

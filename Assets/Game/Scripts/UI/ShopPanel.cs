@@ -41,6 +41,7 @@ namespace ChillCoast
         public Text rodLabel, baitLabel, boatLabel;
         public Button rodButton, baitButton, boatButton;
         public Text rodButtonLabel, baitButtonLabel, boatButtonLabel;
+        public Image rodIcon, baitIcon, boatIcon;
 
         readonly HashSet<int> _picked = new HashSet<int>();
         readonly List<int> _scratch = new List<int>();
@@ -253,6 +254,17 @@ namespace ChillCoast
                 p.BoatLevel < cat.MaxBoat ? cat.Boat(p.BoatLevel + 1).displayName : null,
                 p.BoatLevel < cat.MaxBoat ? cat.Boat(p.BoatLevel + 1).price : 0,
                 boatLabel, boatButton, boatButtonLabel, p.Coins);
+
+            // The icon shows what is on the boat right now, so the row reads as "this is yours".
+            SetIcon(rodIcon, cat.Rod(p.RodLevel).icon);
+            SetIcon(baitIcon, cat.Bait(p.BaitLevel).icon);
+            SetIcon(boatIcon, cat.Boat(p.BoatLevel).icon);
+        }
+
+        /// <summary>Leaves the placeholder from the UI pack in place when a tier has no icon yet.</summary>
+        static void SetIcon(Image image, Sprite sprite)
+        {
+            if (image != null && sprite != null) image.sprite = sprite;
         }
 
         static void Upgrade(int level, int maxLevel, string current, string next, int price,

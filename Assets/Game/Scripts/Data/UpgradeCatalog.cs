@@ -8,6 +8,8 @@ namespace ChillCoast
     {
         public string displayName = "Rod";
         public int price;
+        [Tooltip("Shown in the shop. Set by DataSetup from Assets/Game/Art/Gear/gear_icons.png.")]
+        public Sprite icon;
         [Tooltip("How many tiles beyond the player the bobber lands.")]
         public int castRange = 3;
         [Range(0.05f, 0.5f), Tooltip("Height of the catch bar in the reeling minigame.")]
@@ -19,6 +21,8 @@ namespace ChillCoast
     {
         public string displayName = "Raft";
         public int price;
+        [Tooltip("Shown in the shop. Set by DataSetup from Assets/Game/Art/Gear/gear_icons.png.")]
+        public Sprite icon;
         [Tooltip("Deepest zone this hull may enter.")]
         public Zone maxZone = Zone.Shore;
         public float speed = 3.5f;
@@ -29,6 +33,8 @@ namespace ChillCoast
     {
         public string displayName = "No bait";
         public int price;
+        [Tooltip("Shown in the shop. Set by DataSetup from Assets/Game/Art/Gear/gear_icons.png.")]
+        public Sprite icon;
         [Tooltip("Seconds shaved off the wait before a bite.")]
         public float waitBonus;
         [Range(0f, 3f), Tooltip("Pushes the roll towards rarer fish.")]

@@ -485,9 +485,9 @@ namespace ProjectBootstrap
             var upgradesTitle = MakeText("UpgradesTitle", card, "Nâng cấp", 24, Sand, TextAnchor.MiddleLeft);
             Place(upgradesTitle.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(528f, -54f), new Vector2(300f, 26f));
 
-            UpgradeRow(card, "Rod", "icon_rod", -92f, out var rodLabel, out var rodButton, out var rodButtonLabel);
-            UpgradeRow(card, "Bait", "icon_bait", -190f, out var baitLabel, out var baitButton, out var baitButtonLabel);
-            UpgradeRow(card, "Boat", "icon_boat", -288f, out var boatLabel, out var boatButton, out var boatButtonLabel);
+            shop.rodIcon = UpgradeRow(card, "Rod", "icon_rod", -92f, out var rodLabel, out var rodButton, out var rodButtonLabel);
+            shop.baitIcon = UpgradeRow(card, "Bait", "icon_bait", -190f, out var baitLabel, out var baitButton, out var baitButtonLabel);
+            shop.boatIcon = UpgradeRow(card, "Boat", "icon_boat", -288f, out var boatLabel, out var boatButton, out var boatButtonLabel);
 
             shop.rodLabel = rodLabel;
             shop.baitLabel = baitLabel;
@@ -509,12 +509,16 @@ namespace ProjectBootstrap
             return panel;
         }
 
-        /// <summary>One upgrade block in the shop's right column: icon, what you have, what's next.</summary>
-        static void UpgradeRow(RectTransform card, string name, string iconName, float y,
-                               out Text label, out Button button, out Text buttonLabel)
+        /// <summary>
+        /// One upgrade block in the shop's right column: icon, what you have, what's next.
+        /// Returns the icon so ShopPanel can swap it for the tier the player actually owns —
+        /// the pack icon passed in is only the placeholder for a catalog with no art yet.
+        /// </summary>
+        static Image UpgradeRow(RectTransform card, string name, string iconName, float y,
+                                out Text label, out Button button, out Text buttonLabel)
         {
-            var icon = MakeIcon(name + "Icon", card, iconName, 30f);
-            Place(icon.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(530f, y), new Vector2(30f, 30f));
+            var icon = MakeIcon(name + "Icon", card, iconName, 32f);
+            Place(icon.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(530f, y), new Vector2(32f, 32f));
 
             label = MakeText(name + "Label", card, "Đang dùng: —", 20, Foam, TextAnchor.MiddleLeft);
             Place(label.rectTransform, TopLeft, TopLeft, TopLeft, new Vector2(568f, y), new Vector2(268f, 30f));
@@ -522,6 +526,7 @@ namespace ProjectBootstrap
             button = MakeButton(name + "Button", card, "—", out buttonLabel);
             Place(button.GetComponent<RectTransform>(), TopLeft, TopLeft, TopLeft, new Vector2(530f, y - 36f), new Vector2(306f, 36f));
             buttonLabel.fontSize = 19;
+            return icon;
         }
 
         static GameObject BuildJournalPanel(RectTransform canvas, UIManager uiManager, out JournalPanel journal)
