@@ -59,6 +59,9 @@ unity command menu --path "Chill Coast/Rebuild Scenes"
 - **The dive scene shares world coordinates with the overworld**, which stays loaded underneath. Everything in `Dive.unity` lives on the **`Dive` layer (user layer 8)**; the dive camera's `cullingMask` is that layer alone, and `DiveManager.IsolatePhysics()` calls `Physics2D.IgnoreLayerCollision` so the island's blocker tilemap cannot shove the diver. **Anything spawned at runtime must copy the layer** (`go.layer = gameObject.layer`) or it is invisible and un-hittable.
 - **A save module must survive Awake order.** `GameManager.Instance` is null while a sibling component on the same GameObject is still in `Awake`, so `GameManager.Instance?.RegisterSaveModule(this)` can silently do nothing and that feature quietly stops being saved — which is how the villagers' errands were forgotten on every reload. Resolve the manager defensively (`Instance ?? GetComponent<GameManager>() ?? FindFirstObjectByType<GameManager>()`), and note that `GameManager.Start` now calls `AdoptSaveModules()` to pick up anything that still missed. The smoke test asserts every `ISaveModule` in the scene is registered and that an accepted errand round-trips through a save.
 - Debug screenshots must go to a path **inside the project** (`unity command capture_game_view --save_path Screenshots/x.png` lands in `Assets/Screenshots/`); absolute scratchpad paths are refused. Delete the PNG **and its .meta** afterwards.
+- **`SpriteImportSetup` now scans two roots**, `Assets/Art` and `Assets/Game/Art`, so the art the
+  `Tools/` scripts generate is sliced by the same table. Re-slicing mints fresh sprite GUIDs, so
+  **always Rebuild Scenes after Chill Coast/Reimport Sprites** or the scenes keep dangling refs.
 - `UIBuilder.JournalCells` (11 x 5) is the journal's capacity; `LogicTests.JournalFits` and `SceneVerifier` both check the roster against it, so adding fish fails the build rather than silently overflowing the panel.
 
 ## Villagers: homes, routines and their own errands
@@ -74,6 +77,44 @@ unity command menu --path "Chill Coast/Rebuild Scenes"
 - **Shop** (`ShopPanel`) lists the hold one fish per line with a tick box, an icon, size and price, inside a `ScrollRect` that uses **`RectMask2D`** — a `Mask` with a near-transparent graphic clips every row away. `Bán đã chọn` sells the ticked fish via `PlayerProgress.SellAt(indices)` (removes back to front); `Bán tất cả` is unchanged. Rod/bait/boat sit in the right-hand column, each with its pack icon.
 - **Inventory** slots use rarity-coloured 9-slice frames from the UI pack (`slot_junk`, `slot_common`, `slot_uncommon`, `slot_rare`, `slot_legendary`), a 44px icon and two label lines; the grid is 6x4 of 130x86 in an 840x500 card.
 - **`PixelResolutionGuard`** (on the camera) rounds a built player's window down to an even width and height. With `CropFrame.None` the pixel-perfect camera fills the window, and an odd size leaves it blitting on a half pixel, which shows as thin stripes across water and grass. The Editor Game view cannot be fixed from script — set it to a fixed even resolution (1280x720) or the stripes will show there.
+
+## Generated art: boats, gear and ground cover
+TinyCoastPack ships more than the game was using, and some of it needs assembling first. Three
+scripts in `Tools/` bake it into `Assets/Game/Art/`; re-run the script, then **Chill Coast/Reimport
+Sprites**, then `DataSetup.Build()` and **Rebuild Scenes**.
+- **`gen_boats.py` -> `Assets/Game/Art/Boat/boat_tier<N>.png`.** The pack draws hulls, sails and deck
+  fittings separately and never says which go together, so each of the four `UpgradeCatalog.boats`
+  levels gets a look: bamboo raft, slate skiff with rails and crates, navy sailboat, two-masted
+  royal ship. A cell is **64x128** — the 64x64 hull in the middle band so the pivot still lands on
+  the hull's centre, 64px of headroom above for the mast — laid out 3 columns (side, bow-up,
+  bow-down) x 2 bob frames. **The bow views are drawn, not mirrored**: `flipY` would point the mast
+  at the seabed, so `BoatController` holds a `HullArt` per tier and picks the set by heading.
+  It re-reads `Progress.BoatLevel` on every bob tick, so a hull bought at the shop is on the water
+  within half a second.
+- **`gen_gear.py` -> `Assets/Game/Art/Gear/gear_icons.png`.** Row 0 rods, row 1 baits, row 2 boats;
+  the column is the level. Everything is lifted straight from the pack except the level-0 rod — the
+  catalog starts you on a bamboo pole and the pack has no green rod, so the plainest one is
+  palette-swapped using the pack's own rosyandblue ramp. `DataSetup.BuildCatalog` writes them onto
+  `RodTier/BaitTier/BoatTier.icon`, and `ShopPanel.RefreshUpgrades` shows the tier the player owns.
+- **`gen_flora.py` -> `Assets/Game/Art/Flora/flora.png`.** Row 0 grass, row 1 flowering tufts, row 2
+  beach litter. The pack's `Misc/Grass.png` turned out to be **a flat 16x16 swatch of #c8d45d, not a
+  plant**, and `WorldBuilder` was scattering thirty of them per island; these replace it. `Misc/Tree/
+  Tree.png` (48x54, drawn from its base — see `TreeBaseOffset`) is now planted too, three to the home
+  island and nine to each outpost, alongside fallen coconuts and bananas from `Palmtree_n_fruits`.
+
+## Sea life
+`Features/SeaLifeSetup.cs` (SceneHooks "sealife") scatters the pack's unused crab animation and the
+transparent rows of `water_misc_16x16` around every island.
+- **Crabs** (`SeaCritter`) use rows 0/4/8 of `crab_animation_16x16` — red, steel, gold at 6:3:1 —
+  where row +0 is the front walk and row +1 the back. They wander their own patch and bolt when the
+  player comes within `shyRadius`. They spawn, and stay, on the **second ring of land**: the
+  outermost ring is painted as the waterline itself, so a crab standing there looks like it is
+  swimming. `SeaCritter.Walkable` enforces that at runtime, not just at build time.
+- **Water decor** (`WaterDecor`) is kelp that sways, foam that glints and flotsam that bobs, on
+  sorting order **-5** — over the shore tilemap (-10), under the boat (-1). The kelp is faded rather
+  than tinted: tinting turns the fronds yellow.
+- **Nothing here is catchable.** The rod and the harpoon stay the only ways to earn, so the economy
+  `LogicTests.EconomySimulation` balances is untouched.
 
 ## Dive minigame
 - Side-view underwater minigame in its own scene `Assets/Scenes/Dive.unity` (loaded **additively** on top of Game.unity). Bridge: `ChillCoast.DiveSession` (`Begin(island)` → loads scene, hides overworld "Main Camera" + "UI" roots, sets UIBlocking; minigame writes `Caught`/`CoinsFound`/`Drowned`, then calls `End()` → banks loot into `PlayerProgress`, raises `GameEvents.FishLanded` per fish, unloads). `DiveSession.DebugAutoPlay` makes the minigame play itself for the smoke test.
