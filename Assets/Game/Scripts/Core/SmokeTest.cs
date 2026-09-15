@@ -328,6 +328,9 @@ namespace ChillCoast
                 Check("the pause panel closes", !ui.pausePanel.activeSelf && !gm.UIBlocking);
             }
 
+            // ---- every feature's state actually reaches the save file ---------------
+            VillagerErrandsSurviveASave(gm);
+
             // ---- a dive from a far island's buoy ------------------------------------
             yield return DiveRun(gm, grid, player, boat, homeSpawn);
 
@@ -476,6 +479,47 @@ namespace ChillCoast
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// A villager errand taken on must still be there after a save and a reload. This caught a
+        /// silent registration failure: the manager asked GameManager for its module list before
+        /// GameManager.Awake had set Instance, so the whole chain fell out of the save file.
+        /// </summary>
+        void VillagerErrandsSurviveASave(GameManager gm)
+        {
+            // Every ISaveModule in the scene should be in the save file's module list.
+            var registered = new System.Collections.Generic.List<string>();
+            foreach (var module in gm.SaveModules) registered.Add(module.SaveKey);
+
+            var present = new System.Collections.Generic.List<string>();
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (behaviour is ISaveModule module && !present.Contains(module.SaveKey)) present.Add(module.SaveKey);
+
+            var missing = new System.Collections.Generic.List<string>();
+            foreach (var key in present) if (!registered.Contains(key)) missing.Add(key);
+            Check($"every save module is registered (missing: {(missing.Count == 0 ? "none" : string.Join(", ", missing))})",
+                  missing.Count == 0);
+
+            var quests = VillagerQuestManager.Instance;
+            if (quests == null) { Debug.Log("[Smoke] no VillagerQuestManager — errand save check skipped"); return; }
+
+            // Take on whatever the first villager is offering, then round-trip it.
+            Npc giver = null;
+            foreach (var npc in FindObjectsByType<Npc>(FindObjectsSortMode.None))
+                if (quests.MarkerFor(npc.villagerId) == VillagerQuestManager.Marker.Available) { giver = npc; break; }
+
+            if (giver == null) { Debug.Log("[Smoke] nobody is offering an errand — save check skipped"); return; }
+
+            quests.TryTalk(giver);
+            Check($"{giver.displayName}'s errand was taken on", quests.MarkerFor(giver.villagerId) != VillagerQuestManager.Marker.Available);
+
+            string before = quests.SaveToJson();
+            gm.SaveGame();
+            quests.ResetState();
+            gm.LoadGame();
+            Check("a villager errand survives a save and a reload", quests.SaveToJson() == before);
+            SaveSystem.Delete();
         }
 
         /// <summary>Grabs a frame so the run can be eyeballed afterwards, not just read as a log.</summary>
