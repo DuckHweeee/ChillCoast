@@ -5,8 +5,9 @@ namespace ChillCoast
 {
     /// <summary>
     /// The pool's geometry (world units = tiles, surface at y = 0, floor below) plus the pieces the
-    /// zone changes at runtime: the depth-tint bands, and a sand or abyss floor. Built once by
-    /// DiveSceneBuilder; DiveManager calls <see cref="ApplyZone"/> when the dive starts.
+    /// zone changes at runtime: the depth-tint bands, a sand or abyss floor, and how hard the
+    /// emission layers glow down in the dark. Built once by DiveSceneBuilder; DiveManager calls
+    /// <see cref="ApplyZone"/> when the dive starts.
     /// </summary>
     public class DiveLevel : MonoBehaviour
     {
@@ -18,10 +19,15 @@ namespace ChillCoast
         [Header("Zone dressing")]
         public List<SpriteRenderer> tintBands = new List<SpriteRenderer>();
         public List<SpriteRenderer> decor = new List<SpriteRenderer>();
+        [Tooltip("Emission layers built over the decor and the floor; ApplyZone sets how hard they glow.")]
+        public List<DiveGlow> glows = new List<DiveGlow>();
         public GameObject sandFloor;
         public GameObject abyssFloor;
         public SpriteRenderer surfaceLine;
         public SpriteRenderer sky;
+
+        /// <summary>How hard emission layers glow in this zone; runtime-spawned glows copy it.</summary>
+        public float GlowScale { get; private set; } = 1f;
 
         public float Depth => surfaceY - floorY;
         public float MinX => -halfWidth + 0.6f;
@@ -66,9 +72,25 @@ namespace ChillCoast
             if (sandFloor != null) sandFloor.SetActive(!abyss);
             if (abyssFloor != null) abyssFloor.SetActive(abyss);
 
-            // Decor darkens with the water so it never glows against the deep bands.
+            // Decor darkens with the water, so what light there is down deep comes from the emission
+            // layers rather than from art that never dims.
             foreach (var d in decor)
-                if (d != null) d.color = Color.white * Mathf.Lerp(1f, 0.55f, DepthT(d.transform.position.y)) * night;
+                if (d != null) d.color = Color.white * Mathf.Lerp(1f, 0.38f, DepthT(d.transform.position.y)) * night;
+
+            // The glow is the other half of that trade: brighter the darker the zone and the hour.
+            float glow = zone switch
+            {
+                Zone.DeepSea => 1.25f,
+                Zone.Reef => 0.9f,
+                _ => 0.6f,
+            } * (phase == DayPhase.Night ? 1.35f : phase == DayPhase.Dusk || phase == DayPhase.Dawn ? 1.15f : 1f);
+            GlowScale = glow;
+            foreach (var g in glows)
+            {
+                if (g == null) continue;
+                g.zoneScale = glow;
+                g.Apply();
+            }
         }
     }
 }

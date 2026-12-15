@@ -34,6 +34,11 @@ namespace ChillCoast
         public Sprite[] jellyTeal;
         public Sprite[] anglerSwim;
 
+        [Header("Emission maps (same frame order as the art above)")]
+        public Sprite[] jellyPinkGlow;
+        public Sprite[] jellyTealGlow;
+        public Sprite[] anglerGlow;
+
         [Header("Loot art")]
         public Sprite[] clamFrames;      // closed -> open
         public Sprite[] chestFrames;     // closed -> open
@@ -225,7 +230,10 @@ namespace ChillCoast
             {
                 float x = UnityEngine.Random.Range(level.MinX + 3f, level.MaxX - 3f);
                 float lane = level.surfaceY - UnityEngine.Random.Range(0.3f, 0.75f) * depth;
-                var h = MakeHazard("Jellyfish", DiveHazard.Kind.Jellyfish, i % 2 == 0 ? jellyPink : jellyTeal, 5f, new Vector3(x, lane, 0f));
+                bool pink = i % 2 == 0;
+                var h = MakeHazard("Jellyfish", DiveHazard.Kind.Jellyfish, pink ? jellyPink : jellyTeal, 5f, new Vector3(x, lane, 0f));
+                AttachGlow(h.gameObject, h.sprite, pink ? jellyPink : jellyTeal, pink ? jellyPinkGlow : jellyTealGlow,
+                           new Color(1f, 0.72f, 0.88f), 0.2f, 0.3f);
                 h.laneY = lane;
                 h.driftAmplitude = UnityEngine.Random.Range(2f, 4f);
                 h.driftPeriod = UnityEngine.Random.Range(6f, 9f);
@@ -250,6 +258,7 @@ namespace ChillCoast
             {
                 float lane = level.floorY + 1.6f;
                 var h = MakeHazard("SeaAngler", DiveHazard.Kind.Angler, anglerSwim, 6f, new Vector3(UnityEngine.Random.Range(-8f, 8f), lane, 0f));
+                AttachGlow(h.gameObject, h.sprite, anglerSwim, anglerGlow, new Color(1f, 0.92f, 0.62f), 0.35f, 0f);
                 h.laneY = lane;
                 h.patrolSpeed = 0.7f;
             }
@@ -283,6 +292,37 @@ namespace ChillCoast
             h.level = level;
             Hazards.Add(h);
             return h;
+        }
+
+        /// <summary>
+        /// Hang the pack's emission map over a spawned sprite as a second, depth-faded renderer, so
+        /// a jellyfish or the angler's lure lights up once it is deep enough for the glow to read.
+        /// </summary>
+        DiveGlow AttachGlow(GameObject host, SpriteRenderer source, Sprite[] frames, Sprite[] glowFrames,
+                            Color color, float pulse, float depthStart)
+        {
+            if (source == null || frames == null || glowFrames == null || glowFrames.Length == 0) return null;
+
+            var go = new GameObject("Glow");
+            go.layer = host.layer;   // anything spawned into the dive must carry the Dive layer
+            go.transform.SetParent(host.transform, false);
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sortingOrder = source.sortingOrder + 1;
+            if (spriteMaterial != null) sr.sharedMaterial = spriteMaterial;
+
+            var glow = go.AddComponent<DiveGlow>();
+            glow.target = sr;
+            glow.source = source;
+            glow.level = level;
+            glow.sourceFrames = frames;
+            glow.glowFrames = glowFrames;
+            glow.color = color;
+            glow.depthStart = depthStart;
+            glow.depthFull = Mathf.Max(depthStart + 0.05f, 0.6f);
+            glow.pulseAmplitude = pulse;
+            glow.zoneScale = level != null ? level.GlowScale : 1f;
+            return glow;
         }
 
         // ------------------------------------------------------------------ loot

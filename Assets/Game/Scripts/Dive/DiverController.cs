@@ -4,9 +4,10 @@ using UnityEngine;
 namespace ChillCoast
 {
     /// <summary>
-    /// The diver: four-way swimming with acceleration and drag, a slow sink when idle, a harpoon
-    /// launcher with a small pool, and the hurt reaction hazards trigger. Input comes from
-    /// <see cref="GameInput"/> unless <see cref="autoPilot"/> is set (DebugAutoPlay).
+    /// The diver: four-way swimming with acceleration and drag, a slow sink when idle, the speargun
+    /// held in <see cref="gun"/> with its single tethered spear, and the hurt reaction hazards
+    /// trigger. Input comes from <see cref="GameInput"/> unless <see cref="autoPilot"/> is set
+    /// (DebugAutoPlay).
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class DiverController : MonoBehaviour
@@ -15,6 +16,7 @@ namespace ChillCoast
         public SideAnimator anim;
         public SpriteRenderer sprite;
         public DiveLevel level;
+        public HarpoonGun gun;
         public Harpoon[] harpoons;
         public ParticleSystem bubbles;
         public Transform mouth;
@@ -24,7 +26,8 @@ namespace ChillCoast
         public float verticalSpeed = 3.6f;
         public float acceleration = 14f;
         public float drag = 2.5f;
-        public float harpoonCooldown = 0.6f;
+        [Tooltip("Shortest gap between shots; the line coming home is usually the slower gate.")]
+        public float harpoonCooldown = 0.25f;
         public float bubbleInterval = 1.5f;
 
         [Header("Hurt")]
@@ -35,6 +38,17 @@ namespace ChillCoast
         public int Facing { get; private set; } = 1;
         public bool InputEnabled = true;
         public bool Invulnerable { get; private set; }
+        /// <summary>True when a spear is on the gun — the held sprite and <see cref="Fire"/> both read it.</summary>
+        public bool Loaded
+        {
+            get
+            {
+                if (harpoons == null) return false;
+                foreach (var h in harpoons)
+                    if (h != null && h.InFlight) return false;
+                return true;
+            }
+        }
         /// <summary>Set by DiveAutoPlay; when true, <see cref="autoMove"/>/<see cref="autoFire"/> replace the player.</summary>
         public bool autoPilot;
         public Vector2 autoMove;
@@ -116,18 +130,21 @@ namespace ChillCoast
             }
         }
 
-        /// <summary>Launch a pooled harpoon in the facing direction; false when on cooldown or the pool is dry.</summary>
+        /// <summary>
+        /// Fire the spear off the gun in the facing direction. False when the line is still out or
+        /// the shot is on cooldown — the gun shows its empty frame for exactly that time.
+        /// </summary>
         public bool Fire()
         {
             if (_cooldown > 0f || harpoons == null) return false;
             foreach (var h in harpoons)
             {
-                if (h == null || h.gameObject.activeSelf) continue;
-                var origin = (Vector2)transform.position + new Vector2(Facing * 0.55f, -0.05f);
-                h.Launch(origin, Facing, this);
+                if (h == null || h.InFlight) continue;
+                h.Launch(gun, Facing, this);
                 _cooldown = harpoonCooldown;
                 _shootTimer = 0.3f;
                 if (anim != null) anim.Play("shoot", true);
+                if (gun != null) gun.Kick();
                 DiveAudio.Play("sfx_cast");
                 return true;
             }

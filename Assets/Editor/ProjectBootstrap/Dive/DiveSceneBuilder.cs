@@ -27,9 +27,15 @@ namespace ProjectBootstrap
         const float FloorRows = 5;
         const float WallCols = 4;
 
+        // One spear, on one line — the gun has to reel it back before it can fire again.
+        const int SpearCount = 1;
+
         // Sorting orders: background < decor < loot < creatures < diver < harpoon < bubbles.
         const int OrderSky = -110, OrderBands = -100, OrderSurface = -95, OrderTiles = -50, OrderDecor = -40,
-                  OrderDiver = 0, OrderRope = 9, OrderHarpoon = 10, OrderBubbles = 20;
+                  OrderGun = -1, OrderDiver = 0, OrderRope = 9, OrderHarpoon = 10, OrderBubbles = 20;
+
+        // Emission layers sit one step in front of whatever they light.
+        const int GlowOffset = 1;
 
         static Material _unlit;
         static System.Random _rng;
@@ -135,6 +141,21 @@ namespace ProjectBootstrap
             return list.ToArray();
         }
 
+        /// <summary>Like <see cref="Cell"/> but silent — emission sheets are full of unlit cells.</summary>
+        static Sprite CellOrNull(string relPath, int row, int col)
+        {
+            Sheet(relPath).TryGetValue($"{Prefix(relPath)}_{row}_{col}", out var s);
+            return s;
+        }
+
+        /// <summary>A row of emission cells, keeping nulls so the frames stay aligned with the art.</summary>
+        static Sprite[] GlowRow(string relPath, int row, int count, int startCol = 0)
+        {
+            var list = new Sprite[count];
+            for (int c = 0; c < count; c++) list[c] = CellOrNull(relPath, row, startCol + c);
+            return list;
+        }
+
         static Sprite[] Cells(string relPath, params (int row, int col)[] cells) =>
             cells.Select(c => Cell(relPath, c.row, c.col)).Where(s => s != null).ToArray();
 
@@ -161,6 +182,52 @@ namespace ProjectBootstrap
             sr.transform.localScale = new Vector3(size.x / Mathf.Max(0.001f, b.x), size.y / Mathf.Max(0.001f, b.y), 1f);
             sr.color = color;
             return sr;
+        }
+
+        // ------------------------------------------------------------------ emission layers
+
+        const string CoralGlowSheet  = "Corals - 16x16/Emission Maps/Corals - EM.png";
+        const string WeedGlowSheet   = "SeaWeed - 16x32/Emission Maps/SeaWeed - EM.png";
+        const string AbyssGlowSheet  = "Tiles - 16x16/Emission Maps/Abyss - EM.png";
+        const string JellyGlowSheet  = "JellyFish - 32x16/Emission Maps/JellyFish - EM.png";
+        const string AnglerGlowSheet = "Sea angler - 32x32/Emission Maps/SeaAngler - EM.png";
+
+        /// <summary>
+        /// Hangs the pack's emission map over a sprite as a second renderer. The map is imported with
+        /// its alpha read from the luminance, so the black background disappears and only the lit
+        /// pixels remain; <see cref="DiveGlow"/> then fades those in with depth. Pass frame arrays for
+        /// something animated, or a single sprite for decor that never changes frame — a static glow
+        /// keeps its component disabled and is refreshed by DiveLevel.ApplyZone alone.
+        /// </summary>
+        static DiveGlow AddGlow(SpriteRenderer source, DiveLevel level, Color color, float depthStart, float pulse,
+                                Sprite still = null, Sprite[] sourceFrames = null, Sprite[] glowFrames = null)
+        {
+            if (source == null) return null;
+            bool animated = sourceFrames != null && glowFrames != null;
+            if (!animated && still == null) return null;
+
+            var go = new GameObject("Glow");
+            go.transform.SetParent(source.transform, false);
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = still != null ? still : (glowFrames != null && glowFrames.Length > 0 ? glowFrames[0] : null);
+            sr.flipX = source.flipX;
+            sr.sortingOrder = source.sortingOrder + GlowOffset;
+            if (_unlit != null) sr.sharedMaterial = _unlit;
+
+            var glow = go.AddComponent<DiveGlow>();
+            glow.target = sr;
+            glow.source = animated ? source : null;
+            glow.level = level;
+            glow.sourceFrames = sourceFrames;
+            glow.glowFrames = glowFrames;
+            glow.color = color;
+            glow.depthStart = depthStart;
+            glow.depthFull = Mathf.Max(depthStart + 0.05f, 0.75f);
+            glow.pulseAmplitude = pulse;
+            glow.enabled = animated;          // statics are driven by ApplyZone, not by LateUpdate
+            level.glows.Add(glow);
+            return glow;
         }
 
         // ------------------------------------------------------------------ camera
@@ -295,8 +362,8 @@ namespace ProjectBootstrap
             foamBob.amplitude = 0.05f; foamBob.period = 3.1f; foamBob.phase = 1f;
 
             // Floors: sand for most islands, abyss for the deep sea. Walls are cliff either way.
-            level.sandFloor = BuildFloor("Floor_Sand", root.transform, "Tiles - 16x16/Sand.png");
-            level.abyssFloor = BuildFloor("Floor_Abyss", root.transform, "Tiles - 16x16/Abyss.png");
+            level.sandFloor = BuildFloor("Floor_Sand", root.transform, "Tiles - 16x16/Sand.png", level);
+            level.abyssFloor = BuildFloor("Floor_Abyss", root.transform, "Tiles - 16x16/Abyss.png", level, AbyssGlowSheet);
             level.abyssFloor.SetActive(false);
             BuildWalls(root.transform, "Tiles - 16x16/Cliff.png");
 
@@ -326,19 +393,31 @@ namespace ProjectBootstrap
             box.size = size;
         }
 
-        /// <summary>The floor: a top-edge row with a sandy lip, filler rows below. Runs under the walls too.</summary>
-        static GameObject BuildFloor(string name, Transform parent, string sheet)
+        /// <summary>
+        /// The floor: a top-edge row with a sandy lip, filler rows below. Runs under the walls too.
+        /// With an emission sheet the exposed lip also gets its glow layer — that is where the abyss
+        /// tiles keep their crystals, and it is what lights the bottom of a deep-sea dive.
+        /// </summary>
+        static GameObject BuildFloor(string name, Transform parent, string sheet, DiveLevel level, string glowSheet = null)
         {
             var root = new GameObject(name);
             root.transform.SetParent(parent, false);
             var top = Cell(sheet, 0, 1);
             var fill = Cell(sheet, 1, 1);
+            var topGlow = glowSheet != null ? CellOrNull(glowSheet, 0, 1) : null;
             int half = Mathf.RoundToInt(HalfWidth) + Mathf.RoundToInt(WallCols) + 6;
             for (int x = -half; x < half; x++)
             {
                 float cx = x + 0.5f;
                 bool insidePool = cx > -HalfWidth && cx < HalfWidth;
-                MakeSprite(insidePool ? "Top" : "Fill", root.transform, insidePool ? top : fill, new Vector3(cx, FloorY - 0.5f, 0f), OrderTiles);
+                var lip = MakeSprite(insidePool ? "Top" : "Fill", root.transform, insidePool ? top : fill, new Vector3(cx, FloorY - 0.5f, 0f), OrderTiles);
+                // One lip tile is repeated the whole way across, so lighting every one of them would
+                // read as a neat dotted border. Skipping some and varying the strength scatters it.
+                if (insidePool && topGlow != null && _rng.NextDouble() < 0.6)
+                {
+                    var glow = AddGlow(lip, level, new Color(0.72f, 0.88f, 1f), 0.45f, Rand(0.08f, 0.2f), still: topGlow);
+                    if (glow != null) glow.strength = Rand(0.6f, 1.05f);
+                }
                 for (int r = 1; r < FloorRows; r++)
                     MakeSprite("Fill", root.transform, fill, new Vector3(cx, FloorY - 0.5f - r, 0f), OrderTiles);
             }
@@ -389,14 +468,20 @@ namespace ProjectBootstrap
             root.SetParent(parent, false);
             float floorTop = FloorY;
 
-            // Corals: 7 colour rows x 4 shapes, one tile each.
+            // Corals: 7 colour rows x 4 shapes, one tile each. Only the last two colour rows have an
+            // emission map in the pack, so half of them are drawn from those and light the floor.
             for (int i = 0; i < 16; i++)
             {
                 float x = Mathf.Round(Rand(-HalfWidth + 1.5f, HalfWidth - 1.5f) * 2f) / 2f;
-                var sprite = Cell("Corals - 16x16/Corals.png", RandInt(0, 7), RandInt(0, 4));
+                bool glowing = i % 2 == 0;
+                int colour = glowing ? RandInt(5, 7) : RandInt(0, 5);
+                int shape = RandInt(0, 4);
+                var sprite = Cell("Corals - 16x16/Corals.png", colour, shape);
                 var sr = MakeSprite("Coral", root, sprite, new Vector3(x, floorTop + 0.5f, 0f), OrderDecor + (i % 2));
                 sr.flipX = _rng.NextDouble() < 0.5;
                 level.decor.Add(sr);
+                if (glowing)
+                    AddGlow(sr, level, new Color(0.62f, 1f, 0.94f), 0.35f, 0.22f, still: CellOrNull(CoralGlowSheet, colour, shape));
             }
 
             // Seaweed: 12-frame sway rows, 16x32 so they stand two tiles tall.
@@ -404,7 +489,8 @@ namespace ProjectBootstrap
             {
                 float x = Mathf.Round(Rand(-HalfWidth + 1f, HalfWidth - 1f) * 2f) / 2f;
                 var sheet = SeaweedSheets[RandInt(0, SeaweedSheets.Length)];
-                var frames = Row(sheet, RandInt(0, 8), 12);
+                int row = RandInt(0, 8);
+                var frames = Row(sheet, row, 12);
                 if (frames.Length == 0) continue;
                 var sr = MakeSprite("Seaweed", root, frames[0], new Vector3(x, floorTop + 1f, 0f), OrderDecor - 1 + (i % 2) * 2);
                 var anim = sr.gameObject.AddComponent<SideAnimator>();
@@ -413,6 +499,9 @@ namespace ProjectBootstrap
                 anim.autoPlay = "sway";
                 anim.randomStart = true;
                 level.decor.Add(sr);
+                // One shared emission sheet covers every weed colour, frame for frame.
+                AddGlow(sr, level, new Color(0.55f, 0.92f, 1f), 0.4f, 0.2f,
+                        sourceFrames: frames, glowFrames: GlowRow(WeedGlowSheet, row, frames.Length));
             }
 
             // Rocks: the small cliff lumps from row 4.
@@ -437,7 +526,8 @@ namespace ProjectBootstrap
             {
                 float y = Mathf.Round(Rand(FloorY + 4f, SurfaceY - 5f));
                 bool left = i % 2 == 0;
-                var frames = Row(SeaweedSheets[RandInt(0, SeaweedSheets.Length)], RandInt(0, 4), 12);
+                int row = RandInt(0, 4);
+                var frames = Row(SeaweedSheets[RandInt(0, SeaweedSheets.Length)], row, 12);
                 if (frames.Length == 0) continue;
                 var sr = MakeSprite("WallWeed", root, frames[0], new Vector3(left ? -HalfWidth + 0.5f : HalfWidth - 0.5f, y, 0f), OrderDecor);
                 var anim = sr.gameObject.AddComponent<SideAnimator>();
@@ -446,6 +536,8 @@ namespace ProjectBootstrap
                 anim.autoPlay = "sway";
                 anim.randomStart = true;
                 level.decor.Add(sr);
+                AddGlow(sr, level, new Color(0.55f, 0.92f, 1f), 0.45f, 0.2f,
+                        sourceFrames: frames, glowFrames: GlowRow(WeedGlowSheet, row, frames.Length));
             }
         }
 
@@ -554,22 +646,73 @@ namespace ProjectBootstrap
             anim.AddClip("hurt", Cells(sheet, (1, 6), (0, 6)), 6f, true);
             renderer.sprite = Cell(sheet, 1, 0);
 
+            var gun = BuildGun(go.transform);
+
             var diver = go.AddComponent<DiverController>();
             diver.anim = anim;
             diver.sprite = renderer;
             diver.level = level;
+            diver.gun = gun;
             diver.harpoons = harpoons;
             diver.bubbles = bubbles;
             diver.mouth = mouth;
+
+            gun.diver = diver;
+            gun.diverAnim = anim;
             return diver;
         }
 
+        /// <summary>
+        /// The speargun in the diver's hand: its own sprite drawn just behind him so the hand reads as
+        /// gripping it, parked on whichever hand the current pose offers. Harpoon.png holds three
+        /// pieces — the loose spear, the emptied gun and the loaded gun — and the two gun frames swap
+        /// as the line goes out and comes home.
+        /// </summary>
+        static HarpoonGun BuildGun(Transform diver)
+        {
+            var go = new GameObject("Speargun");
+            go.transform.SetParent(diver, false);
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sortingOrder = OrderGun;
+            if (_unlit != null) sr.sharedMaterial = _unlit;
+
+            var gun = go.AddComponent<HarpoonGun>();
+            gun.target = sr;
+            gun.loaded = GunSprite(loaded: true);
+            gun.empty = GunSprite(loaded: false);
+            sr.sprite = gun.loaded;
+
+            var muzzle = new GameObject("Muzzle").transform;
+            muzzle.SetParent(go.transform, false);
+            gun.muzzle = muzzle;
+            return gun;
+        }
+
+        /// <summary>
+        /// One of Harpoon.png's three hand-cut pieces. The sheet is not a grid — SpriteImportSetup
+        /// cuts it by name — so a missing piece means the art has not been reimported yet.
+        /// </summary>
+        static Sprite GunPiece(string name)
+        {
+            if (Sheet("Harpoon.png").TryGetValue(name, out var sprite)) return sprite;
+            Debug.LogError($"[DiveSceneBuilder] Harpoon.png has no '{name}' — run SpriteImportSetup over Assets/Art first.");
+            return null;
+        }
+
+        static Sprite GunSprite(bool loaded) => GunPiece(loaded ? "Harpoon_gun_loaded" : "Harpoon_gun_empty");
+        static Sprite SpearSprite() => GunPiece("Harpoon_spear");
+
+        /// <summary>
+        /// The spear on the end of the line. There is exactly one: it is tied to the gun, so it has to
+        /// come home before the next shot, and the empty gun frame is what tells the player so.
+        /// </summary>
         static Harpoon[] BuildHarpoons()
         {
             var root = new GameObject("Harpoons");
-            var spear = Sheet("Harpoon.png").Values.OrderByDescending(s => s.rect.width / Mathf.Max(1f, s.rect.height)).FirstOrDefault();
+            var spear = SpearSprite();
             var list = new List<Harpoon>();
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < SpearCount; i++)
             {
                 var go = new GameObject($"Harpoon{i}");
                 go.transform.SetParent(root.transform, false);
@@ -629,6 +772,11 @@ namespace ProjectBootstrap
             spawner.jellyPink = Row("JellyFish - 32x16/JellyFish.png", 0, 4);
             spawner.jellyTeal = Row("JellyFish - 32x16/JellyFish.png", 1, 4);
             spawner.anglerSwim = Row("Sea angler - 32x32/SeaAngler.png", 0, 8);
+
+            // Emission maps, cell for cell with the art above: the jellies' bells and the angler's lure.
+            spawner.jellyPinkGlow = GlowRow(JellyGlowSheet, 0, 4);
+            spawner.jellyTealGlow = GlowRow(JellyGlowSheet, 1, 4);
+            spawner.anglerGlow = GlowRow(AnglerGlowSheet, 0, 8);
 
             spawner.clamFrames = Cells("Clam - 16x16.png", (0, 0), (0, 0), (1, 0));          // closed -> open with pearl
             spawner.chestFrames = Cells("Chests-16x32.png", (1, 0), (1, 0), (1, 1));         // closed -> open, gold trim
