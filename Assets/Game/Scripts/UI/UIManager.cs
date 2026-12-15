@@ -23,6 +23,9 @@ namespace ChillCoast
         public GameObject pausePanel;
         public GameObject inventoryPanel;
 
+        [Header("Dialogue")]
+        public DialogueBox dialogue;
+
         [Header("Refs")]
         public PlayerInteraction interaction;
         public ShopPanel shop;
@@ -84,6 +87,8 @@ namespace ChillCoast
         void Update()
         {
             var gm = GameManager.Instance;
+            // One frame on the way in or out of play mode runs before Awake or after teardown.
+            if (gm == null) return;
 
             if (clockLabel != null && gm.Time != null)
                 clockLabel.text = $"Ngày {gm.Time.day}   {gm.Time.ClockText}";
@@ -111,10 +116,20 @@ namespace ChillCoast
             if (holdLabel != null) holdLabel.text = $"Giỏ {p.Hold.Count}/{p.Capacity}";
         }
 
-        public void ShowMessage(string message)
+        public void ShowMessage(string message) => ShowDialogue(null, message);
+
+        /// <summary>A line of speech. A null speaker means the game itself is talking.</summary>
+        public void ShowDialogue(string speaker, string message)
         {
+            if (dialogue != null)
+            {
+                dialogue.Show(speaker, message);
+                return;
+            }
+
+            // No box built (an older scene): fall back to the single HUD line.
             if (messageLabel == null) return;
-            messageLabel.text = message;
+            messageLabel.text = string.IsNullOrEmpty(speaker) ? message : $"{speaker}: {message}";
             _messageTimer = 3f;
         }
 

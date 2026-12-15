@@ -53,6 +53,9 @@ namespace ProjectBootstrap
         const string WaterMiscSheet = "Assets/Art/TinyCoastPack/Water/water_misc_16x16.png";
         const string PalmSheet = "Assets/Art/TinyCoastPack/Other/Palmtree_n_fruits.png";
         const string MiscDir = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Other/Misc";
+        // Grass tufts, beach flowers and shells, drawn by Tools/gen_flora.py — the pack's own
+        // Misc/Grass.png is a flat colour swatch, not a plant.
+        const string FloraSheet = "Assets/Game/Art/Flora/flora.png";
 
         static readonly Vector2Int[] Cardinals =
         {
@@ -659,18 +662,37 @@ namespace ProjectBootstrap
 
         struct PropArt
         {
-            public Dictionary<string, Sprite> Palm, WaterMisc;
-            public Sprite Rock, Bush, GrassTuft, Sign;
+            public Dictionary<string, Sprite> Palm, WaterMisc, Flora;
+            public Sprite Rock, Bush, Sign, Tree;
         }
 
         static PropArt LoadArt() => new PropArt
         {
             Palm = LoadSheet(PalmSheet),
             WaterMisc = LoadSheet(WaterMiscSheet),
+            Flora = LoadSheet(FloraSheet),
             Rock = LoadSingleSprite($"{MiscDir}/Rock.png"),
             Bush = LoadSingleSprite($"{MiscDir}/Bush.png"),
-            GrassTuft = LoadSingleSprite($"{MiscDir}/Grass.png"),
             Sign = LoadSingleSprite($"{MiscDir}/Sign.png"),
+            Tree = LoadSingleSprite($"{MiscDir}/Tree/Tree.png"),
+        };
+
+        /// <summary>The 48x54 broadleaf tree is drawn from its base, so its pivot sits this far up.</summary>
+        const float TreeBaseOffset = 27f / 16f - 0.5f;
+
+        /// <summary>One row of the flora sheet, in column order.</summary>
+        static Sprite[] FloraRow(Dictionary<string, Sprite> sheet, int row)
+        {
+            var frames = new List<Sprite>();
+            for (int col = 0; sheet != null && sheet.TryGetValue($"flora_{row}_{col}", out var sprite); col++)
+                frames.Add(sprite);
+            return frames.ToArray();
+        }
+
+        /// <summary>Fallen palm fruit: coconuts, limes and three ripenesses of banana.</summary>
+        static readonly (int row, int col)[] PalmFruit =
+        {
+            (0, 3), (1, 3), (0, 4), (1, 4), (2, 4),
         };
 
         static void ScatterProps(Transform parent, Island island, System.Random rng, int[] distToWater,
@@ -720,8 +742,70 @@ namespace ProjectBootstrap
                 col.offset = new Vector2(0f, -0.2f);
             });
 
+            // A stand of broadleaf trees behind the palms. The home island keeps its beach look
+            // and only gets a couple; the outposts are the ones that feel like somewhere else.
+            if (art.Tree != null)
+            {
+                Place(Scaled(island.IsHome ? 3 : 9), 2, cell =>
+                {
+                    var tree = SpawnProp("Tree", art.Tree,
+                                         CellToWorld3(cell) + new Vector3(0f, TreeBaseOffset, 0f), parent);
+                    var col = tree.AddComponent<CircleCollider2D>();
+                    col.radius = 0.4f;
+                    col.offset = new Vector2(0f, -TreeBaseOffset - 0.15f);
+                });
+            }
+
             Place(Scaled(18), 0, cell => SpawnProp("Bush", art.Bush, CellToWorld3(cell) + new Vector3(Jitter(), Jitter(), 0f), parent));
-            Place(Scaled(30), 0, cell => SpawnProp("GrassTuft", art.GrassTuft, CellToWorld3(cell) + new Vector3(Jitter(), Jitter(), 0f), parent));
+
+            var tufts = FloraRow(art.Flora, 0);
+            var flowers = FloraRow(art.Flora, 1);
+            if (tufts.Length > 0)
+                Place(Scaled(34), 0, cell => SpawnProp("GrassTuft", tufts[rng.Next(tufts.Length)],
+                                                       CellToWorld3(cell) + new Vector3(Jitter(), Jitter(), 0f), parent));
+            if (flowers.Length > 0)
+                Place(Scaled(12), 0, cell => SpawnProp("Flowers", flowers[rng.Next(flowers.Length)],
+                                                       CellToWorld3(cell) + new Vector3(Jitter(), Jitter(), 0f), parent));
+
+            // Fallen coconuts and bananas, dropped near whatever palm shed them.
+            if (art.Palm != null)
+            {
+                Place(Scaled(9), 0, cell =>
+                {
+                    var (row, col) = PalmFruit[rng.Next(PalmFruit.Length)];
+                    if (!art.Palm.TryGetValue($"Palmtree_n_fruits_{row}_{col}", out var sprite)) return;
+                    SpawnProp("Fruit", sprite, CellToWorld3(cell) + new Vector3(Jitter(), Jitter(), 0f), parent);
+                });
+            }
+
+            ScatterBeachLitter(parent, island, rng, distToWater, reserved, art, used, Scaled(16));
+        }
+
+        /// <summary>
+        /// The strip of sand the other props are kept off: shells, driftwood and worn pebbles,
+        /// right down on the waterline where the tide would have left them.
+        /// </summary>
+        static void ScatterBeachLitter(Transform parent, Island island, System.Random rng, int[] distToWater,
+                                       HashSet<Vector3Int> reserved, PropArt art, HashSet<Vector3Int> used, int count)
+        {
+            var litter = FloraRow(art.Flora, 2);
+            if (litter.Length == 0) return;
+
+            var sand = island.Land
+                .Where(c => distToWater[Idx(c.x, c.y)] == 1 && !reserved.Contains(c))
+                .ToList();
+            Shuffle(sand, rng);
+
+            int placed = 0;
+            for (int i = 0; i < sand.Count && placed < count; i++)
+            {
+                var cell = sand[i];
+                if (!TryReserve(used, cell, 1)) continue;
+                var jitter = new Vector3((float)(rng.NextDouble() - 0.5) * 0.5f,
+                                         (float)(rng.NextDouble() - 0.5) * 0.5f, 0f);
+                SpawnProp("BeachLitter", litter[rng.Next(litter.Length)], CellToWorld3(cell) + jitter, parent);
+                placed++;
+            }
         }
 
         static GameObject SpawnProp(string name, Sprite sprite, Vector3 position, Transform parent)

@@ -19,11 +19,13 @@ namespace ProjectBootstrap
     {
         const string GameScenePath = "Assets/Scenes/Game.unity";
         const string MenuScenePath = "Assets/Scenes/MainMenu.unity";
+        public const string DiveScenePath = "Assets/Scenes/Dive.unity";   // built by DiveSceneBuilder, loaded additively
 
         const string CharIdle = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Character v2/Char1/Char1_idle_16px.png";
         const string CharWalk = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Character v2/Char1/Char1_walk_16px.png";
         const string CharFish = "Assets/Art/TinyCoastPack/Characters/char1_fishingrod_animation_32x32.png";
-        const string BoatSheet = "Assets/Art/TinyCoastPack/Boat/boat_base_64x64.png";
+        // One sheet per boat tier, composed from the pack by Tools/gen_boats.py.
+        const string BoatSheetFormat = "Assets/Game/Art/Boat/boat_tier{0}.png";
         const string BobberSprite = "Assets/Art/TinyCoastPack/Tiny Adventure Pack/Other/Red_orb.png";
 
         [MenuItem("Chill Coast/Rebuild Scenes")]
@@ -174,6 +176,7 @@ namespace ProjectBootstrap
 
             var interactable = go.AddComponent<Interactable>();
             interactable.prompt = "nói chuyện với ông Bảy Râu";
+            interactable.priority = 10;   // a person outranks the building behind them
             interactable.radius = 2.2f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(
                 interactable.onInteract, new UnityEngine.Events.UnityAction(ui.OpenShop));
@@ -204,9 +207,14 @@ namespace ProjectBootstrap
             pixelPerfect.refResolutionX = 480;
             pixelPerfect.refResolutionY = 270;
             pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.PixelSnapping;
-            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
+            // No crop: the view keeps whole-number zoom but fills the window, so a wider screen simply
+            // sees a little more coast instead of black bars. Fullscreen toggling lives in Settings.
+            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.None;
 
             go.AddComponent<AudioListener>();
+            // An odd window size makes the pixel-perfect blit land on a half pixel, which reads as
+            // stripes across the water and the grass; this keeps the size even in a built player.
+            go.AddComponent<PixelResolutionGuard>();
             return camera;
         }
 
@@ -301,8 +309,6 @@ namespace ProjectBootstrap
 
         static BoatController BuildBoat(Vector2 spawn)
         {
-            var sprites = AssetDatabase.LoadAllAssetsAtPath(BoatSheet).OfType<Sprite>().ToDictionary(s => s.name, s => s);
-
             var go = new GameObject("Boat");
             go.transform.position = spawn;
 
@@ -316,14 +322,45 @@ namespace ProjectBootstrap
             var boat = go.AddComponent<BoatController>();
             boat.sprite = renderer;
             boat.seat = seat;
-            // Columns 0 and 1 of the sheet are the side and bow views; rows 0 and 1 are the bob frames.
-            boat.horizontalFrames = Frames(sprites, "boat_base_64x64", new[] { (0, 0), (1, 0) });
-            boat.verticalFrames = Frames(sprites, "boat_base_64x64", new[] { (0, 1), (1, 1) });
+            boat.dockPosition = spawn;
+            boat.hulls = LoadHulls();
 
-            if (boat.horizontalFrames.Length == 0 || boat.verticalFrames.Length == 0)
-                Debug.LogError("[SceneBuilder] Boat sprites missing.");
+            if (boat.hulls.Length == 0)
+                Debug.LogError("[SceneBuilder] Boat sprites missing — run Tools/gen_boats.py, then Chill Coast/Reimport Sprites.");
 
             return boat;
+        }
+
+        /// <summary>
+        /// One HullArt per tier sheet: three columns (side, bow-up, bow-down) x two bob frames.
+        /// Stops at the first missing tier so a half-generated folder fails loudly instead of
+        /// silently giving every upgrade the same boat.
+        /// </summary>
+        static BoatController.HullArt[] LoadHulls()
+        {
+            var hulls = new List<BoatController.HullArt>();
+            for (int level = 0; ; level++)
+            {
+                string path = string.Format(BoatSheetFormat, level);
+                var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(s => s.name, s => s);
+                if (sprites.Count == 0) break;
+
+                string prefix = $"boat_tier{level}";
+                var art = new BoatController.HullArt
+                {
+                    side = Frames(sprites, prefix, new[] { (0, 0), (1, 0) }),
+                    bowUp = Frames(sprites, prefix, new[] { (0, 1), (1, 1) }),
+                    bowDown = Frames(sprites, prefix, new[] { (0, 2), (1, 2) }),
+                };
+                if (!art.Complete)
+                {
+                    Debug.LogError($"[SceneBuilder] {path} is missing frames — re-run Tools/gen_boats.py.");
+                    break;
+                }
+                hulls.Add(art);
+            }
+            Debug.Log($"[SceneBuilder] {hulls.Count} boat hulls loaded.");
+            return hulls.ToArray();
         }
 
         static Sprite[] Frames(Dictionary<string, Sprite> sheet, string prefix, (int row, int col)[] cells)
@@ -369,11 +406,14 @@ namespace ProjectBootstrap
 
         static void RegisterScenes()
         {
-            EditorBuildSettings.scenes = new[]
+            var list = new List<EditorBuildSettingsScene>
             {
                 new EditorBuildSettingsScene(MenuScenePath, true),
                 new EditorBuildSettingsScene(GameScenePath, true),
             };
+            // The dive minigame scene is optional until its builder has produced it.
+            if (System.IO.File.Exists(DiveScenePath)) list.Add(new EditorBuildSettingsScene(DiveScenePath, true));
+            EditorBuildSettings.scenes = list.ToArray();
         }
 
         static void EnsureFolder(string parent, string child)

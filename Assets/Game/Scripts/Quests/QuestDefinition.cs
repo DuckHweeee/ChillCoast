@@ -12,6 +12,9 @@ namespace ChillCoast
         CatchInZone,    // land N fish while in a zone
         CatchAtPhase,   // land N fish during a phase of the day
         CatchBigger,    // land one fish at least sizeCm long
+        DiveCatch,      // spear N dive-only fish (any species)
+        DiveTreasure,   // open N chests while diving
+        DiveSpecies,    // spear N of a named dive-only species
     }
 
     /// <summary>
@@ -21,6 +24,8 @@ namespace ChillCoast
     [Serializable]
     public class QuestDefinition
     {
+        public bool IsDive => type == QuestType.DiveCatch || type == QuestType.DiveTreasure || type == QuestType.DiveSpecies;
+
         public string id;
         public string title;
         public string description;

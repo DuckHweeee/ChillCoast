@@ -45,7 +45,7 @@ namespace ProjectBootstrap
             UIBuilder.AddShadow(hint);
             panel.hudHint = hint;
 
-            var scrim = UIBuilder.MakeOverlay("QuestPanel", canvas, new Vector2(560f, 380f), "Bảng nhiệm vụ — Ngày 1", out var card);
+            var scrim = UIBuilder.MakeOverlay("QuestPanel", canvas, new Vector2(560f, 500f), "Bảng nhiệm vụ — Ngày 1", out var card);
             panel.root = scrim;
             panel.title = card.Find("Title").GetComponent<Text>();
 
@@ -92,6 +92,25 @@ namespace ProjectBootstrap
             }
             panel.rows = rows.ToArray();
 
+            // The villagers' own errands sit under the daily board — same panel, different rhythm.
+            var divider = UIBuilder.MakeImage("Divider", card, UIBuilder.TrackFill);
+            UIBuilder.Place(divider.rectTransform, UIBuilder.TopCenter, UIBuilder.TopCenter, UIBuilder.TopCenter, new Vector2(0f, -338f), new Vector2(504f, 2f));
+            divider.raycastTarget = false;
+
+            var heading = UIBuilder.MakeText("VillagerHeading", card, "Nhiệm vụ dân làng", 22, UIBuilder.Sand, TextAnchor.UpperLeft);
+            UIBuilder.Place(heading.rectTransform, UIBuilder.TopLeft, UIBuilder.TopLeft, UIBuilder.TopLeft, new Vector2(28f, -348f), new Vector2(504f, 24f));
+            panel.villagerHeading = heading;
+
+            var errands = new List<Text>();
+            for (int i = 0; i < 4; i++)
+            {
+                var line = UIBuilder.MakeText($"Errand{i}", card, "", 19, UIBuilder.Cream, TextAnchor.UpperLeft);
+                UIBuilder.Place(line.rectTransform, UIBuilder.TopLeft, UIBuilder.TopLeft, UIBuilder.TopLeft,
+                                new Vector2(28f, -376f - i * 24f), new Vector2(504f, 22f));
+                errands.Add(line);
+            }
+            panel.villagerRows = errands.ToArray();
+
             var close = UIBuilder.MakeButton("CloseButton", card, "Đóng", out _);
             UIBuilder.Place(close.GetComponent<RectTransform>(), UIBuilder.BottomCenter, UIBuilder.BottomCenter, UIBuilder.BottomCenter, new Vector2(0f, 12f), new Vector2(140f, 34f));
             UIBuilder.AddPersistentListener(close, ctx.UI.CloseAllAndResume);
@@ -132,6 +151,7 @@ namespace ProjectBootstrap
 
             var interactable = go.AddComponent<Interactable>();
             interactable.prompt = "xem bảng nhiệm vụ của cô Tư";
+            interactable.priority = 10;
             interactable.radius = 2.2f;
             UnityEditor.Events.UnityEventTools.AddPersistentListener(interactable.onInteract, new UnityAction(panel.Open));
 

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_stripe_blue
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: stripe_blue
+  displayName: "C\xE1 lam s\u1ECDc"
+  icon: {fileID: -1183226724, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 1
+  baseValue: 36
+  sizeRange: {x: 14, y: 28}
+  difficulty: 0.4
+  minZone: 1
+  maxZone: 1
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 1998715762, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: -1793418049, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: 1239262686, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: -549285148, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: 1557223756, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: 1974186942, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: -656481098, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  - {fileID: -932554281, guid: 68f002a87f0f24b7185abe22dac19756, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 2.2
+  diveHits: 1

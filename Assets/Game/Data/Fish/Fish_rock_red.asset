@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_rock_red
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: rock_red
+  displayName: "C\xE1 \u0111\u1ECF l\u1EEDa"
+  icon: {fileID: -1946144562, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 2
+  baseValue: 120
+  sizeRange: {x: 20, y: 40}
+  difficulty: 0.6
+  minZone: 2
+  maxZone: 2
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 1264450081, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -555120169, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -625385904, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -844201851, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -1880154368, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -760280515, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -1135408081, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  - {fileID: -437941330, guid: 0ec5bdbfa9adc43ee946def79232995c, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 3.2
+  diveHits: 2

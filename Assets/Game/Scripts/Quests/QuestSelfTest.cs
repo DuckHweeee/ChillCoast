@@ -60,7 +60,19 @@ namespace ChillCoast
                         Check($"day {day} '{q.title}': zone within reach", q.zone <= zone);
                     if (q.type == QuestType.CatchBigger)
                         Check($"day {day} '{q.title}': size > 0", q.sizeCm > 0f);
+                    if (q.type == QuestType.CatchSpecies)
+                        Check($"day {day} '{q.title}': rod quests never ask for a dive fish", db.GetById(q.speciesId) is { diveOnly: false });
+                    if (q.IsDive)
+                        Check($"day {day} '{q.title}': dive quests need a boat (reach {zone})", zone >= QuestGenerator.FirstDiveZone);
+                    if (q.type == QuestType.DiveSpecies)
+                    {
+                        var s = db.GetById(q.speciesId);
+                        Check($"day {day} '{q.title}': dive species '{q.speciesId}' is dive-only and reachable",
+                              s != null && s.diveOnly && s.minZone <= zone);
+                    }
                 }
+                int diveQuests = board.FindAll(q => q.IsDive).Count;
+                Check($"day {day}: at most {QuestGenerator.MaxDiveQuests} dive quests ({diveQuests})", diveQuests <= QuestGenerator.MaxDiveQuests);
 
                 bool same = board.Count == again.Count;
                 for (int i = 0; same && i < board.Count; i++)
@@ -78,6 +90,19 @@ namespace ChillCoast
             bool differs = false;
             for (int i = 0; i < d1.Count && i < d2.Count; i++) if (d1[i].title != d2[i].title) differs = true;
             Check("day 1 and day 2 boards differ", differs);
+
+            // With a boat, dive quests turn up somewhere in the first ten days; without one, never.
+            bool anyDive = false;
+            for (int day = 1; day <= 10 && !anyDive; day++)
+                foreach (var q in QuestGenerator.Generate(day, QuestManager.WorldSeed, db, Zone.Reef, 5))
+                    if (q.IsDive) anyDive = true;
+            bool hasDiveFish = db.species.Exists(s => s != null && s.diveOnly);
+            Check("a reef boat sees a dive quest within ten days", anyDive || !hasDiveFish);
+            bool shoreDive = false;
+            for (int day = 1; day <= 10; day++)
+                foreach (var q in QuestGenerator.Generate(day, QuestManager.WorldSeed, db, Zone.Shore, 0))
+                    if (q.IsDive) shoreDive = true;
+            Check("the raft never gets a dive quest", !shoreDive);
 
             // No reachable species at all must still yield a full board.
             var empty = QuestGenerator.Generate(3, QuestManager.WorldSeed, null, Zone.Shore, 0);

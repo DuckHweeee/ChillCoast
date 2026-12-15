@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_dive_shrimp
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: dive_shrimp
+  displayName: "T\xF4m he"
+  icon: {fileID: 262316541, guid: f7f0fc21924aa42dcab62b4b9136a55c, type: 3}
+  rarity: 0
+  baseValue: 18
+  sizeRange: {x: 6, y: 12}
+  difficulty: 0.25
+  minZone: 1
+  maxZone: 1
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: 262316541, guid: f7f0fc21924aa42dcab62b4b9136a55c, type: 3}
+  - {fileID: 177441429, guid: f7f0fc21924aa42dcab62b4b9136a55c, type: 3}
+  - {fileID: -110608381, guid: f7f0fc21924aa42dcab62b4b9136a55c, type: 3}
+  - {fileID: 1177971959, guid: f7f0fc21924aa42dcab62b4b9136a55c, type: 3}
+  swimFacesLeft: 0
+  swimSpeed: 1.2
+  diveHits: 1

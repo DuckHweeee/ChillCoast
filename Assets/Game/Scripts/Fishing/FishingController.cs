@@ -191,6 +191,9 @@ namespace ChillCoast
         void Finish()
         {
             _finishedFrame = Time.frameCount;
+            // The simulated reel is edge-triggered; forget the last edge so the next cast can strike.
+            SimulatedReel = false;
+            _simulatedReelWasDown = false;
             HookedSpecies = null;
             bobber.Hide();
             player.SetState(_stateBeforeCast == PlayerState.Boating ? PlayerState.Boating : PlayerState.Free);

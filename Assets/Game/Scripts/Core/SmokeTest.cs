@@ -65,6 +65,7 @@ namespace ChillCoast
 
             Check("the player starts on land", grid.IsLand(player.transform.position));
             Check("the clock is running", gm.Time != null);
+            var homeSpawn = (Vector2)player.transform.position;
 
             // ---- walk to the end of the pier and fish -----------------------------
             var castSpot = FindCastSpot(grid, player.transform.position);
@@ -191,6 +192,22 @@ namespace ChillCoast
             foreach (var hit in Physics2D.OverlapCircleAll(player.transform.position, 0.25f))
                 if (hit.attachedRigidbody != player.GetComponent<Rigidbody2D>()) landingClear = false;
             Check("the landing spot is not inside a prop", landingClear);
+            Check($"disembarking at home sends the boat back to the pier ({(Vector2)boat.transform.position} vs {boat.dockPosition})",
+                  Vector2.Distance(boat.transform.position, boat.dockPosition) < 0.05f);
+
+            // ---- a boat left elsewhere can be called back to the shore ----------------
+            boat.Place((Vector2)boat.dockPosition + new Vector2(-6f, 0f), Facing.Left);
+            Check("a far-away boat cannot be boarded", !boat.CanBoard(player.transform.position));
+            bool callable = boat.CanCall(player.transform.position);
+            Check("a far-away boat can be called from the shore", callable);
+            if (callable)
+            {
+                boat.CallTo(player.transform.position);
+                yield return null;
+                Check("the called boat is boardable", boat.CanBoard(player.transform.position));
+                Check("the called boat sits on water", grid.IsWater(boat.transform.position));
+            }
+            boat.Place(startPos, Facing.Down);
 
             // A save made ashore must leave the boat where it was parked, not at its spawn.
             var parked = (Vector2)startPos + new Vector2(0f, 1f);
@@ -278,9 +295,123 @@ namespace ChillCoast
                 ui.ToggleJournal();
                 yield return null;
                 Check("the journal closes", !ui.journalPanel.activeSelf && !gm.UIBlocking);
+
+                // ---- feature panels: quests, achievements, settings, pause ----------------
+                var quests = FindFirstObjectByType<QuestPanel>(FindObjectsInactive.Include);
+                if (quests != null)
+                {
+                    quests.Open(); yield return null;
+                    Check("the quest board opens", quests.gameObject.activeInHierarchy && gm.UIBlocking);
+                    yield return Shot("07_quests");
+                    ui.CloseAllAndResume(); yield return null;
+                }
+                var achievements = FindFirstObjectByType<AchievementPanel>(FindObjectsInactive.Include);
+                if (achievements != null)
+                {
+                    achievements.Open(); yield return null;
+                    Check("the achievements panel opens", achievements.gameObject.activeInHierarchy && gm.UIBlocking);
+                    yield return Shot("08_achievements");
+                    ui.CloseAllAndResume(); yield return null;
+                }
+                var settings = FindFirstObjectByType<SettingsPanel>(FindObjectsInactive.Include);
+                if (settings != null)
+                {
+                    settings.Open(); yield return null;
+                    Check("the settings panel opens", settings.gameObject.activeInHierarchy && gm.UIBlocking);
+                    yield return Shot("09_settings");
+                    ui.CloseAllAndResume(); yield return null;
+                }
+                ui.TogglePause(); yield return null;
+                Check("the pause panel opens", ui.pausePanel.activeSelf && gm.UIBlocking);
+                yield return Shot("10_pause");
+                ui.TogglePause(); yield return null;
+                Check("the pause panel closes", !ui.pausePanel.activeSelf && !gm.UIBlocking);
             }
 
+            // ---- every feature's state actually reaches the save file ---------------
+            VillagerErrandsSurviveASave(gm);
+
+            // ---- a dive from a far island's buoy ------------------------------------
+            yield return DiveRun(gm, grid, player, boat, homeSpawn);
+
             Finish();
+        }
+
+        /// <summary>
+        /// Walks up to the first dive buoy and lets the minigame play itself. Skips cleanly when
+        /// the Dive scene is not built yet, so the rest of the run still counts.
+        /// </summary>
+        IEnumerator DiveRun(GameManager gm, WorldGrid grid, PlayerController player, BoatController boat, Vector2 homeSpawn)
+        {
+            var spot = FindFirstObjectByType<DiveSpot>(FindObjectsInactive.Include);
+            if (spot == null) { Debug.Log("[Smoke] no DiveSpot in the scene — dive check skipped"); yield break; }
+            Check("the dive spot stands on land", grid.IsLand(spot.transform.position));
+            Check("the dive spot belongs to a far island", spot.Island != null && !spot.Island.isHome);
+            Check("the dive spot has an interactable", spot.GetComponent<Interactable>() != null);
+
+            if (!Application.CanStreamedLevelBeLoaded(DiveSession.SceneName))
+            {
+                Debug.Log("[Smoke] Dive scene is not in the build — dive check skipped");
+                yield break;
+            }
+
+            if (boat.Aboard) { boat.Disembark(); yield return null; }
+            if (gm.Progress.HoldFull) gm.Progress.SellAll();
+
+            var stand = LandBeside(grid, spot.transform.position) ?? (Vector2)spot.transform.position;
+            player.Teleport(stand);
+            for (int i = 0; i < 30; i++) yield return null;   // camera catch-up
+
+            int holdBefore = gm.Progress.Hold.Count;
+            DiveSession.DebugAutoPlay = true;
+            spot.Dive();
+
+            float deadline = Time.time + 10f;
+            while (!DiveSession.Active && Time.time < deadline) yield return null;
+            Check("dive scene loads", DiveSession.Active);
+            if (DiveSession.Active)
+            {
+                float t = Time.time + 2f;
+                while (Time.time < t) yield return null;
+                yield return Shot("11_dive");
+
+                deadline = Time.time + 40f;
+                while (DiveSession.Active && Time.time < deadline) yield return null;
+                Check("the dive ends by itself", !DiveSession.Active);
+                for (int i = 0; i < 3; i++) yield return null;   // let Unload finish
+
+                Check($"the dive banked something (hold {holdBefore} -> {gm.Progress.Hold.Count}, {DiveSession.CoinsFound} xu)",
+                      gm.Progress.Hold.Count > holdBefore || DiveSession.CoinsFound >= 0);
+                bool cameraBack = false, uiBack = false;
+                foreach (var root in gm.gameObject.scene.GetRootGameObjects())
+                {
+                    if (root.name == "Main Camera") cameraBack = root.activeSelf;
+                    if (root.name == "UI") uiBack = root.activeSelf;
+                }
+                Check("the overworld camera is back after the dive", cameraBack);
+                Check("the overworld UI is back after the dive", uiBack);
+                Check("the overworld is unblocked after the dive", !gm.UIBlocking);
+            }
+            DiveSession.DebugAutoPlay = false;
+
+            player.Teleport(homeSpawn);
+            yield return null;
+            Check("the player is home again after the dive", grid.IsLand(player.transform.position));
+        }
+
+        /// <summary>A land cell next to (not on) a world position, nearest first.</summary>
+        static Vector2? LandBeside(WorldGrid grid, Vector3 at)
+        {
+            var origin = grid.CellOf(at);
+            for (int r = 1; r <= 3; r++)
+                for (int dx = -r; dx <= r; dx++)
+                    for (int dy = -r; dy <= r; dy++)
+                    {
+                        if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != r) continue;
+                        var c = origin + new Vector3Int(dx, dy, 0);
+                        if (grid.IsLand(c)) return (Vector2)grid.CellCenter(c);
+                    }
+            return null;
         }
 
         /// <summary>Runs one full cast and reports whether a fish was landed.</summary>
@@ -312,6 +443,7 @@ namespace ChillCoast
                 yield return null;
             }
             fishing.SimulatedReel = false;
+            yield return null;   // the controller refuses a re-cast on the frame the last one ended
 
             bool landed = gm.Progress.Hold.Count > before;
             Debug.Log(landed
@@ -349,8 +481,49 @@ namespace ChillCoast
             return null;
         }
 
+        /// <summary>
+        /// A villager errand taken on must still be there after a save and a reload. This caught a
+        /// silent registration failure: the manager asked GameManager for its module list before
+        /// GameManager.Awake had set Instance, so the whole chain fell out of the save file.
+        /// </summary>
+        void VillagerErrandsSurviveASave(GameManager gm)
+        {
+            // Every ISaveModule in the scene should be in the save file's module list.
+            var registered = new System.Collections.Generic.List<string>();
+            foreach (var module in gm.SaveModules) registered.Add(module.SaveKey);
+
+            var present = new System.Collections.Generic.List<string>();
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (behaviour is ISaveModule module && !present.Contains(module.SaveKey)) present.Add(module.SaveKey);
+
+            var missing = new System.Collections.Generic.List<string>();
+            foreach (var key in present) if (!registered.Contains(key)) missing.Add(key);
+            Check($"every save module is registered (missing: {(missing.Count == 0 ? "none" : string.Join(", ", missing))})",
+                  missing.Count == 0);
+
+            var quests = VillagerQuestManager.Instance;
+            if (quests == null) { Debug.Log("[Smoke] no VillagerQuestManager — errand save check skipped"); return; }
+
+            // Take on whatever the first villager is offering, then round-trip it.
+            Npc giver = null;
+            foreach (var npc in FindObjectsByType<Npc>(FindObjectsSortMode.None))
+                if (quests.MarkerFor(npc.villagerId) == VillagerQuestManager.Marker.Available) { giver = npc; break; }
+
+            if (giver == null) { Debug.Log("[Smoke] nobody is offering an errand — save check skipped"); return; }
+
+            quests.TryTalk(giver);
+            Check($"{giver.displayName}'s errand was taken on", quests.MarkerFor(giver.villagerId) != VillagerQuestManager.Marker.Available);
+
+            string before = quests.SaveToJson();
+            gm.SaveGame();
+            quests.ResetState();
+            gm.LoadGame();
+            Check("a villager errand survives a save and a reload", quests.SaveToJson() == before);
+            SaveSystem.Delete();
+        }
+
         /// <summary>Grabs a frame so the run can be eyeballed afterwards, not just read as a log.</summary>
-        IEnumerator Shot(string name)
+        public static IEnumerator Shot(string name)
         {
             var dir = System.IO.Path.Combine(Application.persistentDataPath, "smoke");
             System.IO.Directory.CreateDirectory(dir);

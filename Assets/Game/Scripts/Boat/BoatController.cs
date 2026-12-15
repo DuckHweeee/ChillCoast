@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace ChillCoast
@@ -8,14 +9,43 @@ namespace ChillCoast
     /// </summary>
     public class BoatController : MonoBehaviour
     {
+        /// <summary>
+        /// One hull's worth of art: three views, each a two-frame bob. The bow views are drawn
+        /// separately rather than mirrored, because a mast has to keep pointing up the screen
+        /// whichever way the boat is sailing.
+        /// </summary>
+        [Serializable]
+        public class HullArt
+        {
+            public Sprite[] side;      // bow to the right; mirrored for Left
+            public Sprite[] bowUp;     // sailing away from the camera
+            public Sprite[] bowDown;   // sailing towards it
+
+            public bool Complete => side != null && side.Length > 0
+                                 && bowUp != null && bowUp.Length > 0
+                                 && bowDown != null && bowDown.Length > 0;
+        }
+
         public SpriteRenderer sprite;
         public Transform seat;
-        public Sprite[] horizontalFrames;   // side view, two-frame bob
-        public Sprite[] verticalFrames;     // bow-up view, two-frame bob
+
+        [Tooltip("One entry per level of UpgradeCatalog.boats, poorest hull first.")]
+        public HullArt[] hulls = new HullArt[0];
 
         public float acceleration = 9f;
         public float drag = 2.6f;
         public float bobFps = 2.6f;
+
+        [Tooltip("Where the boat lives when nobody is using it — the water off the home pier. Set by the scene builder.")]
+        public Vector2 dockPosition;
+
+        [Tooltip("How far the boat may be for 'E' to still count as boarding.")]
+        public float boardRange = 1.8f;
+
+        /// <summary>The hull can be called to the player's shore when it is at least this far away.</summary>
+        public const float CallRange = 2.5f;
+
+        float _wallMessageCooldown;
 
         public bool Aboard { get; private set; }
         public Facing Heading { get; private set; } = Facing.Down;
@@ -103,7 +133,24 @@ namespace ChillCoast
             var tryY = new Vector2(result.x, desired.y);
             if (Sailable(tryY, grid, zones, boat.maxZone)) result.y = desired.y;
 
-            if (result != desired) _velocity *= 0.35f;
+            if (result != desired)
+            {
+                _velocity *= 0.35f;
+
+                // Open water that this hull is not rated for: say so, so the invisible edge of the
+                // zone never reads as a bug. Land and the sea edge stay silent.
+                if (Aboard && grid.IsWater(desired) && grid.InBounds(grid.CellOf(desired)) && !zones.CanSailTo(desired, boat.maxZone))
+                {
+                    if (_wallMessageCooldown <= 0f)
+                    {
+                        _wallMessageCooldown = 3f;
+                        var target = zones.NearestIsland(desired);
+                        string where = target != null ? target.displayName : "vùng đó";
+                        GameManager.Instance.ShowMessage($"{boat.displayName} không ra tới {where} được — nâng cấp thuyền ở quán ông Bảy Râu.");
+                    }
+                }
+            }
+            if (_wallMessageCooldown > 0f) _wallMessageCooldown -= Time.deltaTime;
             return result;
         }
 
@@ -114,7 +161,53 @@ namespace ChillCoast
             return zones.CanSailTo(p, maxZone);
         }
 
-        public bool CanBoard(Vector3 from) => !Aboard && Vector2.Distance(from, transform.position) <= 1.8f;
+        public bool CanBoard(Vector3 from) => !Aboard && Vector2.Distance(from, transform.position) <= boardRange;
+
+        /// <summary>
+        /// True when the player stands on land beside open water while the boat is somewhere else:
+        /// pressing E then brings the hull to them instead of leaving them stranded.
+        /// </summary>
+        public bool CanCall(Vector3 from)
+        {
+            if (Aboard || CanBoard(from)) return false;
+            if (Vector2.Distance(from, transform.position) < CallRange) return false;
+            var grid = WorldGrid.Instance;
+            if (grid == null || !grid.IsLand(from)) return false;
+            return FindMooring(grid, from) != null;
+        }
+
+        /// <summary>Brings the boat to the water cell beside the player.</summary>
+        public void CallTo(Vector3 from)
+        {
+            var grid = WorldGrid.Instance;
+            var mooring = FindMooring(grid, from);
+            if (mooring == null) return;
+            Place(grid.CellCenter(mooring.Value), Heading);
+            GameManager.Instance.ShowMessage("Thuyền đã về cạnh bờ.");
+        }
+
+        /// <summary>Sends the boat back to the home pier.</summary>
+        public void ReturnToDock()
+        {
+            Place(dockPosition, Facing.Down);
+        }
+
+        /// <summary>Nearest open-water cell (within three tiles) that this hull could sit in beside a spot on land.</summary>
+        public static Vector3Int? FindMooring(WorldGrid grid, Vector3 from)
+        {
+            var origin = grid.CellOf(from);
+            Vector3Int? best = null;
+            float bestDistance = float.MaxValue;
+            for (int dx = -3; dx <= 3; dx++)
+                for (int dy = -3; dy <= 3; dy++)
+                {
+                    var c = origin + new Vector3Int(dx, dy, 0);
+                    if (!grid.IsWater(c)) continue;
+                    float d = Vector2.Distance(from, grid.CellCenter(c));
+                    if (d < bestDistance) { bestDistance = d; best = c; }
+                }
+            return best;
+        }
 
         /// <summary>Moves the hull without physics — used when a save is restored.</summary>
         public void Place(Vector2 position, Facing heading)
@@ -156,7 +249,23 @@ namespace ChillCoast
             }
 
             Unseat();
-            _player.Teleport(WorldGrid.Instance.CellCenter(landing.Value));
+            var grid = WorldGrid.Instance;
+            var landingPos = grid.CellCenter(landing.Value);
+            _player.Teleport(landingPos);
+
+            // Park the hull where it can be boarded again: back at the pier when landing on the
+            // home island, otherwise in the water right beside the player.
+            var zones = ZoneManager.Instance;
+            bool atHome = zones != null && zones.NearestIsland(landingPos) == zones.Home;
+            if (atHome && dockPosition != Vector2.zero)
+            {
+                ReturnToDock();
+            }
+            else
+            {
+                var mooring = FindMooring(grid, landingPos);
+                if (mooring != null) Place(grid.CellCenter(mooring.Value), Heading);
+            }
             GameEvents.RaiseDisembarked();
         }
 
@@ -198,16 +307,35 @@ namespace ChillCoast
             return best ?? anyLand;
         }
 
+        /// <summary>
+        /// The hull the player has paid for. Read fresh rather than cached: ApplySprite already runs
+        /// on every bob tick, so a hull bought at the shop is on the water within half a second.
+        /// </summary>
+        public HullArt CurrentHull
+        {
+            get
+            {
+                if (hulls == null || hulls.Length == 0) return null;
+                var gm = GameManager.Instance;
+                int level = gm != null && gm.Progress != null ? gm.Progress.BoatLevel : 0;
+                return hulls[Mathf.Clamp(level, 0, hulls.Length - 1)];
+            }
+        }
+
         void ApplySprite()
         {
             if (sprite == null) return;
-            bool vertical = Heading == Facing.Up || Heading == Facing.Down;
-            var frames = vertical ? verticalFrames : horizontalFrames;
+            var art = CurrentHull;
+            if (art == null) return;
+
+            var frames = Heading == Facing.Up ? art.bowUp
+                       : Heading == Facing.Down ? art.bowDown
+                       : art.side;
             if (frames == null || frames.Length == 0) return;
 
             sprite.sprite = frames[_bobFrame % frames.Length];
             sprite.flipX = Heading == Facing.Left;
-            sprite.flipY = Heading == Facing.Down;
+            sprite.flipY = false;   // the bow views are drawn, not mirrored, so the mast stays up
         }
     }
 }

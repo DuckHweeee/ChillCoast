@@ -15,51 +15,63 @@ MonoBehaviour:
   rods:
   - displayName: "C\u1EA7n tre"
     price: 0
+    icon: {fileID: -1374483579, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     castRange: 3
     catchBarSize: 0.22
   - displayName: "C\u1EA7n s\u1EE3i th\u1EE7y tinh"
-    price: 150
+    price: 120
+    icon: {fileID: 1900845889, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     castRange: 4
     catchBarSize: 0.26
   - displayName: "C\u1EA7n carbon"
-    price: 520
+    price: 450
+    icon: {fileID: 1494986766, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     castRange: 5
     catchBarSize: 0.31
   - displayName: "C\u1EA7n huy\u1EC1n tho\u1EA1i"
-    price: 1800
+    price: 1500
+    icon: {fileID: -1406180548, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     castRange: 7
     catchBarSize: 0.37
   boats:
   - displayName: "B\xE8 tre"
     price: 0
+    icon: {fileID: -1147299452, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     maxZone: 0
     speed: 3.2
   - displayName: "Xu\u1ED3ng g\u1ED7"
-    price: 400
+    price: 260
+    icon: {fileID: -525009993, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     maxZone: 1
     speed: 4
   - displayName: "Thuy\u1EC1n bu\u1ED3m"
-    price: 1400
+    price: 1100
+    icon: {fileID: 749715708, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     maxZone: 2
     speed: 4.8
   - displayName: "T\xE0u vi\u1EC5n d\u01B0\u01A1ng"
-    price: 3800
+    price: 3000
+    icon: {fileID: -369555240, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     maxZone: 3
     speed: 5.6
   baits:
   - displayName: "Kh\xF4ng m\u1ED3i"
     price: 0
+    icon: {fileID: -203954641, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     waitBonus: 0
     luck: 0
   - displayName: "Giun \u0111\u1EA5t"
-    price: 80
+    price: 60
+    icon: {fileID: -860826979, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     waitBonus: 0.8
     luck: 0.3
   - displayName: "T\xF4m m\u1ED3i"
-    price: 320
+    price: 300
+    icon: {fileID: -1017031629, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     waitBonus: 1.6
     luck: 0.8
   - displayName: "M\u1ED3i ph\xE1t s\xE1ng"
-    price: 1100
+    price: 1000
+    icon: {fileID: 1699862071, guid: 35ff55e38d359418eb7fae905c79984a, type: 3}
     waitBonus: 2.4
     luck: 1.6

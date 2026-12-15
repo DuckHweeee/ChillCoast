@@ -98,6 +98,26 @@ namespace ProjectBootstrap
             problems += RequireOne<TimeOfDay>(report);
             problems += RequireOne<UnityEngine.EventSystems.EventSystem>(report);
 
+            // One complete HullArt per level of the catalog. A short array means a boat upgrade the
+            // player pays for that leaves the hull looking exactly the same.
+            var boat = UnityEngine.Object.FindFirstObjectByType<BoatController>(FindObjectsInactive.Include);
+            var catalog = UnityEngine.Object.FindFirstObjectByType<GameManager>(FindObjectsInactive.Include)?.Catalog;
+            if (boat != null && catalog != null)
+            {
+                if (boat.hulls.Length != catalog.boats.Length)
+                {
+                    report.Add($"BOAT {boat.hulls.Length} hull sheets for {catalog.boats.Length} boat tiers " +
+                               "— run Tools/gen_boats.py, then Chill Coast/Reimport Sprites");
+                    problems++;
+                }
+                for (int i = 0; i < boat.hulls.Length; i++)
+                    if (boat.hulls[i] == null || !boat.hulls[i].Complete)
+                    {
+                        report.Add($"BOAT hull tier {i} is missing a side, bow-up or bow-down frame");
+                        problems++;
+                    }
+            }
+
             // The animator clips are built by name; a typo there is silent until you press play.
             // Check the player's animator specifically — the fish buyer's only has "idle".
             var playerController = UnityEngine.Object.FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include);

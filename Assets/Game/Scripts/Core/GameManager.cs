@@ -30,6 +30,9 @@ namespace ChillCoast
 
         readonly List<ISaveModule> _modules = new List<ISaveModule>();
 
+        /// <summary>The save modules this run will write, in registration order.</summary>
+        public IReadOnlyList<ISaveModule> SaveModules => _modules;
+
         /// <summary>Features with persistent state register here (Awake/OnEnable). Safe to call before Start.</summary>
         public void RegisterSaveModule(ISaveModule module)
         {
@@ -57,6 +60,8 @@ namespace ChillCoast
                 Fishing.Message += ShowMessage;
                 Fishing.Landed += OnFishLanded;
             }
+            AdoptSaveModules();
+
             bool loaded = false;
             if (PendingLoad) { PendingLoad = false; loaded = LoadGame(); }
             if (!loaded)
@@ -71,6 +76,18 @@ namespace ChillCoast
         /// <summary>Set by the main menu so the gameplay scene knows to restore a save on load.</summary>
         public static bool PendingLoad;
 
+        /// <summary>
+        /// Picks up every ISaveModule in the scene, including any that failed to register itself.
+        /// Component Awake order on a shared GameObject is not guaranteed, so a module that asked
+        /// for GameManager.Instance too early would otherwise drop out of the save file in silence —
+        /// which is exactly how the villagers' errands stopped being remembered.
+        /// </summary>
+        void AdoptSaveModules()
+        {
+            foreach (var behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (behaviour is ISaveModule module) RegisterSaveModule(module);
+        }
+
         void OnFishLanded(FishSpecies species, float size, bool added)
         {
             FishLanded?.Invoke(species, size, added);
@@ -81,6 +98,15 @@ namespace ChillCoast
         public void ShowMessage(string message)
         {
             if (!string.IsNullOrEmpty(message)) MessagePosted?.Invoke(message);
+        }
+
+        /// <summary>Someone in the world says something — shown with their name on the box.</summary>
+        public void ShowDialogue(string speaker, string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            var ui = UIManager.Instance;
+            if (ui != null) ui.ShowDialogue(speaker, message);
+            else MessagePosted?.Invoke($"{speaker}: {message}");
         }
 
         public void SetUIBlocking(bool blocking)

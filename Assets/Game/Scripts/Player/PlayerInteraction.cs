@@ -23,6 +23,7 @@ namespace ChillCoast
         void Update()
         {
             var gm = GameManager.Instance;
+            if (gm == null) return;   // first/last frame of a play session
 
             TrackZone();
 
@@ -53,6 +54,7 @@ namespace ChillCoast
                 if (boat.Aboard) { boat.Disembark(); return; }
                 if (Nearest != null) { Nearest.Interact(); return; }
                 if (boat.CanBoard(player.transform.position)) { boat.Board(); return; }
+                if (boat.CanCall(player.transform.position)) { boat.CallTo(player.transform.position); return; }
             }
 
             if (GameInput.CastDown && fishing.Phase == FishingPhase.Idle)
@@ -74,12 +76,18 @@ namespace ChillCoast
         {
             Nearest = null;
             float best = float.MaxValue;
+            int bestPriority = int.MinValue;
             var from = player.transform.position;
 
             foreach (var it in _interactables)
             {
-                if (it == null || !it.InRange(from)) continue;
+                // A villager who has gone inside for the night disables their Interactable.
+                if (it == null || !it.isActiveAndEnabled || !it.InRange(from)) continue;
                 float d = Vector2.Distance(from, it.transform.position);
+
+                // Priority first: a villager standing on their doorstep should hear you, not the door.
+                if (it.priority < bestPriority) continue;
+                if (it.priority > bestPriority) { bestPriority = it.priority; best = d; Nearest = it; continue; }
                 if (d < best) { best = d; Nearest = it; }
             }
 
@@ -87,6 +95,7 @@ namespace ChillCoast
             else if (boat.Aboard) Prompt = "E — xuống thuyền   ·   Space — quăng cần   ·   I — kho đồ";
             else if (Nearest != null) Prompt = $"E — {Nearest.prompt}";
             else if (boat.CanBoard(from)) Prompt = "E — lên thuyền";
+            else if (boat.CanCall(from)) Prompt = "E — gọi thuyền về đây";
             else Prompt = "Space — quăng cần   ·   I — kho đồ   ·   Tab — sổ tay";
         }
     }

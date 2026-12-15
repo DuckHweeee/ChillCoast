@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "C\xE1 c\u1EA7n c\xE2u"
   icon: {fileID: 1096509711, guid: c4d20dc597a5547bba0706571014bf52, type: 3}
   rarity: 3
-  baseValue: 520
+  baseValue: 800
   sizeRange: {x: 25, y: 70}
   difficulty: 0.85
   minZone: 3
@@ -26,3 +26,8 @@ MonoBehaviour:
   dusk: 0
   night: 1
   isJunk: 0
+  diveOnly: 0
+  swimFrames: []
+  swimFacesLeft: 0
+  swimSpeed: 1.5
+  diveHits: 1

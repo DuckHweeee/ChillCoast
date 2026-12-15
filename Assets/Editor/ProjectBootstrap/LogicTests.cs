@@ -30,6 +30,7 @@ namespace ProjectBootstrap
             if (db == null || catalog == null) { Report(); return; }
 
             DataIntegrity(db);
+            DiveSpecies(db);
             ZoneCoverage(db);
             RollRespectsZoneAndTime(db);
             BaitImprovesRarity(db);
@@ -43,6 +44,7 @@ namespace ProjectBootstrap
             ZoneBands();
             MinigameBehaviour(catalog);
             JournalFits(db);
+            Achievements();
 
             var rates = MinigameMonteCarlo(db, catalog);
             EconomySimulation(db, catalog, rates);
@@ -77,6 +79,62 @@ namespace ProjectBootstrap
             return set.Count == 0 ? 0f : (float)set.Average(s => s.baseValue);
         }
 
+        /// <summary>
+        /// Dive fish live on one far island each, carry a side-view swim loop for the minigame,
+        /// and never bite a rod — the rod's Roll must skip them and DiveableIn must find them.
+        /// </summary>
+        static void DiveSpecies(FishDatabase db)
+        {
+            var dive = db.species.Where(s => s != null && s.diveOnly).ToList();
+            Check($"there are dive-only species ({dive.Count})", dive.Count >= 6);
+            Check("every dive species has at least 4 swim frames",
+                  dive.All(s => s.swimFrames != null && s.swimFrames.Length >= 4 && s.swimFrames.All(f => f != null)),
+                  () => string.Join(", ", dive.Where(s => s.swimFrames == null || s.swimFrames.Length < 4).Select(s => s.id)));
+            Check("every dive species needs at least one harpoon hit", dive.All(s => s.diveHits >= 1));
+            Check("every dive species swims at a positive speed", dive.All(s => s.swimSpeed > 0f));
+            Check("every dive species lives on exactly one far island (minZone == maxZone != Shore)",
+                  dive.All(s => s.minZone == s.maxZone && s.minZone != Zone.Shore),
+                  () => string.Join(", ", dive.Where(s => s.minZone != s.maxZone || s.minZone == Zone.Shore).Select(s => s.id)));
+            Check("every dive species has a journal icon", dive.All(s => s.icon != null));
+            Check("no dive species is junk", dive.All(s => !s.isJunk));
+            Check("legendary dive fish take the most hits",
+                  dive.Where(s => s.rarity == Rarity.Legendary).All(s => s.diveHits >= 3) &&
+                  dive.Where(s => s.rarity == Rarity.Common).All(s => s.diveHits == 1));
+
+            bool rolled = false;
+            foreach (Zone zone in Enum.GetValues(typeof(Zone)))
+                foreach (DayPhase phase in Enum.GetValues(typeof(DayPhase)))
+                    for (int i = 0; i < 2000 && !rolled; i++)
+                    {
+                        var fish = db.Roll(zone, phase, 1.6f);
+                        if (fish != null && fish.diveOnly) rolled = true;
+                    }
+            Check("the rod never rolls a dive-only species (2000 rolls per zone/phase, best bait)", !rolled);
+            Check("CatchableIn never lists a dive-only species",
+                  Enum.GetValues(typeof(Zone)).Cast<Zone>().All(z => db.CatchableIn(z).All(s => !s.diveOnly)));
+
+            foreach (var zone in new[] { Zone.Shallows, Zone.Reef, Zone.DeepSea })
+            {
+                int n = db.DiveableIn(zone, DayPhase.Day).Count();
+                Check($"DiveableIn({zone}, Day) offers something to spear ({n})", n >= 2);
+                Check($"DiveableIn({zone}, Day) only lists dive fish of that zone",
+                      db.DiveableIn(zone, DayPhase.Day).All(s => s.diveOnly && s.minZone == zone));
+            }
+            Check("nothing dives off the home island", !db.DiveableIn(Zone.Shore, DayPhase.Day).Any());
+
+            // Balance: a handful of speared fish should pay about what a rod trip to the same island does.
+            foreach (var zone in new[] { Zone.Shallows, Zone.Reef, Zone.DeepSea })
+            {
+                var rod = db.species.Where(s => !s.isJunk && !s.diveOnly && s.rarity < Rarity.Legendary && s.AppearsIn(zone, DayPhase.Day)).ToList();
+                var spear = db.DiveableIn(zone, DayPhase.Day).Where(s => s.rarity < Rarity.Legendary).ToList();
+                if (rod.Count == 0 || spear.Count == 0) continue;
+                float rodTrip = rod.Average(s => MeanValue(s)) * 12f;   // a full base hold
+                float goodDive = spear.Average(s => MeanValue(s)) * 4.5f;   // 3-6 fish
+                Check($"{zone}: a good dive ({goodDive:0} xu) is 15-100% of a rod trip ({rodTrip:0} xu)",
+                      goodDive >= rodTrip * 0.15f && goodDive <= rodTrip);
+            }
+        }
+
         /// <summary>No zone/time combination may be a dead end where nothing can ever bite.</summary>
         static void ZoneCoverage(FishDatabase db)
         {
@@ -84,7 +142,7 @@ namespace ProjectBootstrap
             {
                 foreach (DayPhase phase in Enum.GetValues(typeof(DayPhase)))
                 {
-                    int available = db.species.Count(s => s.AppearsIn(zone, phase) && !s.isJunk);
+                    int available = db.species.Count(s => s.AppearsIn(zone, phase) && !s.isJunk && !s.diveOnly);
                     Check($"{zone}/{phase} has catchable fish (found {available})", available >= 3);
                 }
             }
@@ -160,6 +218,12 @@ namespace ProjectBootstrap
             Check("the best boat reaches the deep sea", cat.Boat(cat.MaxBoat).maxZone == Zone.DeepSea);
             Check("tier lookups clamp instead of throwing",
                   cat.Rod(-5) == cat.Rod(0) && cat.Boat(99).maxZone == Zone.DeepSea);
+            // A missing icon means Tools/gen_gear.py has not been run, or the sheet lost its slices
+            // on a reimport — either way the shop silently falls back to the pack placeholder.
+            Check("every upgrade tier has its own icon",
+                  cat.rods.All(r => r.icon != null) &&
+                  cat.baits.All(b => b.icon != null) &&
+                  cat.boats.All(b => b.icon != null));
         }
 
         static bool Increasing(IEnumerable<float> values)
@@ -291,13 +355,26 @@ namespace ProjectBootstrap
             catch { return false; }
         }
 
-        /// <summary>The journal grid is 9 x 4 (UIBuilder); the roster must not outgrow it silently.</summary>
+        /// <summary>The roster must not outgrow the journal grid silently; capacity comes from UIBuilder.</summary>
         static void JournalFits(FishDatabase db)
         {
             int shown = db.species.Count(s => s != null && !s.isJunk);
-            Check($"the journal grid (36 cells) has room for every species ({shown})", shown <= 36);
+            int cells = UIBuilder.JournalCells;
+            Check($"the journal grid ({cells} cells) has room for every species ({shown})", shown <= cells);
             Check("the hold panel has a slot for every capacity a rod can grant",
                   InventoryPanel.MaxSlots >= PlayerProgress.BaseCapacity + 3 * 4);
+        }
+
+        static void Achievements()
+        {
+            var table = AchievementManager.Table;
+            Check($"achievement ids are unique ({table.Length})", table.Select(a => a.Id).Distinct().Count() == table.Length);
+            Check("every achievement has a title, description and reward",
+                  table.All(a => !string.IsNullOrEmpty(a.Title) && !string.IsNullOrEmpty(a.Description) && a.Reward > 0 && a.Condition != null));
+            var ids = new HashSet<string>(table.Select(a => a.Id));
+            Check("the dive achievements are on the table",
+                  ids.Contains("first_dive") && ids.Contains("chests_5") && ids.Contains("spear_30") && ids.Contains("breath_60"));
+            Check("the achievement panel's three columns hold the table (max 24 rows)", table.Length <= 24);
         }
 
         static void PhaseBoundaries()
@@ -523,7 +600,7 @@ namespace ProjectBootstrap
 
         static float MeanDifficulty(FishDatabase db, Rarity rarity)
         {
-            var set = db.species.Where(s => s != null && !s.isJunk && s.rarity == rarity).ToList();
+            var set = db.species.Where(s => s != null && !s.isJunk && !s.diveOnly && s.rarity == rarity).ToList();
             return set.Count == 0 ? 0.5f : set.Average(s => s.difficulty);
         }
 
@@ -591,7 +668,8 @@ namespace ProjectBootstrap
 
             foreach (DayPhase phase in Enum.GetValues(typeof(DayPhase)))
             {
-                var pool = db.species.Where(s => s != null && s.AppearsIn(zone, phase)).ToList();
+                // Dive fish never bite a rod, so they are not part of the rod economy.
+                var pool = db.species.Where(s => s != null && !s.diveOnly && s.AppearsIn(zone, phase)).ToList();
                 float total = pool.Sum(s => s.Weight(luck));
                 foreach (var s in pool)
                 {
@@ -647,10 +725,10 @@ namespace ProjectBootstrap
                 if (kind == "rod") rod = level; else if (kind == "bait") bait = level; else boat = level;
             }
 
-            var deepPool = db.species.Where(s => s != null && !s.isJunk && s.AppearsIn(Zone.DeepSea, DayPhase.Night) && s.rarity < Rarity.Legendary).ToList();
+            var deepPool = db.species.Where(s => s != null && !s.isJunk && !s.diveOnly && s.AppearsIn(Zone.DeepSea, DayPhase.Night) && s.rarity < Rarity.Legendary).ToList();
             float deepAverage = deepPool.Average(s => MeanValue(s));
-            float legendaryMin = db.species.Where(s => s.rarity == Rarity.Legendary).Min(s => MeanValue(s));
-            float legendaryMax = db.species.Where(s => s.rarity == Rarity.Legendary).Max(s => MeanValue(s));
+            float legendaryMin = db.species.Where(s => s.rarity == Rarity.Legendary && !s.diveOnly).Min(s => MeanValue(s));
+            float legendaryMax = db.species.Where(s => s.rarity == Rarity.Legendary && !s.diveOnly).Max(s => MeanValue(s));
             table.AppendLine($"       deep-sea non-legendary catch averages {deepAverage:0} xu; a Legendary pays {legendaryMin:0}-{legendaryMax:0} xu");
             Debug.Log(table.ToString());
 
@@ -675,7 +753,7 @@ namespace ProjectBootstrap
 
         static float JunkShare(FishDatabase db, Zone zone, float luck)
         {
-            var pool = db.species.Where(s => s != null && s.AppearsIn(zone, DayPhase.Day)).ToList();
+            var pool = db.species.Where(s => s != null && !s.diveOnly && s.AppearsIn(zone, DayPhase.Day)).ToList();
             float total = pool.Sum(s => s.Weight(luck));
             return pool.Where(s => s.isJunk).Sum(s => s.Weight(luck)) / total;
         }

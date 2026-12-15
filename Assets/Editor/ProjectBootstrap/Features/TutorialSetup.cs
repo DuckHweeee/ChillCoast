@@ -16,7 +16,7 @@ namespace ProjectBootstrap
             var tutorial = ctx.Canvas.gameObject.AddComponent<TutorialController>();
 
             // Card sits just above the message/prompt lines (y 48 / 18) and under every overlay.
-            var card = UIBuilder.MakeImage("TutorialCard", ctx.Canvas, UIBuilder.PanelFill);
+            var card = UIBuilder.MakeFrame("TutorialCard", ctx.Canvas, "panel_slim");
             UIBuilder.Place(card.rectTransform, UIBuilder.BottomCenter, UIBuilder.BottomCenter, UIBuilder.BottomCenter,
                             new Vector2(0f, 82f), new Vector2(440f, 70f));
             card.raycastTarget = false;

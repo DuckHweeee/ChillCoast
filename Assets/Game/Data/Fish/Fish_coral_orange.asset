@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad5143d7df2549a786f104cc4dce654, type: 3}
+  m_Name: Fish_coral_orange
+  m_EditorClassIdentifier: Assembly-CSharp::ChillCoast.FishSpecies
+  id: coral_orange
+  displayName: "C\xE1 san h\xF4 cam"
+  icon: {fileID: 2085431811, guid: 996873ec63bca4f519bc1856b02022e4, type: 3}
+  rarity: 0
+  baseValue: 14
+  sizeRange: {x: 8, y: 16}
+  difficulty: 0.25
+  minZone: 1
+  maxZone: 1
+  dawn: 0
+  day: 0
+  dusk: 0
+  night: 0
+  isJunk: 0
+  diveOnly: 1
+  swimFrames:
+  - {fileID: -1627054225, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: 474853576, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: 216970585, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: -1129055884, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: 1252678644, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: -1224393894, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: -398997928, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  - {fileID: 131546607, guid: 1264b0155c1db4718a94bb2395b9ab12, type: 3}
+  swimFacesLeft: 1
+  swimSpeed: 1.6
+  diveHits: 1
